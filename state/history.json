@@ -1,6 +1,7 @@
 {
   "used_shorts": [
-    "feat_01"
+    "feat_01",
+    "feat_02"
   ],
   "used_longs": [],
   "uploads": [
@@ -12,6 +13,23 @@
       "drive_id": null,
       "timestamp": "20261219_171534",
       "duration_s": 27.01
+    }
+  ],
+  "outputs": [
+    {
+      "id": "feat_02",
+      "mode": "short_30s",
+      "title": "Stop Doing Wide-Grip Pull-Ups Like This",
+      "duration_s": 32.28,
+      "resolution": "1080x1920",
+      "size_mb": 2.95,
+      "drive_saved": false,
+      "drive_file_id": "",
+      "drive_link": "",
+      "drive_folder": "Manga_Studio_Outputs/Shorts",
+      "drive_folder_link": "",
+      "meta_link": "",
+      "timestamp": "20261219_184450"
     }
   ]
 }
