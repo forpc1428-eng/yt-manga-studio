@@ -1,4 +1,22 @@
 {
-  "last_checked": null,
-  "healthy": {}
+  "last_checked": "2026-12-19T18:31:15Z",
+  "gemini_keys_count": 0,
+  "healthy_text_models": [],
+  "healthy_image_models": [],
+  "cooldowns": {},
+  "providers": {
+    "groq": {
+      "configured": false,
+      "ok": false
+    },
+    "openrouter": {
+      "configured": false,
+      "ok": false
+    },
+    "openai": {
+      "configured": false,
+      "ok": false
+    }
+  },
+  "model_details": []
 }
