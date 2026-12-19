@@ -1,0 +1,2 @@
+Read AGENTS.md and skills/SKILL.md first when setting up, connecting YouTube/Drive/GitHub, customizing assets/topics, or running YT Manga Studio.
+Never commit secrets (token.json, client_secret.json, keys.json, .env) to git. Store them only in GitHub Repository Secrets.

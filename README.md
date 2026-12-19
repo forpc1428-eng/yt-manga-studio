@@ -11,13 +11,14 @@ Ultra-minimalist, **zero-laptop** YouTube automation studio built with **Remotio
 
 ---
 
-## Share With a Friend (1-Prompt Setup)
+## Download ZIP → Tell Your AI (Easiest Setup)
 
-Send your friend this repo link and tell them to paste this into their AI assistant (Antigravity / Claude / Cursor):
+1. Click **`Code → Download ZIP`** at the top of this repo and unzip it.
+2. Open that folder in **any AI coding assistant** (Antigravity, Claude Code, Cursor, Codex, etc.) and say:
+   > **"Set up this project on my GitHub and connect my YouTube, Google Drive, and Gemini key."**
+3. Your AI automatically reads [`AGENTS.md`](AGENTS.md) and runs **`cloud/connect_all.py`** — creating **your own** GitHub repo, enabling **your** Actions & Control Center page, opening Google Sign-In to connect **your** YouTube + Drive, saving all secrets securely, and running a dry-run test.
 
-> "Read `skills/SKILL.md` in this repo and set up my own copy of **YT Manga Studio** on my GitHub account with GitHub Pages Control Center enabled, then run a dry-run test."
-
-Or click **`Use this template`** at the top of GitHub!
+*(Or double-click **`SETUP.bat`** on Windows / run `python cloud/connect_all.py` on macOS & Linux.)*
 
 ---
 
