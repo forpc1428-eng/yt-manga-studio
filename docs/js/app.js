@@ -61,11 +61,27 @@ function bytesToB64(bytes) {
   return btoa(s);
 }
 
+function sealBox(msgBytes, pubBytes) {
+  if (!window.nacl || typeof window.blake2b !== 'function') {
+    throw new Error('Encryption library failed to load — refresh page.');
+  }
+  const eph = window.nacl.box.keyPair();
+  const nonceInput = new Uint8Array(eph.publicKey.length + pubBytes.length);
+  nonceInput.set(eph.publicKey, 0);
+  nonceInput.set(pubBytes, eph.publicKey.length);
+  const nonce = window.blake2b(nonceInput, null, 24);
+  const cipher = window.nacl.box(msgBytes, nonce, pubBytes, eph.secretKey);
+  const sealed = new Uint8Array(eph.publicKey.length + cipher.length);
+  sealed.set(eph.publicKey, 0);
+  sealed.set(cipher, eph.publicKey.length);
+  return sealed;
+}
+
 async function setSecret(name, value) {
   if (!value || !value.trim()) return false;
   const pk = await ghFetch('/actions/secrets/public-key');
-  const sealed = window.sealedbox.seal(new TextEncoder().encode(value.trim()), b64ToBytes(pk.key));
-  await ghFetch(`/actions/secrets/${name}`, {
+  const sealed = sealBox(new TextEncoder().encode(value.trim()), b64ToBytes(pk.key));
+  await ghFetch(`/actions/secrets/${encodeURIComponent(name)}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ encrypted_value: bytesToB64(sealed), key_id: pk.key_id }),
