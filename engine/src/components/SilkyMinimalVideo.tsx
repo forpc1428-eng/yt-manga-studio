@@ -2,16 +2,24 @@ import React from 'react';
 import {
   AbsoluteFill,
   Audio,
-  Easing,
   Img,
   Loop,
   OffthreadVideo,
   Sequence,
   interpolate,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+
+export type ArrowSpec = {
+  x: number; // % from left
+  y: number; // % from top
+  rotate: number; // deg (0 = pointing right)
+  size: number; // px width
+  bob?: boolean;
+};
 
 export type SilkyScene = {
   start: number;
@@ -20,6 +28,16 @@ export type SilkyScene = {
   sublabel?: string;
   accent?: 'white' | 'red' | 'green';
   panel: string;
+  panelAlt?: string;
+  repSec?: number;
+  midSwap?: boolean;
+  scale?: number;
+  zoomFrom?: number;
+  zoomTo?: number;
+  yOffset?: number;
+  featherEdge?: boolean;
+  arrows?: ArrowSpec[];
+  circle?: { x: number; y: number; size: number };
 };
 
 export type SilkyJob = {
@@ -29,9 +47,12 @@ export type SilkyJob = {
   audioFile: string;
   bgVideo?: string;
   gsOverlay?: string;
+  hasRedArrow?: boolean;
+  hasRedCircle?: boolean;
   style?: {
     bg_primary?: string;
     bg_glow?: string;
+    bg_mid?: string;
     text_primary?: string;
     accent_target?: string;
     accent_cue?: string;
@@ -40,6 +61,7 @@ export type SilkyJob = {
   };
   video?: {
     fps?: number;
+    bg_beat_volume?: number;
     ambient_volume?: number;
     whoosh_volume?: number;
   };
@@ -47,11 +69,13 @@ export type SilkyJob = {
 };
 
 /**
- * Approved silky ultra-minimal renderer:
- * - Zero click-click SFX (warm ambient pad + subtle air whoosh)
- * - Zero camera wobble / zero floating bob (locked rock-solid cinema dolly)
- * - Silky 0.72s cross-dissolves (zero choppy hard cuts)
- * - Occasional minimal breathing milestone titles only (no spammy captions, no red screen spots)
+ * Pixel-faithful renderer matching Chest_Simplified_30s.mp4:
+ * - Deep royal-purple radial spotlight (#4a1080 -> #1c0432 -> #05000c)
+ * - ZERO clutter text/captions by default (pure ultra-minimal manga storytelling)
+ * - Full-scale transparent chroma-keyed character with drop-shadow + bottom feathering
+ * - Spring entrance, slow zoom, subtle breathing floatY, and REAL aligned moving rep pairs
+ * - Hand-inked rotating red dashed circle & bobbing red directional arrows
+ * - Clean audio: voiceover + subtle dark beat + soft whoosh transitions (zero harsh clicks)
  */
 export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical' | 'horizontal' }> = ({
   job,
@@ -62,121 +86,173 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
   const t = frame / fps;
   const isV = orientation === 'vertical';
   const dur = job.duration || 30;
-  const dissolve = job.style?.dissolve_sec ?? 0.72;
-  const bgPrimary = job.style?.bg_primary || '#05000B';
-  const bgGlow = job.style?.bg_glow || '#3E106C';
+  const bgPrimary = job.style?.bg_primary || '#05000C';
+  const bgGlow = job.style?.bg_glow || 'rgba(74, 16, 128, 0.85)';
+  const bgMid = job.style?.bg_mid || 'rgba(28, 4, 50, 0.94)';
   const red = job.style?.accent_target || '#E11D48';
   const green = job.style?.accent_cue || '#10B981';
-  const showTitles = job.style?.show_minimal_titles !== false;
+  const showTitles = job.style?.show_minimal_titles === true;
+  const scenes = job.scenes || [];
+
+  const bIdx = Math.max(
+    0,
+    scenes.findIndex((b, i) => (i === scenes.length - 1 ? t >= b.start : t >= b.start && t < b.end))
+  );
+  const beat = scenes[bIdx];
+  if (!beat) return <AbsoluteFill style={{ backgroundColor: bgPrimary }} />;
+
+  const sStartF = Math.round(beat.start * fps);
+  const sEndF = Math.round(Math.min(beat.end, dur) * fps);
+  const sFrame = Math.max(0, frame - sStartF);
+  const sDurF = Math.max(1, sEndF - sStartF);
+  const sProg = interpolate(sFrame, [0, sDurF], [0, 1], { extrapolateRight: 'clamp' });
+
+  const enter = spring({ frame: sFrame, fps, config: { damping: 16, stiffness: 210 } });
+  const zoom = interpolate(sProg, [0, 1], [beat.zoomFrom ?? 1.0, beat.zoomTo ?? 1.07]);
+
+  // Real aligned moving rep swap (exact match to ChestShort30s.tsx!)
+  let showAlt = false;
+  if (beat.panelAlt) {
+    if (beat.midSwap || bIdx === 0) {
+      showAlt = sProg >= 0.5;
+    } else {
+      const p = beat.repSec || 2.2;
+      const phase = ((sFrame / fps) % p) / p;
+      showAlt = phase >= 0.48;
+    }
+  }
+  const activePanel = showAlt && beat.panelAlt ? beat.panelAlt : beat.panel;
+  const floatY = Math.sin((frame / fps) * 2.1) * 7;
+  const accentHex = beat.accent === 'red' ? red : beat.accent === 'green' ? green : '#F8FAFC';
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgPrimary, overflow: 'hidden' }}>
+      {/* Exact deep royal-purple radial spotlight */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at 50% 48%, ${bgGlow} 0%, rgba(20,4,38,0.95) 52%, ${bgPrimary} 88%)`,
-          opacity: 0.85,
+          background: `radial-gradient(circle at 50% 48%, ${bgGlow} 0%, ${bgMid} 48%, ${bgPrimary} 86%)`,
         }}
       />
 
       {job.bgVideo ? (
-        <AbsoluteFill style={{ opacity: 0.32 }}>
+        <AbsoluteFill style={{ opacity: 0.28 }}>
           <Loop durationInFrames={fps * 15}>
             <OffthreadVideo src={staticFile(job.bgVideo)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} muted />
           </Loop>
         </AbsoluteFill>
       ) : null}
 
-      {job.scenes.map((sc, idx) => {
-        const enterStart = idx === 0 ? 0 : sc.start - dissolve * 0.5;
-        const exitEnd = idx === job.scenes.length - 1 ? dur + 2 : sc.end + dissolve * 0.5;
-        if (t < enterStart - 0.1 || t > exitEnd + 0.1) return null;
+      {/* Main full-scale transparent chroma-keyed character */}
+      <AbsoluteFill
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: isV ? '60px 36px' : '48px 120px',
+        }}
+      >
+        <Img
+          src={staticFile(activePanel)}
+          style={{
+            width: isV ? `${(beat.scale ?? 0.95) * 100}%` : undefined,
+            height: isV ? undefined : '88%',
+            maxHeight: isV ? '86%' : '90%',
+            maxWidth: '100%',
+            objectFit: 'contain',
+            transform: `translateY(${(beat.yOffset ?? 24) + floatY}px) scale(${zoom * (0.96 + 0.04 * enter)})`,
+            opacity: interpolate(sFrame, [0, 4], [0.25, 1], { extrapolateRight: 'clamp' }),
+            filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
+            WebkitMaskImage: beat.featherEdge
+              ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
+              : undefined,
+            maskImage: beat.featherEdge
+              ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
+              : undefined,
+          }}
+        />
+      </AbsoluteFill>
 
-        const fadeIn =
-          idx === 0
-            ? interpolate(t, [0, 0.55], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
-            : interpolate(t, [enterStart, sc.start + dissolve * 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
-        const fadeOut =
-          idx === job.scenes.length - 1
-            ? 1
-            : interpolate(t, [sc.end - dissolve * 0.5, exitEnd], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) });
-        const opacity = Math.min(fadeIn, fadeOut);
+      {/* Hand-inked rotating red dashed circle (only on key focus beats) */}
+      {beat.circle && job.hasRedCircle !== false ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: `${beat.circle.x}%`,
+            top: `${beat.circle.y}%`,
+            width: beat.circle.size,
+            height: beat.circle.size,
+            transform: `translate(-50%, -50%) rotate(${(frame * 0.9) % 360}deg) scale(${0.86 + 0.14 * enter})`,
+            opacity: interpolate(sFrame, [0, 8], [0, 0.92], { extrapolateRight: 'clamp' }),
+            pointerEvents: 'none',
+          }}
+        >
+          <Img
+            src={staticFile('elements/red_circle.png')}
+            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+          />
+        </div>
+      ) : null}
 
-        const prog = interpolate(t, [enterStart, exitEnd], [0, 1], {
-          extrapolateLeft: 'clamp',
-          extrapolateRight: 'clamp',
-          easing: Easing.inOut(Easing.quad),
-        });
-        const zoom = idx % 2 === 0 ? interpolate(prog, [0, 1], [1.0, 1.05]) : interpolate(prog, [0, 1], [1.045, 1.0]);
-
-        const textIn = interpolate(t, [sc.start + 0.18, sc.start + 0.85], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
-        const textOut = idx === job.scenes.length - 1 ? 1 : interpolate(t, [sc.end - 0.6, sc.end], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-        const accentHex = sc.accent === 'red' ? red : sc.accent === 'green' ? green : '#F8FAFC';
-
-        return (
-          <AbsoluteFill key={idx} style={{ opacity, pointerEvents: 'none' }}>
-            <AbsoluteFill
+      {/* Hand-inked bobbing red directional arrows */}
+      {job.hasRedArrow !== false &&
+        beat.arrows?.map((a, idx) => {
+          const bob = a.bob ? Math.sin((frame / fps) * 6.5 + idx * Math.PI) * 16 : 0;
+          const rad = (a.rotate * Math.PI) / 180;
+          const dx = Math.cos(rad) * bob;
+          const dy = Math.sin(rad) * bob;
+          return (
+            <div
+              key={idx}
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: isV ? '170px 44px 100px' : '120px 140px 80px',
+                position: 'absolute',
+                left: `${a.x}%`,
+                top: `${a.y}%`,
+                width: a.size,
+                transform: `translate(${dx}px, ${dy}px) rotate(${a.rotate}deg) scale(${0.82 + 0.18 * enter})`,
+                opacity: enter,
+                pointerEvents: 'none',
+                filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.7))',
               }}
             >
               <Img
-                src={staticFile(sc.panel)}
-                style={{
-                  maxWidth: '100%',
-                  maxHeight: '100%',
-                  objectFit: 'contain',
-                  transform: `scale(${zoom})`,
-                  WebkitMaskImage: sc.panel.endsWith('.svg') ? undefined : 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
-                  maskImage: sc.panel.endsWith('.svg') ? undefined : 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
-                }}
+                src={staticFile('elements/red_arrow.png')}
+                style={{ width: '100%', height: 'auto', display: 'block' }}
               />
-            </AbsoluteFill>
+            </div>
+          );
+        })}
 
-            {showTitles && sc.label ? (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: isV ? 148 : 66,
-                  left: 64,
-                  right: 64,
-                  textAlign: isV ? 'center' : 'left',
-                  opacity: Math.min(textIn, textOut),
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'Impact, "Arial Black", sans-serif',
-                    fontSize: isV ? 74 : 58,
-                    letterSpacing: 3,
-                    color: '#F8FAFC',
-                    lineHeight: 1.0,
-                    textShadow: '0 6px 24px rgba(0,0,0,0.85)',
-                  }}
-                >
-                  {sc.label}
-                </div>
-                {sc.sublabel ? (
-                  <div
-                    style={{
-                      marginTop: 8,
-                      fontFamily: 'monospace',
-                      fontSize: isV ? 20 : 17,
-                      letterSpacing: 4,
-                      color: accentHex,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {sc.sublabel}
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
-          </AbsoluteFill>
-        );
-      })}
+      {/* Optional titles — OFF by default so output is pure ultra-minimal like Chest_Simplified_30s.mp4 */}
+      {showTitles && beat.label ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: isV ? 148 : 66,
+            left: 64,
+            right: 64,
+            textAlign: isV ? 'center' : 'left',
+            opacity: interpolate(sFrame, [4, 16], [0, 1], { extrapolateRight: 'clamp' }),
+          }}
+        >
+          <div
+            style={{
+              fontFamily: 'Impact, "Arial Black", sans-serif',
+              fontSize: isV ? 74 : 58,
+              letterSpacing: 3,
+              color: '#F8FAFC',
+              lineHeight: 1.0,
+              textShadow: '0 6px 24px rgba(0,0,0,0.85)',
+            }}
+          >
+            {beat.label}
+          </div>
+          {beat.sublabel ? (
+            <div style={{ marginTop: 8, fontFamily: 'monospace', fontSize: isV ? 20 : 17, letterSpacing: 4, color: accentHex, fontWeight: 700 }}>
+              {beat.sublabel}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
 
       {job.gsOverlay ? (
         <AbsoluteFill style={{ pointerEvents: 'none', zIndex: 25 }}>
@@ -190,14 +266,22 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </AbsoluteFill>
       ) : null}
 
+      {/* Audio: Crisp Voiceover + Dark Beat (0.18) + Gentle Soft Whoosh Transitions */}
       {job.audioFile ? <Audio src={staticFile(job.audioFile)} volume={1.0} /> : null}
-      <Loop durationInFrames={fps * 66}>
-        <Audio src={staticFile('audio/ambient_bed.wav')} volume={job.video?.ambient_volume ?? 0.26} />
-      </Loop>
-      {job.scenes.map((sc, idx) =>
+      {(job.video?.bg_beat_volume ?? 0.18) > 0 ? (
+        <Loop durationInFrames={fps * 36}>
+          <Audio src={staticFile('audio/bg_beat.wav')} volume={job.video?.bg_beat_volume ?? 0.18} />
+        </Loop>
+      ) : null}
+      {(job.video?.ambient_volume ?? 0) > 0 ? (
+        <Loop durationInFrames={fps * 66}>
+          <Audio src={staticFile('audio/ambient_bed.wav')} volume={job.video?.ambient_volume ?? 0} />
+        </Loop>
+      ) : null}
+      {scenes.map((sc, idx) =>
         idx > 0 ? (
-          <Sequence key={idx} from={Math.max(0, Math.round((sc.start - 0.25) * fps))} durationInFrames={22}>
-            <Audio src={staticFile('audio/soft_whoosh.wav')} volume={job.video?.whoosh_volume ?? 0.3} />
+          <Sequence key={idx} from={Math.max(0, Math.round((sc.start - 0.12) * fps))} durationInFrames={20}>
+            <Audio src={staticFile('audio/soft_whoosh.wav')} volume={job.video?.whoosh_volume ?? 0.16} />
           </Sequence>
         ) : null
       )}

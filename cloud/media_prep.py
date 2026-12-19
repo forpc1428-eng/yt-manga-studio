@@ -61,6 +61,31 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
                 shutil.copy2(os.path.join(tpl_dir, fname), os.path.join(pub_assets, fname))
                 resolved_panels[key] = f"assets/{fname}"
 
+    # 2b. Curated transparent seinen manga character library + hand-inked red arrows/circle
+    char_pack_dir = os.path.join(root, "assets", "character_pack")
+    pub_char_dir = os.path.join(pub, "char_pack")
+    char_pack_files = []
+    if os.path.isdir(char_pack_dir):
+        os.makedirs(pub_char_dir, exist_ok=True)
+        for fname in sorted(os.listdir(char_pack_dir)):
+            if fname.lower().endswith((".png", ".webp")):
+                shutil.copy2(os.path.join(char_pack_dir, fname), os.path.join(pub_char_dir, fname))
+                char_pack_files.append(f"char_pack/{fname}")
+
+    elem_dir = os.path.join(root, "assets", "elements")
+    pub_elem_dir = os.path.join(pub, "elements")
+    has_red_arrow = False
+    has_red_circle = False
+    if os.path.isdir(elem_dir):
+        os.makedirs(pub_elem_dir, exist_ok=True)
+        for fname in sorted(os.listdir(elem_dir)):
+            if fname.lower().endswith(".png"):
+                shutil.copy2(os.path.join(elem_dir, fname), os.path.join(pub_elem_dir, fname))
+                if fname == "red_arrow.png":
+                    has_red_arrow = True
+                if fname == "red_circle.png":
+                    has_red_circle = True
+
     # 3. Override with user custom panels if present (e.g., assets/panels/pullup.png)
     if os.path.isdir(panel_dir):
         for fname in os.listdir(panel_dir):
@@ -104,4 +129,11 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
             except Exception as exc:
                 print(f"[media] Green-screen chroma key skipped: {exc}")
 
-    return {"panels": resolved_panels, "bg_video": bg_public, "gs_overlay": gs_public}
+    return {
+        "panels": resolved_panels,
+        "char_pack": char_pack_files,
+        "has_red_arrow": has_red_arrow,
+        "has_red_circle": has_red_circle,
+        "bg_video": bg_public,
+        "gs_overlay": gs_public,
+    }

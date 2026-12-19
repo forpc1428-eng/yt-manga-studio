@@ -65,10 +65,12 @@ def fallback_script(topic: dict, mode: str) -> dict:
         return {
             "title": title,
             "scenes": [
-                {"label": "STOP", "sublabel": "FIX THIS FIRST", "accent": "red", "template": tpl, "narration": f"{title}. Most beginners rush every rep and lose all tension.", "imagePrompt": f"Standing calm front-3/4 warning gesture for {title}"},
-                {"label": "CONTROL", "sublabel": "3s LOWER", "accent": "green", "template": tpl, "narration": "Slow down. Brace your core hard, depress your shoulders, and control every single inch downward.", "imagePrompt": f"Strict controlled form exercise demonstration side profile for {title}"},
-                {"label": "SQUEEZE", "sublabel": "FULL RANGE", "accent": "green", "template": tpl, "narration": "Pause at peak tension for one calm second before returning all the way straight.", "imagePrompt": f"Contracted peak tension athletic pose showing defined target muscle for {title}"},
-                {"label": "REPEAT", "sublabel": "DISCIPLINE", "accent": "white", "template": "mindset", "narration": "Clean reps beat ego reps. Show up daily and let discipline compound.", "imagePrompt": "Heroic calm full-body front-3/4 standing stance showing sculpted athletic physique"},
+                {"label": "", "sublabel": "", "accent": "red", "template": tpl, "narration": f"{title}. Most guys chase volume and wonder why their physique stays flat.", "imagePrompt": f"Front-3/4 shirtless muscular manga athlete showing target zone for {title}"},
+                {"label": "", "sublabel": "", "accent": "white", "template": tpl, "narration": "Months of effort, same mirror reflection, zero real change.", "imagePrompt": "Athlete staring calmly into dark minimalist mirror reflection"},
+                {"label": "", "sublabel": "", "accent": "red", "template": tpl, "narration": "Stop rushing your reps and flaring out with momentum.", "imagePrompt": f"Calm coach warning finger gesture correcting mistake on {title}"},
+                {"label": "", "sublabel": "", "accent": "green", "template": tpl, "narration": "Tuck your elbows tight to forty-five degrees, pause cleanly, and squeeze.", "imagePrompt": f"Controlled front view exercise demonstration for {title}"},
+                {"label": "", "sublabel": "", "accent": "green", "template": tpl, "narration": "Keep your body rigid from head to heels. Three full seconds down.", "imagePrompt": f"Strict side profile exercise form for {title}"},
+                {"label": "", "sublabel": "", "accent": "white", "template": "mindset", "narration": "Simple form. Clean reps. Repeat it.", "imagePrompt": "Heroic calm sculpted monochrome manga physique outro"},
             ],
         }
     if mode == "short_60s":
@@ -113,7 +115,7 @@ def build_script(topic: dict, mode: str, studio: dict) -> dict:
             ],
         }
 
-    target_words = "72-85 words across 4 scenes" if mode == "short_30s" else "140-165 words across 6 scenes" if mode == "short_60s" else "580-660 words across 6-7 scenes"
+    target_words = "75-88 words across 6 snappy visual beats (3-5 seconds per beat)" if mode == "short_30s" else "140-165 words across 7 scenes" if mode == "short_60s" else "580-660 words across 6-7 scenes"
     prompt = f"""Write a clean, calm, authoritative minimalist fitness video script for: "{topic['title']}".
 Length: {target_words}.
 Return ONLY strict JSON matching:
@@ -199,25 +201,57 @@ def main():
     pub_assets_dir = os.path.join(ROOT, "engine", "public", "assets")
     img_hist = os.path.join(ROOT, "state", "image_history.json")
 
+    # Also ensure assets/audio/ has bg_beat.wav & soft_whoosh.wav (already in repo)
+    if args.mode == "short_30s" and len(script["scenes"]) < 6 and words:
+        # Automatically expand short 4-beat topics into 6-8 dynamic visual cuts matching Chest_Simplified_30s pacing!
+        expanded = []
+        extra_templates = ["mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
+        for i, sc in enumerate(script["scenes"]):
+            expanded.append(sc)
+            if len(sc.get("narration", "").split()) >= 18 and len(expanded) < 8:
+                parts = sc["narration"].split(". ")
+                if len(parts) >= 2:
+                    mid = len(parts) // 2
+                    sc["narration"] = ". ".join(parts[:mid]).strip() + "."
+                    expanded.append({
+                        "label": "", "sublabel": "", "accent": sc.get("accent", "green"),
+                        "template": extra_templates[(i + 2) % len(extra_templates)],
+                        "narration": ". ".join(parts[mid:]).strip(),
+                        "imagePrompt": sc.get("imagePrompt", ""),
+                    })
+        script["scenes"] = expanded
+
     scenes = []
     cursor = 0
+    used_char_keys = []
+    total_scenes = len(script["scenes"])
     for idx, sc in enumerate(script["scenes"]):
         cnt = max(1, len(sc.get("narration", "").split()))
         start_t = 0.0 if idx == 0 else words[min(cursor, len(words) - 1)]["start"]
         end_idx = min(len(words) - 1, cursor + cnt - 1)
         cursor = min(len(words), cursor + cnt)
-        end_t = total_dur if idx == len(script["scenes"]) - 1 else words[end_idx]["end"] + 0.25
+        end_t = total_dur if idx == total_scenes - 1 else words[end_idx]["end"] + 0.18
         tpl = sc.get("template", "back_lats")
         fallback = media["panels"].get(tpl) or media["panels"].get("back_lats") or "assets/back_lats.svg"
-        chosen = generate_unique_panel(ROOT, sc, idx, script["title"], orientation, studio.get("assets", {}), pub_assets_dir, fallback, img_hist)
-        scenes.append({
+        visual = generate_unique_panel(
+            ROOT, sc, idx, script["title"], orientation, studio.get("assets", {}),
+            pub_assets_dir, fallback, img_hist,
+            char_pack=media.get("char_pack", []),
+            used_char_keys=used_char_keys,
+            total_scenes=total_scenes,
+        )
+        scene_obj = {
             "start": round(start_t, 3),
-            "end": round(max(start_t + 2.5, end_t), 3),
+            "end": round(max(start_t + 2.0, end_t), 3),
             "label": sc.get("label", ""),
             "sublabel": sc.get("sublabel", ""),
             "accent": sc.get("accent", "white"),
-            "panel": chosen,
-        })
+            "panel": visual["panel"],
+        }
+        for opt_k in ("panelAlt", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "circle"):
+            if opt_k in visual:
+                scene_obj[opt_k] = visual[opt_k]
+        scenes.append(scene_obj)
 
     job = {
         "mode": "long" if is_long else "short",
@@ -226,6 +260,8 @@ def main():
         "audioFile": vo_rel,
         "bgVideo": media["bg_video"],
         "gsOverlay": media["gs_overlay"],
+        "hasRedArrow": media.get("has_red_arrow", False),
+        "hasRedCircle": media.get("has_red_circle", False),
         "style": studio.get("style", {}),
         "video": studio.get("video", {}),
         "scenes": scenes,

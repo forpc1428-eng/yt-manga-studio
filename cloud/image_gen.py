@@ -152,6 +152,7 @@ def _try_gemini_images(prompt: str, refs: list[dict], out_path: str) -> str:
                 }
                 resp = requests.post(url, json=payload, timeout=75)
                 if resp.status_code != 200:
+                    print(f"[img] gemini/{model} k{ki+1} HTTP {resp.status_code}: {resp.text[:140]}")
                     if resp.status_code in (404, 429, 503):
                         mark_cooldown(health, cid, resp.status_code, resp.text[:140])
                         dirty = True
@@ -187,6 +188,146 @@ def _try_pollinations_flux(prompt: str, seed: int, orientation: str, out_path: s
     return ""
 
 
+# Curated Chest_Simplified_30s-identical transparent manga poses + REAL moving rep pairs + red ink cues
+CHAR_LIBRARY_BEATS = {
+    "hook_chest": {
+        "panel": "char_pack/fatty_chest.png",
+        "panelAlt": "char_pack/muscular_chest.png",
+        "midSwap": True,
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 40, "featherEdge": True,
+        "circle": {"x": 42, "y": 47, "size": 280},
+    },
+    "mirror": {
+        "panel": "char_pack/dream_mirror.png",
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 20, "featherEdge": True,
+    },
+    "coach": {
+        "panel": "char_pack/coach_finger.png",
+        "scale": 0.88, "zoomFrom": 1.02, "zoomTo": 1.09, "yOffset": 30, "featherEdge": True,
+    },
+    "pushup_front": {
+        "panel": "char_pack/pushup_front_up.png",
+        "panelAlt": "char_pack/pushup_front_down.png",
+        "repSec": 2.2,
+        "scale": 0.98, "zoomFrom": 1.02, "zoomTo": 1.07, "yOffset": 20,
+        "arrows": [
+            {"x": 32, "y": 58, "rotate": 18, "size": 125, "bob": True},
+            {"x": 64, "y": 42, "rotate": 150, "size": 125, "bob": True},
+        ],
+    },
+    "pushup_side": {
+        "panel": "char_pack/pushup_side_up.png",
+        "panelAlt": "char_pack/pushup_side_down.png",
+        "repSec": 2.6,
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 30,
+        "arrows": [{"x": 25, "y": 69, "rotate": -90, "size": 115, "bob": True}],
+    },
+    "incline": {
+        "panel": "char_pack/incline_down.png",
+        "panelAlt": "char_pack/incline_up.png",
+        "repSec": 1.6,
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20,
+        "arrows": [{"x": 35, "y": 24, "rotate": -90, "size": 130, "bob": True}],
+    },
+    "cable": {
+        "panel": "char_pack/cable_start.png",
+        "panelAlt": "char_pack/cable_end.png",
+        "repSec": 1.6,
+        "scale": 0.98, "zoomFrom": 1.02, "zoomTo": 1.09, "yOffset": 10,
+        "arrows": [
+            {"x": 22, "y": 46, "rotate": 0, "size": 135, "bob": True},
+            {"x": 69, "y": 45, "rotate": 180, "size": 135, "bob": True},
+        ],
+    },
+    "hero": {
+        "panel": "char_pack/muscular_chest.png",
+        "scale": 0.98, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 30, "featherEdge": True,
+    },
+    "hero_full": {
+        "panel": "char_pack/day90_hero.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+    },
+    "day1": {
+        "panel": "char_pack/day1_exhausted.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 25, "featherEdge": True,
+    },
+    "decline": {
+        "panel": "char_pack/decline_pushup.png",
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20,
+        "arrows": [{"x": 28, "y": 64, "rotate": -90, "size": 115, "bob": True}],
+    },
+    "recovery": {
+        "panel": "char_pack/recovery_hourglass.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20, "featherEdge": True,
+    },
+    "core": {
+        "panel": "char_pack/flex_core.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 25, "featherEdge": True,
+    },
+    "fatigue": {
+        "panel": "char_pack/fatigue.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 25, "featherEdge": True,
+    },
+    "point": {
+        "panel": "char_pack/you_point.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 25, "featherEdge": True,
+    },
+}
+
+DEFAULT_BEAT_SEQUENCE = ["hook_chest", "mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
+
+
+def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available: set[str], used_keys: list[str]) -> dict:
+    """Pick the best matching transparent manga pose + rep pair + arrows (ZERO stick SVGs ever!)."""
+    text = f"{scene.get('template', '')} {scene.get('imagePrompt', '')} {scene.get('narration', '')} {scene.get('label', '')}".lower()
+
+    candidates = []
+    if scene_idx == 0:
+        candidates = ["hook_chest", "hero", "point"]
+    elif scene_idx == total_scenes - 1:
+        candidates = ["hero", "hero_full", "hook_chest"]
+    elif any(k in text for k in ("mirror", "flat", "month", "look", "dream", "reflection", "wish", "skinny")):
+        candidates = ["mirror", "day1", "fatigue"]
+    elif any(k in text for k in ("stop", "wrong", "mistake", "ruin", "never", "trap", "burn", "pain", "flare")):
+        candidates = ["coach", "point", "day1", "fatigue"]
+    elif any(k in text for k in ("incline", "upper", "dumbbell", "bench", "shelf", "table", "row", "pull")):
+        candidates = ["incline", "cable", "decline", "pushup_side"]
+    elif any(k in text for k in ("cable", "fly", "squeeze", "center", "inner", "contract", "pause", "pinch")):
+        candidates = ["cable", "pushup_front", "incline"]
+    elif any(k in text for k in ("plank", "rigid", "line", "heel", "slow", "three", "3s", "second", "negative", "lower")):
+        candidates = ["pushup_side", "decline", "core"]
+    elif any(k in text for k in ("elbow", "45", "tuck", "grip", "push", "press", "rep")):
+        candidates = ["pushup_front", "pushup_side", "incline", "decline"]
+    elif any(k in text for k in ("rest", "recover", "sleep", "time", "day", "week")):
+        candidates = ["recovery", "day1", "mirror"]
+    elif any(k in text for k in ("core", "abs", "brace", "crunch", "hollow")):
+        candidates = ["core", "pushup_side", "hero_full"]
+
+    # Always add the cinematic Chest_Simplified_30s progression as fallbacks
+    seq_key = DEFAULT_BEAT_SEQUENCE[scene_idx % len(DEFAULT_BEAT_SEQUENCE)]
+    candidates.extend([seq_key] + DEFAULT_BEAT_SEQUENCE + list(CHAR_LIBRARY_BEATS.keys()))
+
+    chosen_key = None
+    for k in candidates:
+        spec = CHAR_LIBRARY_BEATS[k]
+        if spec["panel"] in available and k not in used_keys[-2:]:
+            chosen_key = k
+            break
+    if not chosen_key:
+        for k in candidates:
+            if CHAR_LIBRARY_BEATS[k]["panel"] in available:
+                chosen_key = k
+                break
+    if not chosen_key:
+        return {}
+
+    used_keys.append(chosen_key)
+    spec = dict(CHAR_LIBRARY_BEATS[chosen_key])
+    if spec.get("panelAlt") and spec["panelAlt"] not in available:
+        spec.pop("panelAlt", None)
+    return spec
+
+
 def generate_unique_panel(
     root: str,
     scene: dict,
@@ -197,10 +338,17 @@ def generate_unique_panel(
     pub_assets_dir: str,
     fallback_panel: str,
     history_path: str,
-) -> str:
-    """Return relative public asset path for a unique freshly generated & chroma-keyed PNG panel."""
+    char_pack: list[str] | None = None,
+    used_char_keys: list[str] | None = None,
+    total_scenes: int = 6,
+) -> dict:
+    """Return a rich scene visual dict matching Chest_Simplified_30s.mp4 quality (NEVER random anime girls or stick SVGs)."""
+    available = set(char_pack or [])
+    used_keys = used_char_keys if used_char_keys is not None else []
+    curated = pick_curated_beat(scene, scene_idx, total_scenes, available, used_keys) if available else {}
+
     if not bool(assets_cfg.get("generate_new_images", True)):
-        return fallback_panel
+        return curated or {"panel": fallback_panel}
 
     hist = {"used_hashes": [], "generated": []}
     if os.path.isfile(history_path):
@@ -228,7 +376,8 @@ def generate_unique_panel(
     out_abs = os.path.join(pub_assets_dir, out_name)
 
     source = _try_gemini_images(prompt, refs, out_abs)
-    if not source and bool(assets_cfg.get("free_image_fallback", True)):
+    # Only use Pollinations if explicitly opted in (disabled by default — fails character lock)
+    if not source and bool(assets_cfg.get("free_image_fallback", False)):
         source = _try_pollinations_flux(prompt, seed, orientation, out_abs)
 
     if source:
@@ -240,7 +389,18 @@ def generate_unique_panel(
         with open(history_path, "w", encoding="utf-8") as f:
             json.dump(hist, f, indent=2)
         print(f"[img] Fresh keyed PNG ({source}) -> {out_name}")
-        return f"assets/{out_name}"
+        return {
+            "panel": f"assets/{out_name}",
+            "scale": 0.96,
+            "zoomFrom": 1.0,
+            "zoomTo": 1.07,
+            "yOffset": 24,
+            "featherEdge": True,
+        }
+
+    if curated:
+        print(f"[img] Scene {scene_idx}: Gemini quota/unavailable -> curated transparent manga pose: {curated['panel']}" + (f" <-> {curated['panelAlt']}" if curated.get("panelAlt") else ""))
+        return curated
 
     print(f"[img] Scene {scene_idx}: using safe fallback -> {fallback_panel}")
-    return fallback_panel
+    return {"panel": fallback_panel}
