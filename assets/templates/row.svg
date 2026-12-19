@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <filter id="glowR" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#0B0B10" stroke-width="2.5" opacity="0.45"/>
+    </pattern>
+  </defs>
+  
+          <rect x="110" y="230" width="580" height="28" rx="6" fill="#F8FAFC"/>
+          <rect x="135" y="258" width="22" height="390" fill="#94A3B8"/>
+          <rect x="643" y="258" width="22" height="390" fill="#94A3B8"/>
+          <line x1="165" y1="620" x2="585" y2="415" stroke="#10B981" stroke-width="7" stroke-dasharray="18 12" filter="url(#glowG)"/>
+          <circle cx="575" cy="400" r="38" fill="#14141F" stroke="#F8FAFC" stroke-width="7"/>
+          <line x1="535" y1="430" x2="180" y2="610" stroke="#F8FAFC" stroke-width="32" stroke-linecap="round"/>
+          <line x1="485" y1="455" x2="485" y2="255" stroke="#F8FAFC" stroke-width="20" stroke-linecap="round"/>
+          <ellipse cx="470" cy="470" rx="46" ry="22" transform="rotate(-26 470 470)" fill="#E11D48" filter="url(#glowR)"/>
+          <circle cx="176" cy="618" r="20" stroke="#10B981" stroke-width="6" fill="none" filter="url(#glowG)"/>
+        
+</svg>

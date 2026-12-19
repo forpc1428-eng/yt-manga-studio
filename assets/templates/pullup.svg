@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <filter id="glowR" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#0B0B10" stroke-width="2.5" opacity="0.45"/>
+    </pattern>
+  </defs>
+  
+          <line x1="90" y1="150" x2="710" y2="150" stroke="#F8FAFC" stroke-width="16" stroke-linecap="round"/>
+          <line x1="120" y1="150" x2="120" y2="700" stroke="#475569" stroke-width="8"/>
+          <line x1="680" y1="150" x2="680" y2="700" stroke="#475569" stroke-width="8"/>
+          <circle cx="400" cy="275" r="46" fill="#14141F" stroke="#F8FAFC" stroke-width="7"/>
+          <path d="M290 150 L290 250 L330 330 M510 150 L510 250 L470 330" stroke="#F8FAFC" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M330 330 L470 330 L448 505 L352 505 Z" fill="#111118" stroke="#F8FAFC" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M338 355 L392 420 L370 475 Z" fill="#E11D48" filter="url(#glowR)"/>
+          <path d="M462 355 L408 420 L430 475 Z" fill="#E11D48" filter="url(#glowR)"/>
+          <path d="M358 505 L380 650 M442 505 L410 650" stroke="#F8FAFC" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="290" cy="150" r="14" fill="#10B981" filter="url(#glowG)"/>
+          <circle cx="510" cy="150" r="14" fill="#10B981" filter="url(#glowG)"/>
+        
+</svg>

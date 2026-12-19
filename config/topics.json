@@ -1,0 +1,758 @@
+{
+  "niche": "gym_calisthenics",
+  "description": "100 default Gym / Calisthenics Shorts + 25 4-minute Long video blueprints. Edit freely or add custom niches in the Control Center.",
+  "shorts": [
+    {
+      "id": "s001",
+      "category": "lats",
+      "template": "back_lats",
+      "title": "Why Your Lats Never Grow From Rows"
+    },
+    {
+      "id": "s002",
+      "category": "lats",
+      "template": "pullup",
+      "title": "The 2-Second Scapular Rule Before Every Pull-Up"
+    },
+    {
+      "id": "s003",
+      "category": "lats",
+      "template": "row",
+      "title": "No Pull-Up Bar? Use Your Dining Table"
+    },
+    {
+      "id": "s004",
+      "category": "lats",
+      "template": "towel_pull",
+      "title": "The Towel Hack That Wakes Up Dead Lats"
+    },
+    {
+      "id": "s005",
+      "category": "lats",
+      "template": "back_lats",
+      "title": "3-Move Home Lat Blueprint (Zero Gym)"
+    },
+    {
+      "id": "s006",
+      "category": "lats",
+      "template": "pullup",
+      "title": "Drive Your Elbows Into Your Back Pockets"
+    },
+    {
+      "id": "s007",
+      "category": "lats",
+      "template": "row",
+      "title": "Inverted Row Mistake: Why Hip Sag Kills Gains"
+    },
+    {
+      "id": "s008",
+      "category": "lats",
+      "template": "back_lats",
+      "title": "Width vs Thickness: Train the Right Angle"
+    },
+    {
+      "id": "s009",
+      "category": "lats",
+      "template": "towel_pull",
+      "title": "Why Mind-Muscle Connection Fixes Flat Backs"
+    },
+    {
+      "id": "s010",
+      "category": "lats",
+      "template": "pullup",
+      "title": "Stop Flaring Elbows Out on Lat Pulldowns"
+    },
+    {
+      "id": "s011",
+      "category": "lats",
+      "template": "row",
+      "title": "45-Degree Elbows: The Sweet Spot for Mid-Back"
+    },
+    {
+      "id": "s012",
+      "category": "lats",
+      "template": "back_lats",
+      "title": "Dead Hang Decompression for Bigger Lats"
+    },
+    {
+      "id": "s013",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Stop Doing Ultra-Wide Grip Pull-Ups"
+    },
+    {
+      "id": "s014",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Thumbs Over vs Thumbs Under on Pull-Ups"
+    },
+    {
+      "id": "s015",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Can't Do 1 Pull-Up? Do 3-Second Negatives"
+    },
+    {
+      "id": "s016",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Zero to 10 Pull-Ups: Exact Weekly Progression"
+    },
+    {
+      "id": "s017",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Why Swinging Legs Ruins Your Pull-Up Strength"
+    },
+    {
+      "id": "s018",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Chin-Ups vs Pull-Ups: Which Builds Bigger Lats"
+    },
+    {
+      "id": "s019",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Fix Dead-Hang Shoulder Pain in 10 Seconds"
+    },
+    {
+      "id": "s020",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Pause at the Top for 1 Second to Explode Growth"
+    },
+    {
+      "id": "s021",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Grease the Groove: Double Your Pull-Up Reps"
+    },
+    {
+      "id": "s022",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Why Partial Pull-Ups Beat Half-Rep Ego Pulling"
+    },
+    {
+      "id": "s023",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Why Your Push-Ups Only Hurt Your Shoulders"
+    },
+    {
+      "id": "s024",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Tuck Elbows to 45 Degrees for Instant Chest Activation"
+    },
+    {
+      "id": "s025",
+      "category": "chest",
+      "template": "pushup",
+      "title": "3-Second Negative Push-Ups Build Serious Mass"
+    },
+    {
+      "id": "s026",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Decline Push-Ups Hit Upper Chest Without a Bench"
+    },
+    {
+      "id": "s027",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Diamond Push-Ups: Triceps vs Inner Chest Truth"
+    },
+    {
+      "id": "s028",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Stop Letting Your Lower Back Sag on Push-Ups"
+    },
+    {
+      "id": "s029",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Hands Too Wide? Here Is the Real Chest Grip"
+    },
+    {
+      "id": "s030",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Deficit Push-Ups: Add 30% More Stretch at Home"
+    },
+    {
+      "id": "s031",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Slow Eccentric Push-Up Challenge (10 Reps Only)"
+    },
+    {
+      "id": "s032",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Fix Wrist Pain During Push-Ups With 1 Grip Shift"
+    },
+    {
+      "id": "s033",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Archer Push-Ups: Build One-Arm Strength at Home"
+    },
+    {
+      "id": "s034",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Chest Squeeze Cue: Push Hands Together Without Moving"
+    },
+    {
+      "id": "s035",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Build 3D Shoulders at Home With Pike Push-Ups"
+    },
+    {
+      "id": "s036",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Side Delt Fix: Stop Shrugging on Lateral Raises"
+    },
+    {
+      "id": "s037",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Why Rear Delts Create the Wide Aesthetic Look"
+    },
+    {
+      "id": "s038",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Backpack Lateral Raises for Capped Shoulders"
+    },
+    {
+      "id": "s039",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Handstand Wall Hold: 30 Seconds for Boulder Delts"
+    },
+    {
+      "id": "s040",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Fix Rounded Shoulders With 1 Daily Pull Exercise"
+    },
+    {
+      "id": "s041",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Lead With Your Pinky or Thumb on Side Raises?"
+    },
+    {
+      "id": "s042",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Front Delts Are Overtrained: Do More Rear Delts"
+    },
+    {
+      "id": "s043",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Shoulder Blade Mobility Warm-Up in 60 Seconds"
+    },
+    {
+      "id": "s044",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Towel Face Pulls Fix Desk Posture Fast"
+    },
+    {
+      "id": "s045",
+      "category": "arms",
+      "template": "arms",
+      "title": "Why Triceps Are 2/3 of Your Arm Size"
+    },
+    {
+      "id": "s046",
+      "category": "arms",
+      "template": "arms",
+      "title": "Chair Dips Mistake That Destroys Your Rotator Cuff"
+    },
+    {
+      "id": "s047",
+      "category": "arms",
+      "template": "arms",
+      "title": "Towel Bicep Curls: Maximum Tension Zero Dumbbells"
+    },
+    {
+      "id": "s048",
+      "category": "arms",
+      "template": "arms",
+      "title": "Supinate Your Wrist for Peak Bicep Contraction"
+    },
+    {
+      "id": "s049",
+      "category": "arms",
+      "template": "arms",
+      "title": "Bodyweight Skullcrushers on Any Kitchen Counter"
+    },
+    {
+      "id": "s050",
+      "category": "arms",
+      "template": "arms",
+      "title": "Forearm Grip Trick: Hang 60 Seconds a Day"
+    },
+    {
+      "id": "s051",
+      "category": "arms",
+      "template": "arms",
+      "title": "Chin-Up Hold at 90 Degrees Blasts Biceps"
+    },
+    {
+      "id": "s052",
+      "category": "arms",
+      "template": "arms",
+      "title": "Stop Swinging Your Torso During Every Curl"
+    },
+    {
+      "id": "s053",
+      "category": "arms",
+      "template": "arms",
+      "title": "Full Elbow Extension Doubles Tricep Growth"
+    },
+    {
+      "id": "s054",
+      "category": "arms",
+      "template": "arms",
+      "title": "Simple 2-Move Arm Finisher After Every Workout"
+    },
+    {
+      "id": "s055",
+      "category": "core",
+      "template": "core",
+      "title": "Stop Doing 100 Crunches: Build Abs With Tension"
+    },
+    {
+      "id": "s056",
+      "category": "core",
+      "template": "core",
+      "title": "Hollow Body Hold: The Real 6-Pack Secret"
+    },
+    {
+      "id": "s057",
+      "category": "core",
+      "template": "core",
+      "title": "RKC Plank Beats a 5-Minute Boring Plank"
+    },
+    {
+      "id": "s058",
+      "category": "core",
+      "template": "core",
+      "title": "Hanging Knee Raises: Curl Your Pelvis Up First"
+    },
+    {
+      "id": "s059",
+      "category": "core",
+      "template": "core",
+      "title": "Dead Bug Exercise Fixes Lower Back Pain & Core"
+    },
+    {
+      "id": "s060",
+      "category": "core",
+      "template": "core",
+      "title": "Why Vacuum Holds Tighten Your Waistline"
+    },
+    {
+      "id": "s061",
+      "category": "core",
+      "template": "core",
+      "title": "Bicycle Crunch Mistake Everyone Makes With Their Neck"
+    },
+    {
+      "id": "s062",
+      "category": "core",
+      "template": "core",
+      "title": "Side Plank Dips for Crisp Oblique Lines"
+    },
+    {
+      "id": "s063",
+      "category": "core",
+      "template": "core",
+      "title": "Lower Abs Are Trained From the Bottom Up"
+    },
+    {
+      "id": "s064",
+      "category": "core",
+      "template": "core",
+      "title": "Brace Like You Are About to Take a Punch"
+    },
+    {
+      "id": "s065",
+      "category": "legs",
+      "template": "legs",
+      "title": "Bulgarian Split Squats: Most Brutal Home Leg Move"
+    },
+    {
+      "id": "s066",
+      "category": "legs",
+      "template": "legs",
+      "title": "Deep Squat Stretch Beats Heavy Half-Reps"
+    },
+    {
+      "id": "s067",
+      "category": "legs",
+      "template": "legs",
+      "title": "Heel-Elevated Squats Target Quads Without Weights"
+    },
+    {
+      "id": "s068",
+      "category": "legs",
+      "template": "legs",
+      "title": "Single-Leg Calf Raise Pause Builds Actual Calves"
+    },
+    {
+      "id": "s069",
+      "category": "legs",
+      "template": "legs",
+      "title": "Glute Bridge Squeeze Fixes Weak Posterior Chain"
+    },
+    {
+      "id": "s070",
+      "category": "legs",
+      "template": "legs",
+      "title": "Pistol Squat Progression From Zero in 4 Steps"
+    },
+    {
+      "id": "s071",
+      "category": "legs",
+      "template": "legs",
+      "title": "Wall Sit Burner: 60 Seconds to Iron Quads"
+    },
+    {
+      "id": "s072",
+      "category": "legs",
+      "template": "legs",
+      "title": "Nordic Curl Setup Using Your Couch or Bed"
+    },
+    {
+      "id": "s073",
+      "category": "legs",
+      "template": "legs",
+      "title": "Why Skipping Legs Hurts Your Upper Body Hormones"
+    },
+    {
+      "id": "s074",
+      "category": "legs",
+      "template": "legs",
+      "title": "Tempo Squats (3s Down, 1s Pause) Torch Legs"
+    },
+    {
+      "id": "s075",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Fix Nerd Neck in 2 Minutes a Day"
+    },
+    {
+      "id": "s076",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Thoracic Spine Twist Unlocks Deeper Squats"
+    },
+    {
+      "id": "s077",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Anterior Pelvic Tilt: Why Your Belly Sticks Out"
+    },
+    {
+      "id": "s078",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Dead Hang 2 Minutes a Day: Real Spine Benefits"
+    },
+    {
+      "id": "s079",
+      "category": "mobility",
+      "template": "posture",
+      "title": "90/90 Hip Stretch Unlocks Tight Desk Hips"
+    },
+    {
+      "id": "s080",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Tight Chest Pulls Shoulders Forward: Open It Fast"
+    },
+    {
+      "id": "s081",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Ankle Mobility Test You Can Try Right Now"
+    },
+    {
+      "id": "s082",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Best 3-Minute Morning Mobility Flow"
+    },
+    {
+      "id": "s083",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Protein Math Simplified: How Much You Actually Need"
+    },
+    {
+      "id": "s084",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Why Drinking Calories Ruins Your Lean Cut"
+    },
+    {
+      "id": "s085",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "10,000 Steps Beats Brutal 45-Minute Running"
+    },
+    {
+      "id": "s086",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Sleep 6 Hours vs 8 Hours for Muscle Growth"
+    },
+    {
+      "id": "s087",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Water Before Meals: Simple Fat Loss Habit"
+    },
+    {
+      "id": "s088",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "High-Protein Budget Foods for Students"
+    },
+    {
+      "id": "s089",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "You Cannot Spot-Reduce Belly Fat: Do This Instead"
+    },
+    {
+      "id": "s090",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Recomp vs Bulk vs Cut: Pick the Right One"
+    },
+    {
+      "id": "s091",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Consistency Beats Intensity Every Single Time"
+    },
+    {
+      "id": "s092",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Progressive Overload Without Buying Heavier Weights"
+    },
+    {
+      "id": "s093",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "The 2-Day Rule That Stops You From Quitting"
+    },
+    {
+      "id": "s094",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Why Training to Failure Every Set Kills Recovery"
+    },
+    {
+      "id": "s095",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Rest 2 Minutes Between Hard Sets for More Reps"
+    },
+    {
+      "id": "s096",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Track Your Reps or Stay the Same Forever"
+    },
+    {
+      "id": "s097",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Why 3 Days a Week Beats 6 Random Gym Days"
+    },
+    {
+      "id": "s098",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Your First 90 Days: Realistic Muscle Timeline"
+    },
+    {
+      "id": "s099",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Junk Volume Explained in 30 Seconds"
+    },
+    {
+      "id": "s100",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "One Good Rep Beats Five Sloppy Ego Reps"
+    }
+  ],
+  "longs": [
+    {
+      "id": "l001",
+      "category": "lats",
+      "template": "back_lats",
+      "title": "Lats Simplified at Home: Complete 3-Move V-Taper Guide"
+    },
+    {
+      "id": "l002",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "From 0 to 10 Strict Pull-Ups: Full Home Roadmap"
+    },
+    {
+      "id": "l003",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Build a Wide Chest at Home: Complete Push-Up Blueprint"
+    },
+    {
+      "id": "l004",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "3D Shoulders With Zero Gym: Exact Form & Weekly Plan"
+    },
+    {
+      "id": "l005",
+      "category": "arms",
+      "template": "arms",
+      "title": "Bigger Arms at Home: Biceps, Triceps & Forearm System"
+    },
+    {
+      "id": "l006",
+      "category": "core",
+      "template": "core",
+      "title": "Visible Abs Simplified: Tension, Diet & 3-Move Routine"
+    },
+    {
+      "id": "l007",
+      "category": "legs",
+      "template": "legs",
+      "title": "Home Leg Day That Actually Builds Mass (No Barbell)"
+    },
+    {
+      "id": "l008",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Fix Posture, Nerd Neck & Rounded Shoulders in 30 Days"
+    },
+    {
+      "id": "l009",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Lean Physique Nutrition Simplified for Beginners"
+    },
+    {
+      "id": "l010",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "How to Progress Calisthenics Forever Without Weights"
+    },
+    {
+      "id": "l011",
+      "category": "lats",
+      "template": "row",
+      "title": "Back Thickness vs Width: Complete Biomechanics Guide"
+    },
+    {
+      "id": "l012",
+      "category": "chest",
+      "template": "pushup",
+      "title": "Upper, Mid & Lower Chest: Target Every Fiber at Home"
+    },
+    {
+      "id": "l013",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Top 7 Pull-Up Mistakes Killing Your Back Gains"
+    },
+    {
+      "id": "l014",
+      "category": "core",
+      "template": "core",
+      "title": "Why Your Lower Back Hurts & How to Bulletproof Your Core"
+    },
+    {
+      "id": "l015",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "The Minimalist 3-Day Full-Body Home Workout Blueprint"
+    },
+    {
+      "id": "l016",
+      "category": "shoulders",
+      "template": "shoulder",
+      "title": "Fix Shoulder Pain While Training Push & Pull"
+    },
+    {
+      "id": "l017",
+      "category": "legs",
+      "template": "legs",
+      "title": "Knee-Friendly Home Leg Strengthening Complete Guide"
+    },
+    {
+      "id": "l018",
+      "category": "nutrition",
+      "template": "nutrition",
+      "title": "Body Recomposition Explained: Lose Fat & Build Muscle"
+    },
+    {
+      "id": "l019",
+      "category": "arms",
+      "template": "arms",
+      "title": "How to Break an Arm Growth Plateau Using Tempo"
+    },
+    {
+      "id": "l020",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Sleep, Recovery & Stress: The Hidden Half of Gains"
+    },
+    {
+      "id": "l021",
+      "category": "lats",
+      "template": "towel_pull",
+      "title": "Mind-Muscle Connection: Actually Feel Every Back Rep"
+    },
+    {
+      "id": "l022",
+      "category": "pullups",
+      "template": "pullup",
+      "title": "Weighted vs Tempo Pull-Ups: Which Builds More Wings"
+    },
+    {
+      "id": "l023",
+      "category": "chest",
+      "template": "pushup",
+      "title": "100 Push-Ups a Day Challenge: Real Truth & Better Plan"
+    },
+    {
+      "id": "l024",
+      "category": "mobility",
+      "template": "posture",
+      "title": "Ultimate 10-Minute Daily Mobility & Warm-Up Routine"
+    },
+    {
+      "id": "l025",
+      "category": "mindset",
+      "template": "mindset",
+      "title": "Your Complete 90-Day Home Physique Transformation Plan"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "channel": {
+    "name": "YOUR CHANNEL",
+    "handle": "@yourchannel",
+    "default_niche": "gym_calisthenics",
+    "privacy": "private",
+    "schedule_peaks_ist": ["12:00", "19:00"],
+    "long_cadence_days": 2
+  },
+  "style": {
+    "theme": "ultra_minimal_manga",
+    "bg_primary": "#06060A",
+    "bg_glow": "#1B0B2E",
+    "text_primary": "#F8FAFC",
+    "accent_target": "#E11D48",
+    "accent_cue": "#10B981",
+    "accent_muted": "#94A3B8",
+    "font_display": "Impact, 'Arial Black', sans-serif",
+    "font_body": "Inter, system-ui, -apple-system, sans-serif",
+    "caption_words_per_chunk": 3
+  },
+  "voice": {
+    "provider": "edge-tts",
+    "voice_name": "en-US-AndrewNeural",
+    "rate_short": "+6%",
+    "rate_long": "+0%",
+    "pitch": "-4Hz"
+  },
+  "video": {
+    "short_width": 1080,
+    "short_height": 1920,
+    "long_width": 1920,
+    "long_height": 1080,
+    "fps": 30,
+    "crf": 20,
+    "bg_music_volume": 0.16,
+    "sfx_volume": 0.45
+  },
+  "assets": {
+    "background_video": "",
+    "background_video_opacity": 0.35,
+    "green_screen_overlay": "",
+    "green_screen_color": "0x00FF00",
+    "green_screen_similarity": 0.28,
+    "green_screen_blend": 0.08,
+    "use_gemini_panels": false,
+    "panel_fallback": "svg"
+  },
+  "ai": {
+    "primary_provider": "gemini",
+    "gemini_model": "gemini-2.5-flash",
+    "fallback_order": ["gemini", "groq", "openrouter", "openai"]
+  }
+}

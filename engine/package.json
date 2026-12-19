@@ -1,0 +1,16 @@
+{
+  "name": "yt-manga-studio-engine",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:short": "remotion render src/index.ts ShortVideo ../out/short.mp4 --codec=h264 --crf=20 --audio-codec=aac",
+    "render:long": "remotion render src/index.ts LongVideo ../out/long.mp4 --codec=h264 --crf=20 --audio-codec=aac"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  }
+}

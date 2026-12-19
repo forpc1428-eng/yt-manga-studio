@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <filter id="glowR" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowG" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#0B0B10" stroke-width="2.5" opacity="0.45"/>
+    </pattern>
+  </defs>
+  
+          <line x1="120" y1="620" x2="680" y2="620" stroke="#F8FAFC" stroke-width="6"/>
+          <rect x="150" y="530" width="66" height="90" rx="8" fill="#1E293B" stroke="#F8FAFC" stroke-width="4"/>
+          <rect x="255" y="455" width="66" height="165" rx="8" fill="#334155" stroke="#F8FAFC" stroke-width="4"/>
+          <rect x="360" y="370" width="66" height="250" rx="8" fill="#475569" stroke="#F8FAFC" stroke-width="4"/>
+          <rect x="465" y="275" width="66" height="345" rx="8" fill="#E11D48" stroke="#F8FAFC" stroke-width="4" filter="url(#glowR)"/>
+          <rect x="570" y="170" width="66" height="450" rx="8" fill="#10B981" stroke="#F8FAFC" stroke-width="4" filter="url(#glowG)"/>
+          <path d="M165 490 L300 405 L430 305 L600 125" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <polygon points="585,112 622,102 612,140" fill="#F8FAFC"/>
+        
+</svg>

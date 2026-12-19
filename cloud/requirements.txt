@@ -1,0 +1,9 @@
+edge-tts>=7.0.0
+numpy>=1.26.0
+scipy>=1.11.0
+pillow>=10.0.0
+requests>=2.31.0
+imageio-ffmpeg>=0.5.1
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+google-auth-oauthlib>=1.2.0

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YT Manga Studio — Control Center</title>
+  <link rel="stylesheet" href="styles/minimal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">ZERO-LAPTOP AUTOMATION</div>
+        <h1>YT Manga Studio</h1>
+      </div>
+      <div class="status-pill" id="connPill">Not Connected</div>
+    </header>
+
+    <main class="grid">
+      <!-- 1. Connect GitHub Repo -->
+      <section class="card">
+        <div class="card-title">01 · Connect Your GitHub</div>
+        <p class="muted">Auto-detects your fork/template. Paste a fine-grained GitHub token (<code>repo</code> + <code>secrets</code> + <code>actions</code>) to control everything from any browser or phone.</p>
+        <div class="row">
+          <input id="repoInput" placeholder="username/yt-manga-studio" />
+          <input id="ghToken" type="password" placeholder="ghp_... GitHub PAT (stored in browser only)" />
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnConnect">Connect Repo</button>
+          <a class="btn ghost" id="btnOpenActions" target="_blank" rel="noreferrer">Open Actions ↗</a>
+        </div>
+      </section>
+
+      <!-- 2. Keys & One-Click YouTube Connect -->
+      <section class="card">
+        <div class="card-title">02 · API Keys &amp; YouTube OAuth</div>
+        <p class="muted">Encrypted client-side (NaCl SealedBox) straight into <strong>your</strong> GitHub Secrets. Never stored on any server.</p>
+        <label>Gemini API Key(s) <span class="hint">one per line · optional (falls back to 100 built-in topics)</span></label>
+        <textarea id="geminiKeys" rows="2" placeholder="AIza..."></textarea>
+        <div class="actions">
+          <button class="btn primary" id="btnSaveGemini">Save GEMINI_KEYS</button>
+        </div>
+
+        <div class="divider"></div>
+        <label>YouTube Token JSON <span class="hint">from OAuth one-click helper · sets YOUTUBE_TOKEN_JSON</span></label>
+        <textarea id="ytToken" rows="2" placeholder='{"token":"...","refresh_token":"...","client_id":"...","client_secret":"..."}'></textarea>
+        <div class="actions">
+          <button class="btn accent" id="btnSaveYT">Connect YouTube</button>
+          <button class="btn ghost" id="btnSaveDrive">Save Drive Token</button>
+        </div>
+      </section>
+
+      <!-- 3. Customize Style & Custom Assets -->
+      <section class="card">
+        <div class="card-title">03 · Style &amp; Custom Assets</div>
+        <p class="muted">Clean defaults are built in. Customize BG video, green-screen chroma key, voice, or colors anytime — saved directly to <code>config/studio.json</code>.</p>
+        <div class="row">
+          <div>
+            <label>Channel Label</label>
+            <input id="cfgName" value="YOUR CHANNEL" />
+          </div>
+          <div>
+            <label>Voice (Edge-TTS)</label>
+            <select id="cfgVoice">
+              <option value="en-US-AndrewNeural">Andrew (Deep Male)</option>
+              <option value="en-US-BrianNeural">Brian (Crisp Male)</option>
+              <option value="en-US-ChristopherNeural">Christopher (Calm)</option>
+              <option value="en-US-AvaNeural">Ava (Neutral Female)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Background Video Path <span class="hint">optional .mp4</span></label>
+            <input id="cfgBgVideo" placeholder="assets/backgrounds/loop.mp4" />
+          </div>
+          <div>
+            <label>Green-Screen Overlay <span class="hint">auto chroma-keyed</span></label>
+            <input id="cfgGreenScreen" placeholder="assets/greenscreen/fx.mp4" />
+          </div>
+        </div>
+        <div class="row three">
+          <div>
+            <label>Target Color</label>
+            <input id="cfgRed" type="color" value="#E11D48" />
+          </div>
+          <div>
+            <label>Cue Color</label>
+            <input id="cfgGreen" type="color" value="#10B981" />
+          </div>
+          <div>
+            <label>Privacy</label>
+            <select id="cfgPrivacy">
+              <option value="private">Private (Safe)</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="scheduled">Scheduled (+2h)</option>
+              <option value="public">Public</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnSaveStudio">Save studio.json</button>
+          <button class="btn ghost" id="btnLoadStudio">Reload</button>
+        </div>
+      </section>
+
+      <!-- 4. Launch Anytime (No Laptop Needed) -->
+      <section class="card">
+        <div class="card-title">04 · Manual Launch</div>
+        <p class="muted">Runs automatically <strong>2 Shorts/day</strong> + <strong>1 × 4-min Long every 2 days</strong>. Or launch one immediately:</p>
+        <label>Optional Custom Topic <span class="hint">leave blank to pull next from your 100 gym topics</span></label>
+        <input id="customTopic" placeholder="e.g. Fix Lower Back Pain on Rows" />
+        <div class="actions">
+          <button class="btn accent" id="btnRunShort">▶ Run Short Now</button>
+          <button class="btn primary" id="btnRunLong">▶ Run 4-Min Long</button>
+          <button class="btn ghost" id="btnDryRun">Dry Run Test</button>
+        </div>
+        <div class="log-box" id="logBox">Ready.</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Ultra-Minimal Manga Studio · 100 Built-in Gym Topics · Zero Hardcoded Accounts</span>
+      <a href="../skills/SKILL.md" target="_blank">Agent Skill Doc</a>
+    </footer>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: Weekly AI Key Healthcheck
+
+on:
+  schedule:
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Probe configured AI keys
+        env:
+          GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
+          GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
+          OPENROUTER_KEYS: ${{ secrets.OPENROUTER_KEYS }}
+          OPENAI_KEYS: ${{ secrets.OPENAI_KEYS }}
+        run: |
+          python -c "import json, datetime, sys; sys.path.insert(0,'cloud'); from router import probe_keys; d={'last_checked': datetime.datetime.utcnow().isoformat()+'Z', 'healthy': probe_keys()}; print(json.dumps(d, indent=2)); open('state/model_health.json','w').write(json.dumps(d, indent=2))"
+      - run: |
+          git config user.name "yt-manga-bot"
+          git config user.email "actions@github.com"
+          git add state/model_health.json
+          git diff --cached --quiet || (git commit -m "chore: update model health [skip ci]" && git push)

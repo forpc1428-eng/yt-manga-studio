@@ -1,0 +1,36 @@
+{
+  "mode": "short",
+  "id": "demo",
+  "title": "Lats Simplified at Home",
+  "kicker": "CALISTHENICS",
+  "duration": 10.0,
+  "audioFile": "",
+  "bgVideo": "",
+  "bgVideoOpacity": 0.35,
+  "gsOverlay": "",
+  "style": {
+    "bg_primary": "#06060A",
+    "bg_glow": "#1B0B2E",
+    "text_primary": "#F8FAFC",
+    "accent_target": "#E11D48",
+    "accent_cue": "#10B981",
+    "accent_muted": "#94A3B8"
+  },
+  "video": {
+    "fps": 30,
+    "bg_music_volume": 0.16,
+    "sfx_volume": 0.45
+  },
+  "words": [
+    { "text": "Pull", "start": 0.2, "end": 0.5 },
+    { "text": "elbows", "start": 0.55, "end": 1.0 },
+    { "text": "down", "start": 1.05, "end": 1.5 },
+    { "text": "slow", "start": 2.1, "end": 2.5 },
+    { "text": "control", "start": 2.55, "end": 3.1 },
+    { "text": "wins", "start": 3.15, "end": 3.7 }
+  ],
+  "scenes": [
+    { "start": 0.0, "end": 5.0, "headline": "PULL ELBOWS DOWN", "headlineColor": "red", "panel": "assets/back_lats.svg", "badge": "LATS FOCUS", "timer": 0, "blueprint": false },
+    { "start": 5.0, "end": 10.0, "headline": "3s CONTROL", "headlineColor": "green", "panel": "assets/pullup.svg", "badge": "3×FAIL · 3s↓", "timer": 3, "blueprint": true }
+  ]
+}
