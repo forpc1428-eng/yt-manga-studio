@@ -1,91 +1,55 @@
-# YT Manga Studio
+# Manga Studio — One-Click GitHub + Google Colab (Drive Only, No YouTube)
 
-Ultra-minimalist, **zero-laptop** YouTube automation studio built with **Remotion + Edge-TTS + GitHub Actions**.
+Generate **ultra-minimalist silky cross-dissolve manga fitness videos** anytime with **one click** using **GitHub Actions** or **Google Colab**, saving cleanly straight to **Google Drive** (`Manga_Studio_Outputs/`). **Zero YouTube upload calls.**
 
-- **2 × Shorts/day** (`9:16`, `1080×1920`, `30–40s`)
-- **1 × Long video every 2 days** (`16:9`, `1920×1080`, `~4 min` with chapters & blueprint card)
-- **100 built-in Gym / Calisthenics topics** (+ 25 4-min Long blueprints) in [`config/topics.json`](config/topics.json)
-- **100% clean built-in defaults** — royalty-free audio/SFX + 12 minimal manga-ink SVG diagrams
-- **Fully customizable** — plug in your own **background video (`.mp4`)**, **green-screen overlays (auto chroma-keyed via FFmpeg)**, custom manga panels, voice, colors, or **`GEMINI_KEYS`**
-- **Shareable template & AI Skill** — zero hardcoded usernames, tokens, or emails anywhere.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/forpc1428-eng/yt-manga-studio/blob/main/colab/Manga_Studio_Colab.ipynb)
 
 ---
 
-## Download ZIP → Tell Your AI (Easiest Setup)
-
-1. Click **`Code → Download ZIP`** at the top of this repo and unzip it.
-2. Open that folder in **any AI coding assistant** (Antigravity, Claude Code, Cursor, Codex, etc.) and say:
-   > **"Set up this project on my GitHub and connect my YouTube, Google Drive, and Gemini key."**
-3. Your AI automatically reads [`AGENTS.md`](AGENTS.md) and runs **`cloud/connect_all.py`** — creating **your own** GitHub repo, enabling **your** Actions & Control Center page, opening Google Sign-In to connect **your** YouTube + Drive, saving all secrets securely, and running a dry-run test.
-
-*(Or double-click **`SETUP.bat`** on Windows / run `python cloud/connect_all.py` on macOS & Linux.)*
-
----
-
-## Quick Manual Setup (No Laptop Needed After This)
-
-### Option A — One-Click Script
-**Windows (PowerShell):**
-```powershell
-.\setup_github.ps1
-```
-**macOS / Linux:**
-```bash
-chmod +x setup.sh && ./setup.sh
-```
-
-### Option B — Browser Only (Phone Friendly)
-1. Click **Use this template → Create a new repository** (under your own GitHub account).
-2. Enable **Actions**: `Settings → Actions → General → Workflow permissions → Read and write`.
-3. Enable **Control Center**: `Settings → Pages → Branch: main, Folder: /docs`.
-4. Open `https://<your-username>.github.io/<your-repo>/` from any browser:
-   - Connect your repo with a GitHub PAT
-   - Save optional **`GEMINI_KEYS`** (encrypted client-side via NaCl SealedBox)
-   - Click **Connect YouTube** (`YOUTUBE_TOKEN_JSON`)
-   - Customize **BG video, green-screen overlay, voice, colors, privacy**
-   - Press **▶ Run Short Now** or **▶ Run 4-Min Long** (or let the cron schedule run automatically).
+## Core Design Rules (Baked In)
+- **Zero camera wobble / zero floating bob** — locked smooth cinema dolly zoom only
+- **Silky `0.72s` cross-dissolves** — zero choppy hard cuts
+- **Zero click-click SFX** — warm calm `ambient_bed.wav` + subtle lowpassed `soft_whoosh.wav`
+- **Minimal occasional titles only** — zero spammy captions, zero clutter, zero fake red spots
+- **Strict Character Lock** (`config/studio.json` & `cloud/image_gen.py`): extra curly/wavy hair completely covering both eyes in solid black shadow, pure pitch-black bootcut track pants, barefoot, clean dry skin (zero sweat), chroma-keyed automatically from pure `#00FF00` green screen
+- **Smart Auto-Switch AI Router** (`cloud/router.py` + `cloud/image_gen.py`): rotates across **multiple `GEMINI_KEYS` & models** (`2.5-flash`, `2.5-flash-lite`, `2.0-flash`, `2.5-flash-image`, `2.0-flash-exp-image-generation`, `3-pro-image-preview`, optional `GROQ/OPENROUTER/OPENAI`, optional free Flux, clean local/SVG fallback) with cooldown tracking in **`state/model_health.json`** so `429`/`503`/`404` errors **never crash a run**.
 
 ---
 
-## Default Assets & Customization
+## One-Click Ways to Run
 
-| Layer | Built-in Default | How to Override |
-| :--- | :--- | :--- |
-| **Background** | Minimal obsidian/purple radial gradient | Drop `.mp4` into `assets/backgrounds/` & set `assets.background_video` in `config/studio.json` |
-| **Green Screen** | Off | Drop `.mp4`/`.png` into `assets/greenscreen/` & set `assets.green_screen_overlay` (auto chroma-keyed with FFmpeg `colorkey` + `despill`) |
-| **Manga Panels (No Repeats)** | **Fresh unique AI image per scene** (`cloud/image_gen.py` via `GEMINI_KEYS`, optional free Flux fallback, tracked in `state/image_history.json`) | Drop style-reference images in `assets/examples/` (Gemini matches your exact ink style!), or override files in `assets/panels/` |
-| **Audio / SFX** | Synthesized `100 BPM` loop + 5 SFX WAVs | Replace files inside `assets/audio/` |
-| **Topics** | **5 flagship Lats Shorts** (`config/featured_shorts.json`) + **100 Gym Shorts & 25 4-min Longs** | Edit `config/topics.json` |
+### Option 1 — Google Colab (Fastest, Zero Setup, Saves Straight to Drive)
+1. Click the **`Open in Colab`** badge above.
+2. Choose `MODE`: `short_30s`, `short_60s`, or `long_4min_2k` (+ optional custom `TOPIC`).
+3. Paste one or more `GEMINI_KEYS` (or save them in **Colab Secrets**).
+4. Click **Runtime → Run all** → approve Drive mount → MP4 lands in **`MyDrive/Manga_Studio_Outputs/`**.
+
+### Option 2 — Control Center (Zero Laptop, GitHub Actions → Drive)
+1. Open your GitHub Pages Control Center (`https://<your-username>.github.io/<your-repo>/`).
+2. Paste your GitHub PAT (`repo` + `actions` + `secrets`).
+3. Add **multiple `GEMINI_KEYS`** (encrypted client-side via NaCl SealedBox straight to GitHub Secrets) + click **`Test Keys & Models Live`**.
+4. Add optional **`GDRIVE_TOKEN_JSON`** / **`DRIVE_FOLDER_ID`** (or download MP4 straight from GitHub Actions Artifacts).
+5. Press **`▶ 30s Short → Drive`**, **`▶ 60s Short → Drive`**, or **`▶ 4-Min 2K Long → Drive`**.
+
+*(All personal repos, forks, and templates auto-detect their own `owner/repo` — zero hardcoded accounts or secrets.)*
 
 ---
 
 ## Repo Structure
-
 ```text
-.github/workflows/   daily-shorts.yml, bi-daily-long.yml, test-models.yml
-skills/SKILL.md      Portable AI agent skill for one-prompt setup & customization
-config/              studio.json (theme/assets/voice), topics.json (100+ gym topics)
-assets/              audio/, templates/ (SVGs), backgrounds/, greenscreen/, panels/
-cloud/               autopilot.py, router.py, media_prep.py, uploader.py, drive_uploader.py, qa_verify.py
-engine/              Ultra-minimal dual-format Remotion renderer (9:16 + 16:9)
-docs/                Zero-laptop Control Center web UI (GitHub Pages)
-state/               history.json, model_health.json
+colab/Manga_Studio_Colab.ipynb       One-click Colab runner (mounts Drive directly)
+.github/workflows/
+  generate-video.yml                 One-click manual dispatch -> Drive + Artifact
+  test-models.yml                    Live Gemini/fallback health probe -> model_health.json
+docs/                                Control Center UI (multi-key vault, health panel, Colab link)
+cloud/
+  router.py                          Self-healing multi-key/model router with cooldowns
+  image_gen.py                       Strict-lock image gen + HSV chroma-key cutout engine
+  drive_uploader.py                  Resilient Drive API + Colab mount uploader (no YouTube)
+  autopilot.py                       End-to-end Short (30s/60s) & 4-min 2K pipeline
+  qa_verify.py                       Resolution, duration, H.264/AAC verifier
+engine/                              Remotion SilkyMinimalVideo (9:16 & 16:9)
+assets/                              Clean default audio (ambient_bed, soft_whoosh), SVGs, examples/
+config/                              studio.json, featured_shorts.json, topics.json (100+ topics)
+state/                               history.json, image_history.json, model_health.json
 ```
-
-## Optional GitHub Secrets
-| Secret | Required? | Purpose |
-| :--- | :---: | :--- |
-| `GEMINI_KEYS` | Optional | AI-written scripts (falls back to built-in templates without a key) |
-| `YOUTUBE_TOKEN_JSON` | Optional | Auto-upload to YouTube (otherwise MP4s save safely to Actions Artifacts) |
-| `GDRIVE_TOKEN_JSON` | Optional | Auto-backup MP4s to Google Drive |
-| `GROQ_KEYS` / `OPENROUTER_KEYS` / `OPENAI_KEYS` | Optional | Automatic AI failover providers |
-
-## Local Quick Test
-```bash
-python cloud/autopilot.py --mode short --dry-run
-python cloud/autopilot.py --mode short
-python cloud/autopilot.py --mode long
-```
-
-## License
-MIT

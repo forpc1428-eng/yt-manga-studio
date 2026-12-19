@@ -1,0 +1,22 @@
+{
+  "mode": "short",
+  "title": "20 Push-Ups Every Day",
+  "duration": 10.0,
+  "audioFile": "",
+  "bgVideo": "",
+  "gsOverlay": "",
+  "style": {
+    "bg_primary": "#05000B",
+    "bg_glow": "#3E106C",
+    "text_primary": "#F8FAFC",
+    "accent_target": "#E11D48",
+    "accent_cue": "#10B981",
+    "dissolve_sec": 0.72,
+    "show_minimal_titles": true
+  },
+  "video": { "fps": 30, "ambient_volume": 0.26, "whoosh_volume": 0.3 },
+  "scenes": [
+    { "start": 0.0, "end": 5.0, "label": "DAY 1", "sublabel": "CONTROL · NOT SPEED", "accent": "red", "panel": "assets/pushup.svg" },
+    { "start": 5.0, "end": 10.0, "label": "DISCIPLINE", "sublabel": "KEEP IMPROVING", "accent": "green", "panel": "assets/mindset.svg" }
+  ]
+}

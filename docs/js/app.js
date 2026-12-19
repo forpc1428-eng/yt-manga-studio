@@ -1,4 +1,4 @@
-// Zero-laptop GitHub Control Center (auto-detects owner/repo from Pages URL, zero hardcoded identity)
+// Zero-laptop Control Center (Drive-Only, No YouTube, Smart Multi-Key Auto-Switch Router)
 const $ = (id) => document.getElementById(id);
 
 function detectRepo() {
@@ -14,14 +14,20 @@ function log(msg) {
   $('logBox').textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
 }
 
+function updateLinks(repo) {
+  if (!repo || !repo.includes('/')) return;
+  $('btnOpenActions').href = `https://github.com/${repo}/actions`;
+  $('btnColab').href = `https://colab.research.google.com/github/${repo}/blob/main/colab/Manga_Studio_Colab.ipynb`;
+}
+
 function getAuth() {
   const repo = $('repoInput').value.trim();
   const token = $('ghToken').value.trim();
   if (!repo || !repo.includes('/')) throw new Error('Enter repo as username/repo');
-  if (!token) throw new Error('Paste your GitHub token first');
+  if (!token) throw new Error('Paste your GitHub PAT first');
   localStorage.setItem('ytms_repo', repo);
   localStorage.setItem('ytms_token', token);
-  $('btnOpenActions').href = `https://github.com/${repo}/actions`;
+  updateLinks(repo);
   return { repo, token };
 }
 
@@ -49,7 +55,6 @@ function b64ToBytes(b64) {
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-
 function bytesToB64(bytes) {
   let s = '';
   bytes.forEach((b) => (s += String.fromCharCode(b)));
@@ -57,17 +62,15 @@ function bytesToB64(bytes) {
 }
 
 async function setSecret(name, value) {
-  if (!value.trim()) throw new Error(`${name} cannot be empty`);
+  if (!value || !value.trim()) return false;
   const pk = await ghFetch('/actions/secrets/public-key');
-  const enc = new TextEncoder().encode(value.trim());
-  const key = b64ToBytes(pk.key);
-  const sealed = window.sealedbox ? window.sealedbox.seal(enc, key) : null;
-  if (!sealed) throw new Error('Encryption library not loaded — reload page');
+  const sealed = window.sealedbox.seal(new TextEncoder().encode(value.trim()), b64ToBytes(pk.key));
   await ghFetch(`/actions/secrets/${name}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ encrypted_value: bytesToB64(sealed), key_id: pk.key_id }),
   });
+  return true;
 }
 
 let currentStudio = null;
@@ -77,29 +80,18 @@ async function loadStudio() {
   const data = await ghFetch('/contents/config/studio.json');
   studioSha = data.sha;
   currentStudio = JSON.parse(atob(data.content.replace(/\n/g, '')));
-  $('cfgName').value = currentStudio.channel?.name || 'YOUR CHANNEL';
-  $('cfgVoice').value = currentStudio.voice?.voice_name || 'en-US-AndrewNeural';
+  $('cfgFreshImgs').value = String(currentStudio.assets?.generate_new_images ?? true);
+  $('cfgFreeFallback').value = String(currentStudio.assets?.free_image_fallback ?? true);
   $('cfgBgVideo').value = currentStudio.assets?.background_video || '';
   $('cfgGreenScreen').value = currentStudio.assets?.green_screen_overlay || '';
-  $('cfgRed').value = currentStudio.style?.accent_target || '#E11D48';
-  $('cfgGreen').value = currentStudio.style?.accent_cue || '#10B981';
-  $('cfgPrivacy').value = currentStudio.channel?.privacy || 'private';
-  if ($('cfgFreshImgs')) $('cfgFreshImgs').value = String(currentStudio.assets?.generate_new_images ?? true);
-  if ($('cfgFreeFallback')) $('cfgFreeFallback').value = String(currentStudio.assets?.free_image_fallback ?? true);
-  log('Loaded config/studio.json');
 }
 
 async function saveStudio() {
   if (!currentStudio) await loadStudio();
-  currentStudio.channel.name = $('cfgName').value.trim() || 'YOUR CHANNEL';
-  currentStudio.channel.privacy = $('cfgPrivacy').value;
-  currentStudio.voice.voice_name = $('cfgVoice').value;
+  currentStudio.assets.generate_new_images = $('cfgFreshImgs').value === 'true';
+  currentStudio.assets.free_image_fallback = $('cfgFreeFallback').value === 'true';
   currentStudio.assets.background_video = $('cfgBgVideo').value.trim();
   currentStudio.assets.green_screen_overlay = $('cfgGreenScreen').value.trim();
-  currentStudio.style.accent_target = $('cfgRed').value;
-  currentStudio.style.accent_cue = $('cfgGreen').value;
-  if ($('cfgFreshImgs')) currentStudio.assets.generate_new_images = $('cfgFreshImgs').value === 'true';
-  if ($('cfgFreeFallback')) currentStudio.assets.free_image_fallback = $('cfgFreeFallback').value === 'true';
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(currentStudio, null, 2))));
   const res = await ghFetch('/contents/config/studio.json', {
     method: 'PUT',
@@ -110,16 +102,34 @@ async function saveStudio() {
   log('Saved config/studio.json!');
 }
 
-async function dispatch(workflow, testMode = false) {
-  const inputs = { privacy: $('cfgPrivacy').value, test_mode: testMode ? 'true' : 'false' };
+async function loadHealth() {
+  const data = await ghFetch('/contents/state/model_health.json');
+  const h = JSON.parse(atob(data.content.replace(/\n/g, '')));
+  const lines = [
+    `Last checked: ${h.last_checked || 'never'}`,
+    `Gemini keys: ${h.gemini_keys_count || 0}`,
+    `Healthy TEXT models: ${(h.healthy_text_models || []).join(', ') || 'none probed yet'}`,
+    `Healthy IMAGE models: ${(h.healthy_image_models || []).join(', ') || 'none probed yet'}`,
+  ];
+  if (Array.isArray(h.model_details) && h.model_details.length) {
+    lines.push('---');
+    h.model_details.forEach((m) => {
+      lines.push(`[${m.kind}] ${m.model}: ${m.ok ? 'OK' : 'SKIP (' + (m.error || 'err') + ')'}${m.ms ? ' ' + m.ms + 'ms' : ''}`);
+    });
+  }
+  $('healthBox').textContent = lines.join('\n');
+}
+
+async function dispatchVideo(mode, testMode = false) {
+  const inputs = { mode, test_mode: testMode ? 'true' : 'false' };
   const topic = $('customTopic').value.trim();
   if (topic) inputs.topic = topic;
-  await ghFetch(`/actions/workflows/${workflow}/dispatches`, {
+  await ghFetch('/actions/workflows/generate-video.yml/dispatches', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs }),
   });
-  log(`Launched ${workflow}${testMode ? ' (dry-run)' : ''}! Check Actions tab.`);
+  log(`Launched ${mode}${testMode ? ' (dry-run)' : ''} → Drive! Check Actions tab.`);
 }
 
 async function bind(id, fn) {
@@ -129,32 +139,46 @@ async function bind(id, fn) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  $('repoInput').value = detectRepo();
+  const repo = detectRepo();
+  $('repoInput').value = repo;
   $('ghToken').value = localStorage.getItem('ytms_token') || '';
-  if ($('repoInput').value) $('btnOpenActions').href = `https://github.com/${$('repoInput').value}/actions`;
+  updateLinks(repo);
 
   bind('btnConnect', async () => {
     const info = await ghFetch('');
     $('connPill').textContent = info.full_name;
     $('connPill').classList.add('ok');
     await loadStudio();
+    await loadHealth().catch(() => {});
     log(`Connected to ${info.full_name}`);
   });
-  bind('btnSaveGemini', async () => {
-    await setSecret('GEMINI_KEYS', $('geminiKeys').value);
-    log('Encrypted & saved GEMINI_KEYS secret!');
+  bind('btnSaveKeys', async () => {
+    const saved = [];
+    if (await setSecret('GEMINI_KEYS', $('geminiKeys').value)) saved.push('GEMINI_KEYS');
+    if (await setSecret('GROQ_KEYS', $('groqKeys').value)) saved.push('GROQ_KEYS');
+    if (await setSecret('OPENROUTER_KEYS', $('openrouterKeys').value)) saved.push('OPENROUTER_KEYS');
+    if (!saved.length) throw new Error('Paste at least one API key first');
+    log(`Encrypted & saved: ${saved.join(', ')}`);
   });
-  bind('btnSaveYT', async () => {
-    await setSecret('YOUTUBE_TOKEN_JSON', $('ytToken').value);
-    log('Connected YouTube! Saved YOUTUBE_TOKEN_JSON secret.');
+  bind('btnProbeModels', async () => {
+    await ghFetch('/actions/workflows/test-models.yml/dispatches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    log('Started live key & model health probe! Refresh Model Health in ~30s.');
   });
   bind('btnSaveDrive', async () => {
-    await setSecret('GDRIVE_TOKEN_JSON', $('ytToken').value);
-    log('Saved GDRIVE_TOKEN_JSON secret.');
+    const saved = [];
+    if (await setSecret('GDRIVE_TOKEN_JSON', $('gdriveToken').value)) saved.push('GDRIVE_TOKEN_JSON');
+    if (await setSecret('DRIVE_FOLDER_ID', $('driveFolderId').value)) saved.push('DRIVE_FOLDER_ID');
+    if (!saved.length) throw new Error('Enter GDRIVE_TOKEN_JSON or DRIVE_FOLDER_ID');
+    log(`Saved Google Drive secret(s): ${saved.join(', ')}`);
   });
   bind('btnSaveStudio', saveStudio);
-  bind('btnLoadStudio', loadStudio);
-  bind('btnRunShort', () => dispatch('daily-shorts.yml', false));
-  bind('btnRunLong', () => dispatch('bi-daily-long.yml', false));
-  bind('btnDryRun', () => dispatch('daily-shorts.yml', true));
+  bind('btnLoadHealth', loadHealth);
+  bind('btnRun30', () => dispatchVideo('short_30s', false));
+  bind('btnRun60', () => dispatchVideo('short_60s', false));
+  bind('btnRunLong', () => dispatchVideo('long_4min_2k', false));
+  bind('btnDryRun', () => dispatchVideo('short_30s', true));
 });

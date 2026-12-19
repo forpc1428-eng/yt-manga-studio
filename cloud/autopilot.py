@@ -1,4 +1,7 @@
-"""End-to-end cloud pipeline: Topic -> AI/Default Script -> Edge-TTS -> Asset Prep -> Remotion Render -> QA -> Optional YT/Drive."""
+"""Drive-only resilient cloud/Colab autopilot (NO YouTube upload):
+Topic -> Smart Auto-Switch AI Script -> Edge-TTS -> Unique Strict-Lock Chroma-Keyed Manga PNGs ->
+Silky Cross-Dissolve Remotion Render (zero wobble, zero clicks) -> Optional 2K Lanczos -> QA -> Google Drive!
+"""
 import argparse
 import asyncio
 import json
@@ -8,16 +11,16 @@ import sys
 from datetime import datetime, timezone
 
 import edge_tts
+import imageio_ffmpeg
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from drive_uploader import backup_to_drive
 from image_gen import generate_unique_panel
 from media_prep import prepare_public_assets
 from qa_verify import verify_mp4
 from router import generate_json
-from uploader import upload_to_youtube
-from drive_uploader import backup_to_drive
 
 
 def load_json(rel_path: str, default):
@@ -38,20 +41,19 @@ def save_json(rel_path: str, data):
 def pick_topic(topics: dict, history: dict, mode: str, custom_topic: str = ""):
     if custom_topic.strip():
         return {"id": f"custom_{int(datetime.now().timestamp())}", "category": "custom", "template": "back_lats", "title": custom_topic.strip()}
-    if mode == "short":
+    is_long = mode.startswith("long")
+    if not is_long:
         featured = load_json("config/featured_shorts.json", {}).get("shorts", [])
         used_s = set(history.get("used_shorts", []))
         for item in featured:
             if item["id"] not in used_s:
                 return item
-    key = "shorts" if mode == "short" else "longs"
-    used_key = "used_shorts" if mode == "short" else "used_longs"
+    pool = topics.get("longs" if is_long else "shorts", [])
+    used_key = "used_longs" if is_long else "used_shorts"
     used = set(history.get(used_key, []))
-    pool = topics.get(key, [])
     for item in pool:
         if item["id"] not in used:
             return item
-    # Recycle cleanly when all topics are complete
     history[used_key] = []
     return pool[0]
 
@@ -59,245 +61,225 @@ def pick_topic(topics: dict, history: dict, mode: str, custom_topic: str = ""):
 def fallback_script(topic: dict, mode: str) -> dict:
     title = topic["title"]
     tpl = topic.get("template", "back_lats")
-    if mode == "short":
+    if mode == "short_30s":
         return {
             "title": title,
-            "kicker": topic.get("category", "FITNESS").upper(),
-            "description": f"{title} — Clean minimalist home fitness breakdown. No gym needed.\n#shorts #calisthenics #homeworkout #fitness",
-            "tags": ["fitness", "calisthenics", "home workout", "gym tips", topic.get("category", "workout")],
             "scenes": [
-                {"headline": "STOP DOING IT WRONG", "headlineColor": "red", "template": tpl, "narration": f"{title}. Most people rush this movement and miss the muscle completely.", "badge": "FIX THIS"},
-                {"headline": "SLOW THE CONTROL", "headlineColor": "green", "template": tpl, "narration": "Start clean, brace your core like a plank, and control the lowering phase for three full seconds.", "badge": "3s CONTROL", "timer": 3},
-                {"headline": "FULL RANGE MATTERS", "headlineColor": "green", "template": tpl, "narration": "Pause one full second at peak tension before stretching all the way back out. No swinging, no ego reps.", "badge": "1s PAUSE", "timer": 1},
-                {"headline": "SAVE THIS CUE", "headlineColor": "white", "template": "mindset", "narration": "Three sets, two to three times a week. Add one clean rep each session. Consistency beats intensity.", "badge": "2–3× / WEEK"},
+                {"label": "STOP", "sublabel": "FIX THIS FIRST", "accent": "red", "template": tpl, "narration": f"{title}. Most beginners rush every rep and lose all tension.", "imagePrompt": f"Standing calm front-3/4 warning gesture for {title}"},
+                {"label": "CONTROL", "sublabel": "3s LOWER", "accent": "green", "template": tpl, "narration": "Slow down. Brace your core hard, depress your shoulders, and control every single inch downward.", "imagePrompt": f"Strict controlled form exercise demonstration side profile for {title}"},
+                {"label": "SQUEEZE", "sublabel": "FULL RANGE", "accent": "green", "template": tpl, "narration": "Pause at peak tension for one calm second before returning all the way straight.", "imagePrompt": f"Contracted peak tension athletic pose showing defined target muscle for {title}"},
+                {"label": "REPEAT", "sublabel": "DISCIPLINE", "accent": "white", "template": "mindset", "narration": "Clean reps beat ego reps. Show up daily and let discipline compound.", "imagePrompt": "Heroic calm full-body front-3/4 standing stance showing sculpted athletic physique"},
+            ],
+        }
+    if mode == "short_60s":
+        return {
+            "title": title,
+            "scenes": [
+                {"label": "THE TRUTH", "sublabel": "ZERO GYM", "accent": "white", "template": tpl, "narration": f"{title}. No machines, no hype. Just simple biomechanics you can feel today.", "imagePrompt": f"Dramatic opening silhouette contemplating {title}"},
+                {"label": "DAY 1", "sublabel": "COMMON ERROR", "accent": "red", "template": tpl, "narration": "Most people rush through reps using momentum, straining joints while the target muscle barely activates.", "imagePrompt": f"Kneeling exhausted beginner showing poor form mistake on {title}"},
+                {"label": "WEEK 1", "sublabel": "FORM TIGHTENS", "accent": "green", "template": tpl, "narration": "Slow the movement down. Keep one rigid straight line from head to heels and control the descent for three full seconds.", "imagePrompt": f"Crisp strict side profile demonstration of {title}"},
+                {"label": "DAY 30", "sublabel": "ENDURANCE CLIMBS", "accent": "green", "template": tpl, "narration": "Within weeks your nervous system adapts, movement feels effortless, and early definition starts showing.", "imagePrompt": "Looking calmly at progress reflection in dark minimalist frame"},
+                {"label": "DAY 60", "sublabel": "ADD OVERLOAD", "accent": "red", "template": tpl, "narration": "Here is the trap: repeating the same effortless reps stalls growth. Add tempo, pauses, or harder variations.", "imagePrompt": f"Harder advanced progressive overload variation of {title}"},
+                {"label": "DISCIPLINE", "sublabel": "DAY 90+", "accent": "white", "template": "mindset", "narration": "Recovery, nutrition, and consistency build real armor. Keep improving tomorrow.", "imagePrompt": "Heroic confident barefoot standing stance in loose black bootcut track pants"},
             ],
         }
     return {
         "title": title,
-        "kicker": f"{topic.get('category', 'GUIDE').upper()}  ·  FULL GUIDE",
-        "description": f"{title}\n\n0:00 Hook & Core Problem\n0:35 Exercise 1: Activation & Setup\n1:30 Exercise 2: Primary Strength Cue\n2:25 Exercise 3: Full Stretch & Tempo\n3:15 Complete Weekly Blueprint\n\n#homeworkout #calisthenics #fitness",
-        "tags": ["home workout", "calisthenics", "fitness guide", "bodyweight training", topic.get("category", "gym")],
         "scenes": [
-            {"headline": "THE REAL PROBLEM", "headlineColor": "red", "template": tpl, "narration": f"{title}. Most beginners train for months without feeling the exact muscle they want to grow. Today we simplify everything so every single rep hits the target cleanly with zero gym machines.", "badge": "INTRO"},
-            {"headline": "STEP 1: ACTIVATE FIRST", "headlineColor": "green", "template": "towel_pull", "narration": "Before jumping into hard working sets, take two minutes to wake up the mind muscle connection. Keep your neck neutral, brace your torso, and squeeze for three full seconds on every activation rep. Slow tension teaches your brain exactly which fibers should fire when fatigue sets in. Perform two calm sets of eight to twelve controlled reps and stop immediately if your lower back takes over.", "badge": "2×10 · 3s HOLD", "timer": 3},
-            {"headline": "STEP 2: PRIMARY CUE", "headlineColor": "green", "template": tpl, "narration": "Now move into your main strength movement. Grip width and elbow path decide whether the target muscle works or smaller joints steal the load. Set your shoulder blades down and back before bending your elbows at all. Drive smoothly through the full range of motion, stop cleanly at the top without shrugging, and fight gravity down for three full seconds. If you cannot perform full reps yet, use controlled negatives until you build your first strict set.", "badge": "3×FAIL · 3s↓", "timer": 3},
-            {"headline": "STEP 3: THICKNESS & STRETCH", "headlineColor": "green", "template": "row", "narration": "Next, pair your primary lift with a stable horizontal angle to build full thickness and joint resilience. Keep your entire body locked in one rigid straight line from head to heels. Never let your hips sag. Pull smoothly, hold the contracted squeeze for one solid second, and lower all the way into a complete stretch at the bottom. Three sets of ten clean reps creates serious volume without crushing your recovery.", "badge": "3×10 · 1s HOLD", "timer": 1},
-            {"headline": "WEEKLY BLUEPRINT", "headlineColor": "green", "template": "mindset", "narration": "Here is your complete minimalist weekly blueprint. Run this sequence two to three times per week with at least one rest day between sessions. Focus on adding just one extra clean rep or one extra second of tempo control every workout. Track your numbers, sleep eight hours, hit your daily protein target, and stay patient. Consistency always outperforms random intensity. Screenshot this blueprint and get to work.", "badge": "2–3× / WEEK", "blueprint": True},
+            {"label": "01 · INTRO", "sublabel": title.upper()[:32], "accent": "white", "template": tpl, "narration": f"{title}. Most beginners train for months without feeling the exact muscle they want to grow. Today we simplify everything into calm, clear steps with zero gym machines required.", "imagePrompt": f"Dramatic monochrome manga hero stance for {title}"},
+            {"label": "02 · MISTAKE", "sublabel": "FIX THIS FIRST", "accent": "red", "template": tpl, "narration": "Before adding volume, fix the common mistake killing your progress. When you rush reps with momentum, smaller joints and secondary muscles steal all the load while the primary muscle stays completely flat. Control changes everything.", "imagePrompt": f"Incorrect rushed exercise form mistake illustration for {title}"},
+            {"label": "03 · ACTIVATE", "sublabel": "2×10 · 3s HOLD", "accent": "green", "template": "towel_pull", "narration": "Start with two minutes of calm activation work. Use slow isometric squeezes held for three full seconds to wake up the mind-muscle connection. Never rush these reps, keep your breathing steady, and stop immediately if your lower back compensates.", "imagePrompt": "Controlled isometric activation exercise pose side profile"},
+            {"label": "04 · PRIMARY", "sublabel": "3×FAIL · 3s↓", "accent": "green", "template": tpl, "narration": "Now move into your primary strength movement. Set your joints cleanly before initiating the rep, brace your midsection like a rigid plank, and fight gravity down for three full controlled seconds. If full reps are too difficult yet, use strict slow negatives until your strength builds.", "imagePrompt": f"Textbook primary strength rep side view for {title}"},
+            {"label": "05 · BALANCE", "sublabel": "3×10 · 1s PAUSE", "accent": "green", "template": "row", "narration": "Pair your main lift with a stable complementary angle to build balanced thickness and resilient joints. Pause cleanly for one full second at peak contraction and lower all the way into a deep stretch at the bottom of every repetition.", "imagePrompt": "Complementary horizontal pulling or pressing strict form side profile"},
+            {"label": "06 · BLUEPRINT", "sublabel": "2–3× / WEEK", "accent": "white", "template": "mindset", "narration": "Run this simple sequence two to three times per week with full rest days between sessions. Add just one clean rep or one extra second of control each workout. Pair it with solid sleep, enough protein, and steady patience. Calm consistency always beats random intensity.", "imagePrompt": "Calm heroic full-body stance reflecting discipline and long-term progress"},
         ],
     }
 
 
-def build_script_with_ai(topic: dict, mode: str, studio: dict) -> dict:
-    # Flagship featured Lats Shorts carry full curated scenes, prompts & overlays
-    if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3:
-        print(f"[script] Using featured flagship script: {topic['id']} ({len(topic['scenes'])} scenes)")
-        return topic
-    model = studio.get("ai", {}).get("gemini_model", "gemini-2.5-flash")
-    if mode == "short":
-        prompt = f"""Create a punchy 32-38 second minimalist manga-style fitness YouTube Short script for: "{topic['title']}".
-Return ONLY strict JSON matching:
-{{
-  "title": "short punchy title (max 70 chars)",
-  "kicker": "2 word uppercase label",
-  "description": "2 concise lines + 5 hashtags",
-  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
-  "scenes": [
-    {{
-      "headline": "2-4 WORD UPPERCASE HOOK",
-      "headlineColor": "red" | "green" | "white",
-      "template": "back_lats|pullup|row|towel_pull|pushup|shoulder|arms|core|legs|posture|nutrition|mindset",
-      "overlay": "none|blades_down|elbows_pockets|plank_line|elbows_45|red_x_flash|grip_check|lower_back_warn|timer_3s|timer_1s",
-      "imagePrompt": "specific visual manga ink illustration description for this scene (no text)",
-      "narration": "concise spoken coaching sentence (~18-24 words)",
-      "badge": "optional short stat like 3s LOWER or 3x10",
-      "timer": 0 | 1 | 3
-    }}
-  ]
-}}
-Include exactly 4 scenes totaling ~85-98 spoken words. Focus on concrete form cues, zero fluff."""
-    else:
-        prompt = f"""Create a crisp ~4 minute (580-660 words) minimalist manga-style fitness YouTube video script for: "{topic['title']}".
-Return ONLY strict JSON matching:
-{{
-  "title": "clean SEO title (max 75 chars)",
-  "kicker": "SHORT UPPERCASE LABEL",
-  "description": "short summary + timestamps + 5 hashtags",
-  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5"],
-  "scenes": [
-    {{
-      "headline": "2-4 WORD UPPERCASE SECTION",
-      "headlineColor": "red" | "green" | "white",
-      "template": "back_lats|pullup|row|towel_pull|pushup|shoulder|arms|core|legs|posture|nutrition|mindset",
-      "overlay": "none|blades_down|elbows_pockets|plank_line|elbows_45|red_x_flash|grip_check|lower_back_warn|timer_3s|timer_1s",
-      "imagePrompt": "specific visual manga ink illustration description for this scene (no text)",
-      "narration": "rich, rhythmic coaching paragraph (~85-115 words)",
-      "badge": "short stat like 3x10 or 2-3x/WEEK",
-      "timer": 0 | 1 | 3,
-      "blueprint": false
-    }}
-  ]
-}}
-Include 6 scenes (Hook, Common Mistake, Step 1, Step 2, Step 3, Weekly Blueprint with "blueprint": true on the last scene)."""
+def build_script(topic: dict, mode: str, studio: dict) -> dict:
+    if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3 and mode != "long_4min_2k":
+        return {
+            "title": topic["title"],
+            "scenes": [
+                {
+                    "label": s.get("headline", ""),
+                    "sublabel": s.get("badge", ""),
+                    "accent": s.get("headlineColor", "white"),
+                    "template": s.get("template", "back_lats"),
+                    "imagePrompt": s.get("imagePrompt", ""),
+                    "narration": s.get("narration", ""),
+                }
+                for s in topic["scenes"]
+            ],
+        }
 
-    res = generate_json(prompt, gemini_model=model)
+    target_words = "72-85 words across 4 scenes" if mode == "short_30s" else "140-165 words across 6 scenes" if mode == "short_60s" else "580-660 words across 6-7 scenes"
+    prompt = f"""Write a clean, calm, authoritative minimalist fitness video script for: "{topic['title']}".
+Length: {target_words}.
+Return ONLY strict JSON matching:
+{{
+  "title": "clean title",
+  "scenes": [
+    {{
+      "label": "1-2 WORD MINIMAL MILESTONE (e.g. DAY 1, CONTROL, WEEK 2, DISCIPLINE)",
+      "sublabel": "2-4 WORD UPPERCASE CUE",
+      "accent": "white" | "red" | "green",
+      "template": "back_lats|pullup|row|towel_pull|pushup|shoulder|arms|core|legs|posture|nutrition|mindset",
+      "imagePrompt": "exact pose description for monochrome seinen manga illustration on pure green screen (NO text)",
+      "narration": "calm crisp coaching voiceover"
+    }}
+  ]
+}}"""
+    res = generate_json(prompt, gemini_model=studio.get("ai", {}).get("gemini_model", "gemini-2.5-flash"))
     if res and isinstance(res.get("scenes"), list) and len(res["scenes"]) >= 3:
-        print(f"[ai] Generated script with {len(res['scenes'])} scenes")
+        print(f"[script] AI generated {len(res['scenes'])} scenes cleanly.")
         return res
-    print("[ai] No API key / failed — using clean built-in script template")
+    print("[script] Using safe built-in script fallback (zero crash).")
     return fallback_script(topic, mode)
 
 
-async def synthesize_voice(text: str, out_mp3: str, voice_cfg: dict, mode: str) -> list:
+async def synth_vo(text: str, out_mp3: str, voice_cfg: dict, mode: str) -> list:
     voice = voice_cfg.get("voice_name", "en-US-AndrewNeural")
-    rate = voice_cfg.get("rate_short" if mode == "short" else "rate_long", "+4%")
+    rate_key = "rate_long" if mode.startswith("long") else ("rate_short_30s" if mode == "short_30s" else "rate_short_60s")
+    rate = voice_cfg.get(rate_key, "+0%")
     pitch = voice_cfg.get("pitch", "-4Hz")
-
     comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
-    words = []
-    audio = bytearray()
-    async for chunk in comm.stream():
-        if chunk["type"] == "audio":
-            audio.extend(chunk["data"])
-        elif chunk["type"] == "WordBoundary":
-            s = chunk["offset"] / 10_000_000.0
-            d = chunk["duration"] / 10_000_000.0
-            words.append({"text": chunk["text"], "start": round(s, 3), "end": round(s + d, 3)})
+    words, audio = [], bytearray()
+    async for ch in comm.stream():
+        if ch["type"] == "audio":
+            audio.extend(ch["data"])
+        elif ch["type"] == "WordBoundary":
+            s = ch["offset"] / 10_000_000.0
+            d = ch["duration"] / 10_000_000.0
+            words.append({"text": ch["text"], "start": round(s, 3), "end": round(s + d, 3)})
     os.makedirs(os.path.dirname(out_mp3), exist_ok=True)
     with open(out_mp3, "wb") as f:
         f.write(audio)
     return words
 
 
-def map_scenes_to_word_times(scenes: list, words: list, total_dur: float, panels: dict, studio: dict, topic_title: str, mode: str) -> list:
-    out = []
-    cursor = 0
-    pub_assets_dir = os.path.join(ROOT, "engine", "public", "assets")
-    img_hist_path = os.path.join(ROOT, "state", "image_history.json")
-    orientation = "vertical" if mode == "short" else "horizontal"
-    assets_cfg = studio.get("assets", {})
-
-    for idx, sc in enumerate(scenes):
-        count = max(1, len(sc.get("narration", "").split()))
-        start_w = words[min(cursor, len(words) - 1)] if words else {"start": 0.0}
-        end_idx = min(len(words) - 1, cursor + count - 1) if words else 0
-        start_t = 0.0 if idx == 0 else start_w["start"]
-        cursor = min(len(words), cursor + count)
-        end_t = total_dur if idx == len(scenes) - 1 else (words[end_idx]["end"] + 0.18 if words else total_dur)
-        if end_t <= start_t:
-            end_t = start_t + 3.0
-        tpl = sc.get("template", "back_lats")
-        fallback_panel = panels.get(tpl) or panels.get("back_lats") or "assets/back_lats.svg"
-        # Generate a fresh unique AI manga panel for every non-blueprint scene (never repeats!)
-        if sc.get("blueprint"):
-            chosen_panel = fallback_panel
-        else:
-            chosen_panel = generate_unique_panel(
-                ROOT, sc, idx, topic_title, orientation, assets_cfg, pub_assets_dir, fallback_panel, img_hist_path
-            )
-        out.append({
-            "start": round(start_t, 3),
-            "end": round(end_t, 3),
-            "headline": sc.get("headline", ""),
-            "headlineColor": sc.get("headlineColor", "white"),
-            "panel": chosen_panel,
-            "overlay": sc.get("overlay", "none"),
-            "badge": sc.get("badge", ""),
-            "timer": int(sc.get("timer", 0) or 0),
-            "blueprint": bool(sc.get("blueprint", False)),
-        })
-    return out
+def upscale_to_2k(src_mp4: str, dst_mp4: str) -> str:
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    subprocess.run(
+        [ff, "-y", "-i", src_mp4, "-vf", "scale=2560:1440:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", dst_mp4],
+        check=True,
+    )
+    return dst_mp4
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["short", "long"], default="short")
+    ap = argparse.ArgumentParser(description="Drive-only Manga Video Generator (NO YouTube upload)")
+    ap.add_argument("--mode", choices=["short_30s", "short_60s", "long_4min_2k"], default="short_30s")
     ap.add_argument("--topic", default="")
-    ap.add_argument("--privacy", default="")
+    ap.add_argument("--output-dir", default="")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
     studio = load_json("config/studio.json", {})
     topics = load_json("config/topics.json", {"shorts": [], "longs": []})
-    history = load_json("state/history.json", {"used_shorts": [], "used_longs": [], "uploads": []})
+    history = load_json("state/history.json", {"used_shorts": [], "used_longs": [], "outputs": []})
 
     topic = pick_topic(topics, history, args.mode, args.topic)
-    print(f"[autopilot] mode={args.mode} topic={topic['id']} | {topic['title']}")
+    print(f"[studio] mode={args.mode} | topic={topic['id']} | {topic['title']}")
 
-    script = build_script_with_ai(topic, args.mode, studio)
+    script = build_script(topic, args.mode, studio)
     if args.dry_run:
         print(json.dumps(script, indent=2))
-        print("[autopilot] Dry run completed OK.")
+        print("[studio] Dry-run OK (Drive-only mode, zero YouTube calls).")
         return
 
     media = prepare_public_assets(ROOT, studio)
     full_text = " ".join(s.get("narration", "").strip() for s in script["scenes"])
     vo_rel = "audio/active_vo.mp3"
-    vo_abs = os.path.join(ROOT, "engine", "public", vo_rel)
+    words = asyncio.run(synth_vo(full_text, os.path.join(ROOT, "engine", "public", vo_rel), studio.get("voice", {}), args.mode))
+    total_dur = round((words[-1]["end"] + 1.2) if words else 30.0, 3)
 
-    words = asyncio.run(synthesize_voice(full_text, vo_abs, studio.get("voice", {}), args.mode))
-    total_dur = round((words[-1]["end"] + 0.8) if words else 32.0, 3)
-    mapped_scenes = map_scenes_to_word_times(script["scenes"], words, total_dur, media["panels"], studio, script.get("title", topic["title"]), args.mode)
+    is_long = args.mode.startswith("long")
+    orientation = "horizontal" if is_long else "vertical"
+    pub_assets_dir = os.path.join(ROOT, "engine", "public", "assets")
+    img_hist = os.path.join(ROOT, "state", "image_history.json")
+
+    scenes = []
+    cursor = 0
+    for idx, sc in enumerate(script["scenes"]):
+        cnt = max(1, len(sc.get("narration", "").split()))
+        start_t = 0.0 if idx == 0 else words[min(cursor, len(words) - 1)]["start"]
+        end_idx = min(len(words) - 1, cursor + cnt - 1)
+        cursor = min(len(words), cursor + cnt)
+        end_t = total_dur if idx == len(script["scenes"]) - 1 else words[end_idx]["end"] + 0.25
+        tpl = sc.get("template", "back_lats")
+        fallback = media["panels"].get(tpl) or media["panels"].get("back_lats") or "assets/back_lats.svg"
+        chosen = generate_unique_panel(ROOT, sc, idx, script["title"], orientation, studio.get("assets", {}), pub_assets_dir, fallback, img_hist)
+        scenes.append({
+            "start": round(start_t, 3),
+            "end": round(max(start_t + 2.5, end_t), 3),
+            "label": sc.get("label", ""),
+            "sublabel": sc.get("sublabel", ""),
+            "accent": sc.get("accent", "white"),
+            "panel": chosen,
+        })
 
     job = {
-        "mode": args.mode,
-        "id": topic["id"],
-        "title": script.get("title", topic["title"]),
-        "kicker": script.get("kicker", "FITNESS"),
+        "mode": "long" if is_long else "short",
+        "title": script["title"],
         "duration": total_dur,
         "audioFile": vo_rel,
         "bgVideo": media["bg_video"],
-        "bgVideoOpacity": studio.get("assets", {}).get("background_video_opacity", 0.35),
         "gsOverlay": media["gs_overlay"],
         "style": studio.get("style", {}),
         "video": studio.get("video", {}),
-        "words": words,
-        "scenes": mapped_scenes,
+        "scenes": scenes,
     }
-    save_json("engine/src/data/active_job.json", job)
+    save_json("engine/src/data/silky_job.json", job)
 
-    comp_id = "ShortVideo" if args.mode == "short" else "LongVideo"
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    out_dir = os.path.join(ROOT, "work", f"{args.mode}_{stamp}")
+    out_dir = args.output_dir or os.path.join(ROOT, "work", f"{args.mode}_{stamp}")
     os.makedirs(out_dir, exist_ok=True)
-    out_mp4 = os.path.join(out_dir, "final.mp4")
+    raw_mp4 = os.path.join(out_dir, "render_base.mp4" if (is_long and studio.get("video", {}).get("long_upscale_2k", True)) else f"{args.mode}_{stamp}.mp4")
 
-    # Render via Remotion
     npx = "npx.cmd" if os.name == "nt" else "npx"
-    cmd = [
-        npx, "remotion", "render", "src/index.ts", comp_id, out_mp4,
-        "--codec=h264", f"--crf={studio.get('video', {}).get('crf', 20)}",
-        "--audio-codec=aac", "--log=warn",
-    ]
-    print(f"[render] {' '.join(cmd)}")
-    subprocess.run(cmd, cwd=os.path.join(ROOT, "engine"), check=True)
+    comp = "SilkyLong" if is_long else "SilkyShort"
+    subprocess.run(
+        [npx, "remotion", "render", "src/index.ts", comp, raw_mp4, "--codec=h264", f"--crf={studio.get('video', {}).get('crf', 18)}", "--audio-codec=aac", "--log=warn"],
+        cwd=os.path.join(ROOT, "engine"),
+        check=True,
+    )
 
-    # QA verification
-    qa = verify_mp4(out_mp4, min_dur=10.0 if args.mode == "short" else 60.0)
+    final_mp4 = raw_mp4
+    if is_long and studio.get("video", {}).get("long_upscale_2k", True):
+        final_mp4 = os.path.join(out_dir, f"{args.mode}_{stamp}_2K.mp4")
+        upscale_to_2k(raw_mp4, final_mp4)
+        try:
+            os.remove(raw_mp4)
+        except OSError:
+            pass
 
-    # Save metadata + log
-    meta = {"topic": topic, "script": script, "qa": qa, "rendered_at": stamp}
-    with open(os.path.join(out_dir, "metadata.json"), "w", encoding="utf-8") as f:
-        json.dump(meta, f, indent=2)
+    qa = verify_mp4(final_mp4, min_dur=15.0 if not is_long else 90.0)
+    meta_path = os.path.join(out_dir, f"{args.mode}_{stamp}_meta.json")
+    with open(meta_path, "w", encoding="utf-8") as f:
+        json.dump({"topic": topic, "script": script, "qa": qa, "created_utc": stamp}, f, indent=2)
 
-    privacy = args.privacy or os.environ.get("YOUTUBE_PRIVACY") or studio.get("channel", {}).get("privacy", "private")
-    yt_id = upload_to_youtube(out_mp4, script["title"], script.get("description", ""), script.get("tags", []), privacy)
-    drive_id = backup_to_drive(out_mp4)
+    # Save cleanly to Google Drive ONLY (NO YouTube upload!)
+    subfolder = "Long_2K" if is_long else "Shorts"
+    folder_name = studio.get("channel", {}).get("drive_folder_name", "Manga_Studio_Outputs")
+    drive_res = backup_to_drive(final_mp4, folder_name=folder_name, subfolder=subfolder)
+    backup_to_drive(meta_path, folder_name=folder_name, subfolder=subfolder)
 
-    # Update history & log
-    used_key = "used_shorts" if args.mode == "short" else "used_longs"
+    used_key = "used_longs" if is_long else "used_shorts"
     if not topic["id"].startswith("custom_") and topic["id"] not in history.get(used_key, []):
         history.setdefault(used_key, []).append(topic["id"])
-    history.setdefault("uploads", []).append({
+    history.setdefault("outputs", []).append({
         "id": topic["id"], "mode": args.mode, "title": script["title"],
-        "youtube_id": yt_id, "drive_id": drive_id, "timestamp": stamp, "duration_s": qa["duration_s"],
+        "duration_s": qa["duration_s"], "resolution": qa["resolution"],
+        "drive_saved": bool(drive_res), "timestamp": stamp,
     })
     save_json("state/history.json", history)
 
     log_path = os.path.join(ROOT, "logs", f"{stamp}_{args.mode}.md")
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, "w", encoding="utf-8") as f:
-        f.write(f"# {args.mode.upper()} Run — {script['title']}\n\n")
-        f.write(f"- Topic ID: `{topic['id']}`\n- Duration: `{qa['duration_s']}s`\n- Resolution: `{qa['resolution']}`\n- YouTube ID: `{yt_id or 'artifact-only'}`\n")
-    print(f"[autopilot] DONE -> {out_mp4}")
+        f.write(f"# {args.mode} — {script['title']}\n\n- Resolution: `{qa['resolution']}`\n- Duration: `{qa['duration_s']}s`\n- Size: `{qa['size_mb']} MB`\n- Saved to Drive: `{bool(drive_res)}`\n")
+    print(f"[studio] COMPLETE (Drive-only, no YT) -> {final_mp4}")
 
 
 if __name__ == "__main__":

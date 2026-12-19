@@ -1,22 +1,23 @@
-name: Daily Shorts (2x/day)
+name: Generate Video -> Google Drive (One-Click, No YouTube)
 
 on:
-  schedule:
-    # Twice daily (11:00 AM IST & 6:00 PM IST)
-    - cron: "30 5 * * *"
-    - cron: "30 12 * * *"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Video format (short_30s, short_60s, long_4min_2k)"
+        required: true
+        type: choice
+        options:
+          - short_30s
+          - short_60s
+          - long_4min_2k
+        default: short_30s
       topic:
-        description: "Optional custom topic override"
+        description: "Optional custom topic (leave blank to pull next unused gym topic)"
         required: false
         default: ""
-      privacy:
-        description: "YouTube privacy (private, unlisted, scheduled, public)"
-        required: false
-        default: "private"
       test_mode:
-        description: "Fast dry-run test (~10s)"
+        description: "Fast dry-run test (checks AI router + script, ~10s)"
         required: false
         default: "false"
 
@@ -24,13 +25,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: yt-manga-shorts
+  group: manga-studio-generate
   cancel-in-progress: false
 
 jobs:
-  render-short:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -44,8 +45,8 @@ jobs:
           cache: "pip"
           cache-dependency-path: cloud/requirements.txt
 
-      - name: Install Python deps
-        run: pip install -r cloud/requirements.txt
+      - name: Install Python deps (+ headless OpenCV for chroma-key)
+        run: pip install -r cloud/requirements.txt opencv-python-headless
 
       - name: Cache Remotion modules & Chromium
         uses: actions/cache@v4
@@ -61,44 +62,43 @@ jobs:
           if [ ! -d node_modules/@remotion ]; then npm install --no-audit --no-fund; fi
           npx remotion browser ensure || true
 
-      - name: Run Short Autopilot
+      - name: Generate Video & Save to Google Drive (No YouTube)
         env:
           GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
           GROQ_KEYS: ${{ secrets.GROQ_KEYS }}
           OPENROUTER_KEYS: ${{ secrets.OPENROUTER_KEYS }}
           OPENAI_KEYS: ${{ secrets.OPENAI_KEYS }}
-          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
-          YOUTUBE_PRIVACY: ${{ github.event.inputs.privacy || 'private' }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
         run: |
-          ARGS="--mode short"
+          ARGS="--mode ${{ github.event.inputs.mode }}"
           if [ -n "${{ github.event.inputs.topic }}" ]; then
-            ARGS="$ARGS --topic '${{ github.event.inputs.topic }}'"
+            ARGS="$ARGS --topic \"${{ github.event.inputs.topic }}\""
           fi
           if [ "${{ github.event.inputs.test_mode }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
           eval python -u cloud/autopilot.py $ARGS
 
-      - name: Upload Short MP4 & metadata artifact
+      - name: Upload MP4 & metadata artifact (safe backup)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: short-${{ github.run_number }}
+          name: manga-video-${{ github.event.inputs.mode }}-${{ github.run_number }}
           retention-days: 14
           path: |
-            work/*/final.mp4
-            work/*/metadata.json
+            work/*/*.mp4
+            work/*/*_meta.json
             logs/*.md
 
-      - name: Commit updated history & log
-        if: always() && github.event.inputs.test_mode != 'true'
+      - name: Commit updated history, image hashes & model health
+        if: always()
         run: |
-          git config user.name "yt-manga-bot"
+          git config user.name "manga-studio-bot"
           git config user.email "actions@github.com"
-          git add state/history.json state/image_history.json logs/ 2>/dev/null || true
+          git add state/history.json state/image_history.json state/model_health.json logs/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore: daily short #${{ github.run_number }} [skip ci]"
+            git commit -m "chore: generate ${{ github.event.inputs.mode }} #${{ github.run_number }} [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}" || true
             git push || true
           fi

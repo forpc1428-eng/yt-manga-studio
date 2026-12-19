@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>YT Manga Studio — Control Center</title>
+  <title>Manga Studio — Control Center (Drive Only)</title>
   <link rel="stylesheet" href="styles/minimal.css" />
   <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl-fast.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tweetnacl-sealedbox-js@1.2.0/sealedbox.min.js"></script>
@@ -12,62 +12,89 @@
   <div class="shell">
     <header class="topbar">
       <div>
-        <div class="eyebrow">ZERO-LAPTOP AUTOMATION</div>
-        <h1>YT Manga Studio</h1>
+        <div class="eyebrow">ONE-CLICK · GITHUB + COLAB · DRIVE ONLY (NO YT)</div>
+        <h1>Manga Studio Control Center</h1>
       </div>
       <div class="status-pill" id="connPill">Not Connected</div>
     </header>
 
     <main class="grid">
-      <!-- 1. Connect GitHub Repo -->
+      <!-- 01 Connect GitHub -->
       <section class="card">
-        <div class="card-title">01 · Connect Your GitHub</div>
-        <p class="muted">Auto-detects your fork/template. Paste a fine-grained GitHub token (<code>repo</code> + <code>secrets</code> + <code>actions</code>) to control everything from any browser or phone.</p>
+        <div class="card-title">01 · Connect Your GitHub Repo</div>
+        <p class="muted">Auto-detects your fork/template. Paste your GitHub PAT (<code>repo</code> + <code>actions</code> + <code>secrets</code>) to control everything from phone or PC — stored in your browser only.</p>
         <div class="row">
           <input id="repoInput" placeholder="username/yt-manga-studio" />
-          <input id="ghToken" type="password" placeholder="ghp_... GitHub PAT (stored in browser only)" />
+          <input id="ghToken" type="password" placeholder="ghp_... GitHub PAT" />
         </div>
         <div class="actions">
           <button class="btn primary" id="btnConnect">Connect Repo</button>
-          <a class="btn ghost" id="btnOpenActions" target="_blank" rel="noreferrer">Open Actions ↗</a>
+          <a class="btn accent" id="btnColab" target="_blank" rel="noreferrer">Open in Google Colab ↗</a>
+          <a class="btn ghost" id="btnOpenActions" target="_blank" rel="noreferrer">Actions ↗</a>
         </div>
       </section>
 
-      <!-- 2. Keys & One-Click YouTube Connect -->
+      <!-- 02 Smart Multi-Key Vault (Auto-Switch on 429/503/404) -->
       <section class="card">
-        <div class="card-title">02 · API Keys &amp; YouTube OAuth</div>
-        <p class="muted">Encrypted client-side (NaCl SealedBox) straight into <strong>your</strong> GitHub Secrets. Never stored on any server.</p>
-        <label>Gemini API Key(s) <span class="hint">one per line · optional (falls back to 100 built-in topics)</span></label>
-        <textarea id="geminiKeys" rows="2" placeholder="AIza..."></textarea>
-        <div class="actions">
-          <button class="btn primary" id="btnSaveGemini">Save GEMINI_KEYS</button>
+        <div class="card-title">02 · Smart AI Key Vault (Auto-Switch)</div>
+        <p class="muted">Add 1 or more keys (one per line). If a key hits <code>429</code> quota or <code>503</code> capacity, the router automatically rotates to the next healthy key &amp; model with zero errors.</p>
+        <label>Gemini API Key(s) <span class="hint">sets GEMINI_KEYS (encrypted via NaCl SealedBox)</span></label>
+        <textarea id="geminiKeys" rows="2" placeholder="AIza... (paste multiple keys, one per line)"></textarea>
+        <label>Optional Fallback Keys <span class="hint">GROQ_KEYS / OPENROUTER_KEYS</span></label>
+        <div class="row">
+          <input id="groqKeys" type="password" placeholder="gsk_... (Groq optional)" />
+          <input id="openrouterKeys" type="password" placeholder="sk-or-... (OpenRouter optional)" />
         </div>
-
-        <div class="divider"></div>
-        <label>YouTube Token JSON <span class="hint">from OAuth one-click helper · sets YOUTUBE_TOKEN_JSON</span></label>
-        <textarea id="ytToken" rows="2" placeholder='{"token":"...","refresh_token":"...","client_id":"...","client_secret":"..."}'></textarea>
         <div class="actions">
-          <button class="btn accent" id="btnSaveYT">Connect YouTube</button>
-          <button class="btn ghost" id="btnSaveDrive">Save Drive Token</button>
+          <button class="btn primary" id="btnSaveKeys">Save Encrypted Keys</button>
+          <button class="btn ghost" id="btnProbeModels">Test Keys &amp; Models Live</button>
         </div>
       </section>
 
-      <!-- 3. Customize Style & Custom Assets -->
+      <!-- 03 Google Drive Delivery (NO YouTube) -->
       <section class="card">
-        <div class="card-title">03 · Style &amp; Custom Assets</div>
-        <p class="muted">Clean defaults are built in. Customize BG video, green-screen chroma key, voice, or colors anytime — saved directly to <code>config/studio.json</code>.</p>
+        <div class="card-title">03 · Google Drive Output (No YouTube)</div>
+        <p class="muted">Finished MP4s + metadata JSON save cleanly to Google Drive (<code>Shorts/</code> &amp; <code>Long_2K/</code>) plus GitHub Artifacts. Zero YouTube upload calls.</p>
+        <label>GDRIVE_TOKEN_JSON <span class="hint">optional for GitHub Actions (Colab mounts Drive directly)</span></label>
+        <textarea id="gdriveToken" rows="2" placeholder='{"token":"...","refresh_token":"...","client_id":"...","client_secret":"..."}'></textarea>
+        <label>Optional Drive Folder ID <span class="hint">leave blank to auto-create Manga_Studio_Outputs</span></label>
+        <input id="driveFolderId" placeholder="e.g. 1AbC... (optional)" />
+        <div class="actions">
+          <button class="btn accent" id="btnSaveDrive">Save Drive Settings</button>
+        </div>
+      </section>
+
+      <!-- 04 One-Click Video Generator -->
+      <section class="card">
+        <div class="card-title">04 · One-Click Generate (Anytime)</div>
+        <p class="muted">Silky 0.72s cross-dissolves · zero wobble · zero click SFX · strict character lock (extra curly hair hiding eyes, pitch-black bootcut pants, barefoot, dry skin).</p>
+        <label>Custom Topic <span class="hint">leave blank to pull next from 100 gym topics</span></label>
+        <input id="customTopic" placeholder="e.g. Stop Doing 100 Crunches: Hollow Hold Fix" />
+        <div class="actions">
+          <button class="btn accent" id="btnRun30">▶ 30s Short → Drive</button>
+          <button class="btn primary" id="btnRun60">▶ 60s Short → Drive</button>
+          <button class="btn primary" id="btnRunLong">▶ 4-Min 2K Long → Drive</button>
+          <button class="btn ghost" id="btnDryRun">Dry-Run Test</button>
+        </div>
+        <div class="log-box" id="logBox">Ready.</div>
+      </section>
+
+      <!-- 05 Style & Character Lock -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <div class="card-title">05 · Live Model Health &amp; Style Config</div>
         <div class="row">
           <div>
-            <label>Channel Label</label>
-            <input id="cfgName" value="YOUR CHANNEL" />
+            <label>Fresh AI Panels (Chroma-Keyed PNGs)</label>
+            <select id="cfgFreshImgs">
+              <option value="true">ON — New Strict-Lock Pose Per Scene</option>
+              <option value="false">OFF — Use assets/panels/ or SVGs</option>
+            </select>
           </div>
           <div>
-            <label>Voice (Edge-TTS)</label>
-            <select id="cfgVoice">
-              <option value="en-US-AndrewNeural">Andrew (Deep Male)</option>
-              <option value="en-US-BrianNeural">Brian (Crisp Male)</option>
-              <option value="en-US-ChristopherNeural">Christopher (Calm)</option>
-              <option value="en-US-AvaNeural">Ava (Neutral Female)</option>
+            <label>Free Flux Fallback (when Gemini quota hits 429)</label>
+            <select id="cfgFreeFallback">
+              <option value="true">ON — Auto-Switch to Flux</option>
+              <option value="false">OFF — Safe Local/SVG Fallback</option>
             </select>
           </div>
         </div>
@@ -81,64 +108,16 @@
             <input id="cfgGreenScreen" placeholder="assets/greenscreen/fx.mp4" />
           </div>
         </div>
-        <div class="row three">
-          <div>
-            <label>Target Color</label>
-            <input id="cfgRed" type="color" value="#E11D48" />
-          </div>
-          <div>
-            <label>Cue Color</label>
-            <input id="cfgGreen" type="color" value="#10B981" />
-          </div>
-          <div>
-            <label>Privacy</label>
-            <select id="cfgPrivacy">
-              <option value="private">Private (Safe)</option>
-              <option value="unlisted">Unlisted</option>
-              <option value="scheduled">Scheduled (+2h)</option>
-              <option value="public">Public</option>
-            </select>
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Fresh AI Panels (No Repeats)</label>
-            <select id="cfgFreshImgs">
-              <option value="true">ON — New Manga Panel Per Scene</option>
-              <option value="false">OFF — Use assets/panels/ or SVGs</option>
-            </select>
-          </div>
-          <div>
-            <label>Free Flux Fallback <span class="hint">when no Gemini key</span></label>
-            <select id="cfgFreeFallback">
-              <option value="true">ON — Pollinations Flux</option>
-              <option value="false">OFF — Clean SVG Fallback</option>
-            </select>
-          </div>
-        </div>
         <div class="actions">
           <button class="btn primary" id="btnSaveStudio">Save studio.json</button>
-          <button class="btn ghost" id="btnLoadStudio">Reload</button>
+          <button class="btn ghost" id="btnLoadHealth">Refresh Model Health</button>
         </div>
-      </section>
-
-      <!-- 4. Launch Anytime (No Laptop Needed) -->
-      <section class="card">
-        <div class="card-title">04 · Manual Launch</div>
-        <p class="muted">Runs automatically <strong>2 Shorts/day</strong> + <strong>1 × 4-min Long every 2 days</strong>. Or launch one immediately:</p>
-        <label>Optional Custom Topic <span class="hint">leave blank to pull next from your 100 gym topics</span></label>
-        <input id="customTopic" placeholder="e.g. Fix Lower Back Pain on Rows" />
-        <div class="actions">
-          <button class="btn accent" id="btnRunShort">▶ Run Short Now</button>
-          <button class="btn primary" id="btnRunLong">▶ Run 4-Min Long</button>
-          <button class="btn ghost" id="btnDryRun">Dry Run Test</button>
-        </div>
-        <div class="log-box" id="logBox">Ready.</div>
+        <div class="log-box" id="healthBox">Model health not loaded yet. Click "Refresh Model Health" after connecting.</div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Ultra-Minimal Manga Studio · 100 Built-in Gym Topics · Zero Hardcoded Accounts</span>
+      <span>Manga Studio · GitHub Actions + Google Colab + Google Drive Only · Zero YouTube</span>
       <a href="../skills/SKILL.md" target="_blank">Agent Skill Doc</a>
     </footer>
   </div>

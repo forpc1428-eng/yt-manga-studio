@@ -1,44 +1,39 @@
 {
   "channel": {
-    "name": "YOUR CHANNEL",
-    "handle": "@yourchannel",
+    "name": "MANGA STUDIO",
     "default_niche": "gym_calisthenics",
-    "privacy": "private",
-    "schedule_peaks_ist": ["12:00", "19:00"],
-    "long_cadence_days": 2
+    "delivery": "drive_only",
+    "drive_folder_name": "Manga_Studio_Outputs"
   },
   "style": {
-    "theme": "ultra_minimal_manga",
-    "bg_primary": "#06060A",
-    "bg_glow": "#1B0B2E",
+    "theme": "silky_minimal_manga",
+    "bg_primary": "#05000B",
+    "bg_glow": "#3E106C",
     "text_primary": "#F8FAFC",
     "accent_target": "#E11D48",
     "accent_cue": "#10B981",
-    "accent_muted": "#94A3B8",
-    "font_display": "Impact, 'Arial Black', sans-serif",
-    "font_body": "Inter, system-ui, -apple-system, sans-serif",
-    "caption_words_per_chunk": 3
+    "dissolve_sec": 0.72,
+    "show_captions": false,
+    "show_minimal_titles": true
   },
   "voice": {
     "provider": "edge-tts",
     "voice_name": "en-US-AndrewNeural",
-    "rate_short": "+6%",
-    "rate_long": "+0%",
+    "rate_short_30s": "-6%",
+    "rate_short_60s": "+6%",
+    "rate_long": "+10%",
     "pitch": "-4Hz"
   },
   "video": {
-    "short_width": 1080,
-    "short_height": 1920,
-    "long_width": 1920,
-    "long_height": 1080,
     "fps": 30,
-    "crf": 20,
-    "bg_music_volume": 0.16,
-    "sfx_volume": 0.45
+    "crf": 18,
+    "long_upscale_2k": true,
+    "ambient_volume": 0.26,
+    "whoosh_volume": 0.30
   },
   "assets": {
     "background_video": "",
-    "background_video_opacity": 0.35,
+    "background_video_opacity": 0.32,
     "green_screen_overlay": "",
     "green_screen_color": "0x00FF00",
     "green_screen_similarity": 0.28,
@@ -46,11 +41,11 @@
     "generate_new_images": true,
     "free_image_fallback": true,
     "style_examples_dir": "assets/examples",
-    "panel_fallback": "svg"
+    "character_lock": "Ultra-crisp high-contrast monochrome black-and-white seinen manga ink illustration on a PURE SOLID BRIGHT GREEN (#00FF00) background. STRICT CHARACTER LOCK: (1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and flowing curls. (2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND deep solid pitch-black ink shadow across upper face (ZERO visible eyes). (3) Body: shirtless lean shredded athletic young man, sharp ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops). (4) Pants: PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over ankles (NOT joggers). (5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). Generous bright green margins on ALL 4 sides. ZERO text, ZERO watermarks."
   },
   "ai": {
     "primary_provider": "gemini",
     "gemini_model": "gemini-2.5-flash",
-    "fallback_order": ["gemini", "groq", "openrouter", "openai"]
+    "auto_switch_on_quota": true
   }
 }
