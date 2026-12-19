@@ -284,6 +284,32 @@ CHAR_LIBRARY_BEATS = {
         "scale": 0.98, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20, "featherEdge": True,
         "arrows": [{"x": 14, "y": 32, "rotate": 180, "size": 125, "bob": True}],
     },
+    "hero_front": {
+        "panel": "char_pack/hero_front.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "skinny_front": {
+        "panel": "char_pack/skinny_front.png",
+        "panelAlt": "char_pack/hero_front.png",
+        "midSwap": True,
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 24, "featherEdge": True,
+    },
+    "skinny_side": {
+        "panel": "char_pack/skinny_side.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 24, "featherEdge": True,
+    },
+    "chill": {
+        "panel": "char_pack/chill.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 22, "featherEdge": True,
+    },
+    "reasoning": {
+        "panel": "char_pack/reasoning.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 22, "featherEdge": True,
+    },
+    "mirror_alt": {
+        "panel": "char_pack/mirror.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+    },
     "boxing_slip": {
         "panel": "char_pack/boxing_slip.png",
         "panelAlt": "char_pack/boxing_guard.png",
@@ -294,21 +320,28 @@ CHAR_LIBRARY_BEATS = {
 }
 
 DEFAULT_BEAT_SEQUENCE = ["hook_chest", "mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
+ALT_HOOKS = ["hook_chest", "hero", "skinny_front", "hero_full", "point", "boxing_guard"]
+ALT_OUTROS = ["hero", "hero_full", "hero_front", "chill", "reasoning"]
 
 
-def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available: set[str], used_keys: list[str]) -> dict:
+def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available: set[str], used_keys: list[str], topic_seed: int = 0) -> dict:
     """Pick the best matching transparent manga pose + rep pair + arrows (ZERO stick SVGs ever!)."""
     text = f"{scene.get('template', '')} {scene.get('imagePrompt', '')} {scene.get('narration', '')} {scene.get('label', '')}".lower()
 
     candidates = []
     if scene_idx == 0:
-        candidates = ["hook_chest", "hero", "point"]
+        if any(k in text for k in ("box", "jab", "punch", "guard", "slip", "reflex")):
+            candidates = ["boxing_guard", "boxing_jab", "hero"]
+        else:
+            start_i = topic_seed % len(ALT_HOOKS)
+            candidates = ALT_HOOKS[start_i:] + ALT_HOOKS[:start_i]
     elif scene_idx == total_scenes - 1:
-        candidates = ["hero", "hero_full", "hook_chest"]
+        end_i = topic_seed % len(ALT_OUTROS)
+        candidates = ALT_OUTROS[end_i:] + ALT_OUTROS[:end_i]
     elif any(k in text for k in ("mirror", "flat", "month", "look", "dream", "reflection", "wish", "skinny")):
-        candidates = ["mirror", "day1", "fatigue"]
+        candidates = ["mirror", "mirror_alt", "skinny_front", "day1", "fatigue"]
     elif any(k in text for k in ("stop", "wrong", "mistake", "ruin", "never", "trap", "burn", "pain", "flare")):
-        candidates = ["coach", "point", "day1", "fatigue"]
+        candidates = ["coach", "point", "reasoning", "day1", "fatigue"]
     elif any(k in text for k in ("incline", "upper", "dumbbell", "bench", "shelf", "table", "row", "pull")):
         candidates = ["incline", "cable", "decline", "pushup_side"]
     elif any(k in text for k in ("cable", "fly", "squeeze", "center", "inner", "contract", "pause", "pinch")):
@@ -317,15 +350,15 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
         candidates = ["pushup_side", "decline", "core"]
     elif any(k in text for k in ("elbow", "45", "tuck", "grip", "push", "press", "rep")):
         candidates = ["pushup_front", "pushup_side", "incline", "decline"]
-    elif any(k in text for k in ("rest", "recover", "sleep", "time", "day", "week")):
-        candidates = ["recovery", "day1", "mirror"]
+    elif any(k in text for k in ("rest", "recover", "sleep", "time", "day", "week", "habit", "discipline", "consistency")):
+        candidates = ["recovery", "chill", "reasoning", "mirror_alt", "day1"]
     elif any(k in text for k in ("box", "jab", "punch", "fight", "guard", "slip", "dodge", "spar", "reflex")):
         candidates = ["boxing_guard", "boxing_jab", "boxing_slip", "hero_full"]
-    elif any(k in text for k in ("core", "abs", "brace", "crunch", "hollow")):
-        candidates = ["core", "pushup_side", "hero_full"]
+    elif any(k in text for k in ("core", "abs", "brace", "crunch", "hollow", "posture", "shoulder", "desk")):
+        candidates = ["core", "hero_front", "skinny_side", "pushup_side", "hero_full"]
 
-    # Always add the cinematic Chest_Simplified_30s progression as fallbacks
-    seq_key = DEFAULT_BEAT_SEQUENCE[scene_idx % len(DEFAULT_BEAT_SEQUENCE)]
+    # Always add a deterministic topic-rotated Chest_Simplified_30s progression as fallbacks
+    seq_key = DEFAULT_BEAT_SEQUENCE[(scene_idx + topic_seed) % len(DEFAULT_BEAT_SEQUENCE)]
     candidates.extend([seq_key] + DEFAULT_BEAT_SEQUENCE + list(CHAR_LIBRARY_BEATS.keys()))
 
     chosen_key = None
@@ -366,7 +399,8 @@ def generate_unique_panel(
     """Return a rich scene visual dict matching Chest_Simplified_30s.mp4 quality (NEVER random anime girls or stick SVGs)."""
     available = set(char_pack or [])
     used_keys = used_char_keys if used_char_keys is not None else []
-    curated = pick_curated_beat(scene, scene_idx, total_scenes, available, used_keys) if available else {}
+    topic_seed = int(hashlib.sha256(topic_title.encode("utf-8")).hexdigest()[:6], 16)
+    curated = pick_curated_beat(scene, scene_idx, total_scenes, available, used_keys, topic_seed=topic_seed) if available else {}
 
     if not bool(assets_cfg.get("generate_new_images", True)):
         return curated or {"panel": fallback_panel}
