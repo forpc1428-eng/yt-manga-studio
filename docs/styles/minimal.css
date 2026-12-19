@@ -79,6 +79,29 @@ input[type="color"] { padding: 3px; height: 40px; cursor: pointer; }
   color: var(--accent); min-height: 44px; white-space: pre-wrap;
 }
 
+.live-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.live-run {
+  background: #0a0a11; border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; font-size: 12px;
+}
+.live-run.running { border-color: rgba(16, 185, 129, 0.55); }
+.live-run.failed { border-color: rgba(225, 29, 72, 0.55); }
+.live-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.live-name { font-weight: 700; color: var(--text); }
+.live-meta { font-family: monospace; font-size: 11px; color: var(--muted); }
+.badge {
+  font-family: monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
+}
+.badge.ok { color: var(--accent); border-color: rgba(16, 185, 129, 0.5); }
+.badge.run { color: #fbbf24; border-color: rgba(251, 191, 36, 0.5); }
+.badge.fail { color: var(--danger); border-color: rgba(225, 29, 72, 0.5); }
+.steps { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-family: monospace; font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.step-active { color: #fbbf24; }
+.step-ok { color: var(--accent); }
+.step-fail { color: var(--danger); }
+.secret-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
 .footer {
   margin-top: 28px; display: flex; justify-content: space-between; font-size: 12px;
   color: var(--muted); padding-top: 16px; border-top: 1px solid var(--border);

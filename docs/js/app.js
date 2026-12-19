@@ -17,6 +17,7 @@ function log(msg) {
 function updateLinks(repo) {
   if (!repo || !repo.includes('/')) return;
   $('btnOpenActions').href = `https://github.com/${repo}/actions`;
+  if ($('btnActionsLive')) $('btnActionsLive').href = `https://github.com/${repo}/actions`;
   $('btnColab').href = `https://colab.research.google.com/github/${repo}/blob/main/colab/Manga_Studio_Colab.ipynb`;
 }
 
@@ -236,6 +237,96 @@ async function loadHealth() {
   $('healthBox').textContent = lines.join('\n');
 }
 
+let liveTimer = null;
+let autoRefresh = true;
+const EXPECTED_SECRETS = ['GEMINI_KEYS', 'GROQ_KEYS', 'OPENROUTER_KEYS', 'GDRIVE_TOKEN_JSON', 'DRIVE_FOLDER_ID'];
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function fmtAgo(iso) {
+  if (!iso) return '';
+  const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
+  if (sec < 86400) return `${Math.floor(sec / 3600)}h ago`;
+  return `${Math.floor(sec / 86400)}d ago`;
+}
+
+async function refreshSecretsBadges() {
+  try {
+    const res = await ghFetch('/actions/secrets');
+    const names = new Set((res.secrets || []).map((s) => s.name));
+    $('secretPills').innerHTML = EXPECTED_SECRETS.map((k) => {
+      const ok = names.has(k);
+      return `<span class="badge ${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${k}</span>`;
+    }).join('');
+  } catch (_) {}
+}
+
+async function refreshLive() {
+  const pulse = $('livePulse');
+  if (!pulse) return;
+  try {
+    const data = await ghFetch('/actions/runs?per_page=8');
+    const runs = (data.workflow_runs || []).slice(0, 6);
+    const active = runs.some((r) => r.status === 'in_progress' || r.status === 'queued');
+    pulse.textContent = active ? '● LIVE RUNNING' : `Updated ${new Date().toLocaleTimeString()}`;
+    pulse.className = `badge ${active ? 'run' : 'ok'}`;
+
+    if (!runs.length) {
+      $('liveList').innerHTML = '<div class="log-box">No workflow runs yet. Click a Generate button above to start!</div>';
+      return;
+    }
+
+    const cards = await Promise.all(runs.map(async (r) => {
+      const isActive = r.status === 'in_progress' || r.status === 'queued';
+      const cls = isActive ? 'running' : r.conclusion === 'failure' ? 'failed' : '';
+      const badgeCls = isActive ? 'run' : r.conclusion === 'success' ? 'ok' : r.conclusion === 'failure' ? 'fail' : '';
+      const badgeTxt = isActive ? r.status.replace('_', ' ') : (r.conclusion || r.status);
+      let stepsHtml = '';
+      if (isActive || r === runs[0]) {
+        try {
+          const jobs = await ghFetch(`/actions/runs/${r.id}/jobs`);
+          const steps = ((jobs.jobs || [])[0] || {}).steps || [];
+          if (steps.length) {
+            stepsHtml = `<div class="steps">${steps.map((st) => {
+              const sCls = st.status === 'in_progress' ? 'step-active' : st.conclusion === 'success' ? 'step-ok' : st.conclusion === 'failure' ? 'step-fail' : '';
+              const icon = st.status === 'in_progress' ? '●' : st.conclusion === 'success' ? '✓' : st.conclusion === 'failure' ? '✕' : '·';
+              return `<div class="${sCls}">${icon} ${escHtml(st.name)}</div>`;
+            }).join('')}</div>`;
+          }
+        } catch (_) {}
+      }
+      return `<div class="live-run ${cls}">
+        <div class="live-head">
+          <div>
+            <span class="badge ${badgeCls}">${escHtml(badgeTxt)}</span>
+            <span class="live-name" style="margin-left:8px;">${escHtml(r.name)} #${r.run_number}</span>
+          </div>
+          <div class="live-meta">${fmtAgo(r.updated_at || r.created_at)} · <a href="${escHtml(r.html_url)}" target="_blank" rel="noreferrer" style="color:var(--accent);">Logs ↗</a></div>
+        </div>
+        ${stepsHtml}
+      </div>`;
+    }));
+    $('liveList').innerHTML = cards.join('');
+    if (runs[0]?.conclusion === 'success') loadHealth().catch(() => {});
+  } catch (e) {
+    pulse.textContent = 'Offline / Error';
+    pulse.className = 'badge fail';
+  }
+}
+
+function startLivePolling() {
+  if (liveTimer) clearInterval(liveTimer);
+  refreshSecretsBadges();
+  refreshLive();
+  liveTimer = setInterval(() => {
+    if (autoRefresh && $('ghToken').value.trim()) refreshLive();
+  }, 8000);
+}
+
 async function dispatchVideo(mode, testMode = false) {
   const inputs = { mode, test_mode: testMode ? 'true' : 'false' };
   const topic = $('customTopic').value.trim();
@@ -245,7 +336,8 @@ async function dispatchVideo(mode, testMode = false) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs }),
   });
-  log(`Launched ${mode}${testMode ? ' (dry-run)' : ''} → Drive! Check Actions tab.`);
+  log(`Launched ${mode}${testMode ? ' (dry-run)' : ''} → Drive! Watching live below...`);
+  setTimeout(refreshLive, 2500);
 }
 
 async function bind(id, fn) {
@@ -260,6 +352,7 @@ async function connectRepo(quiet = false) {
   $('connPill').classList.add('ok');
   await loadStudio();
   await loadHealth().catch(() => {});
+  startLivePolling();
   if (!quiet) log(`Connected to ${info.full_name} (saved permanently in this browser).`);
   else log(`Auto-connected to ${info.full_name}. Ready.`);
 }
@@ -307,6 +400,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (await setSecret('OPENROUTER_KEYS', $('openrouterKeys').value)) saved.push('OPENROUTER_KEYS');
     if (!saved.length) throw new Error('Paste at least one API key first');
     log(`Encrypted & saved: ${saved.join(', ')}`);
+    refreshSecretsBadges();
   });
   bind('btnProbeModels', async () => {
     await ghFetch('/actions/workflows/test-models.yml/dispatches', {
@@ -314,7 +408,8 @@ window.addEventListener('DOMContentLoaded', () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ref: 'main' }),
     });
-    log('Started live key & model health probe! Refresh Model Health in ~30s.');
+    log('Started live key & model health probe! Watching live below...');
+    setTimeout(refreshLive, 2500);
   });
   bind('btnSaveDrive', async () => {
     const saved = [];
@@ -322,6 +417,13 @@ window.addEventListener('DOMContentLoaded', () => {
     if (await setSecret('DRIVE_FOLDER_ID', $('driveFolderId').value)) saved.push('DRIVE_FOLDER_ID');
     if (!saved.length) throw new Error('Enter GDRIVE_TOKEN_JSON or DRIVE_FOLDER_ID');
     log(`Saved Google Drive secret(s): ${saved.join(', ')}`);
+    refreshSecretsBadges();
+  });
+  bind('btnRefreshLive', async () => { await refreshSecretsBadges(); await refreshLive(); });
+  bind('btnToggleAuto', () => {
+    autoRefresh = !autoRefresh;
+    $('btnToggleAuto').textContent = `Auto-Refresh: ${autoRefresh ? 'ON (8s)' : 'PAUSED'}`;
+    if (autoRefresh) refreshLive();
   });
   bind('btnSaveStudio', saveStudio);
   bind('btnLoadHealth', loadHealth);

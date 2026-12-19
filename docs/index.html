@@ -88,9 +88,28 @@
         <div class="log-box" id="logBox">Ready.</div>
       </section>
 
-      <!-- 05 Style & Character Lock -->
+      <!-- 05 Live Activity & Saved Secrets Monitor -->
       <section class="card" style="grid-column: 1 / -1;">
-        <div class="card-title">05 · Live Model Health &amp; Style Config</div>
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>05 · Live Activity &amp; Step-by-Step Progress</span>
+          <span class="badge" id="livePulse">Idle</span>
+        </div>
+        <div class="secret-pills" id="secretPills">
+          <span class="badge">Secrets: connect repo to inspect</span>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" id="btnRefreshLive">Refresh Now</button>
+          <button class="btn ghost" id="btnToggleAuto">Auto-Refresh: ON (8s)</button>
+          <a class="btn ghost" id="btnActionsLive" target="_blank" rel="noreferrer">Open Full Actions Logs ↗</a>
+        </div>
+        <div class="live-list" id="liveList">
+          <div class="log-box">Connect your repo to see live running jobs, active steps, Drive upload status, and saved secrets.</div>
+        </div>
+      </section>
+
+      <!-- 06 Style & Character Lock -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <div class="card-title">06 · Live Model Health &amp; Style Config</div>
         <div class="row">
           <div>
             <label>Fresh AI Panels (Chroma-Keyed PNGs)</label>
