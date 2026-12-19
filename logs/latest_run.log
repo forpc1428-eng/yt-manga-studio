@@ -1,6 +1,6 @@
-# Overnight Batch Progress (30/36 OK · 0 failed)
+# Overnight Batch Progress (33/36 OK · 0 failed)
 - Started UTC: `2026-12-19T19:23:48Z`
-- Updated UTC: `2026-12-19T20:07:43Z`
+- Updated UTC: `2026-12-19T20:12:23Z`
 - Mode: `short_30s` (Drive-only, zero YouTube, Anti-Glitch QA Gate ON)
 
 - ✅ `01/36` **Why Your Push-Ups Only Work Your Shoulders** (96.2s) — [Drive](https://drive.google.com/file/d/17rUEhjwW1dKShUJ39qsFU75Sy7l3ffKT/view?usp=drivesdk)
@@ -33,3 +33,6 @@
 - ✅ `28/36` **Why Form Beats Ego Reps Every Single Time** (78.7s) — [Drive](https://drive.google.com/file/d/12FgIPxHlx12q6ZHqNZdkwLVOWKQvwByA/view?usp=drivesdk)
 - ✅ `29/36` **How to Build Barefoot Balance and Grounding** (91.0s) — [Drive](https://drive.google.com/file/d/1B4eEuJDDicu6W4vmEgQJvgqSLWlaITPy/view?usp=drivesdk)
 - ✅ `30/36` **Slow Eccentric Control for Joint-Proof Arms** (83.3s) — [Drive](https://drive.google.com/file/d/10V1r57IvY5RWjUwewk6fW3VLxbE5M3eQ/view?usp=drivesdk)
+- ✅ `31/36` **Morning Mobility Before Your First Rep** (80.5s) — [Drive](https://drive.google.com/file/d/1y8olm7qEgZa9TIu-81WUi0lg7ydRB2vZ/view?usp=drivesdk)
+- ✅ `32/36` **Why Discipline Beats Motivation on Hard Days** (117.7s) — [Drive](https://drive.google.com/file/d/1M6_YEtgkJ4OcXkHq37_l2ekNQsSLnHUm/view?usp=drivesdk)
+- ✅ `33/36` **One Clean Habit That Compounds for 90 Days** (80.1s) — [Drive](https://drive.google.com/file/d/1MU-5e6VbORfjk7hIoTPVcYR58vTiezXB/view?usp=drivesdk)
