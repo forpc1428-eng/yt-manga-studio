@@ -221,16 +221,29 @@ def main():
                     })
         script["scenes"] = expanded
 
+    # Strictly contiguous zero-gap, zero-overlap beat timeline (impossible for any frame to flash Scene 0!)
     scenes = []
     cursor = 0
     used_char_keys = []
     total_scenes = len(script["scenes"])
+    word_starts = []
     for idx, sc in enumerate(script["scenes"]):
         cnt = max(1, len(sc.get("narration", "").split()))
-        start_t = 0.0 if idx == 0 else words[min(cursor, len(words) - 1)]["start"]
-        end_idx = min(len(words) - 1, cursor + cnt - 1)
+        st = 0.0 if idx == 0 else float(words[min(cursor, len(words) - 1)]["start"])
+        if idx > 0 and st <= word_starts[-1] + 0.5:
+            st = round(word_starts[-1] + 2.0, 3)
+        word_starts.append(round(st, 3))
         cursor = min(len(words), cursor + cnt)
-        end_t = total_dur if idx == total_scenes - 1 else words[end_idx]["end"] + 0.18
+
+    # Ensure strictly monotonic boundaries within total_dur
+    for i in range(1, len(word_starts)):
+        word_starts[i] = min(word_starts[i], round(total_dur - 1.5 * (len(word_starts) - i), 3))
+        if word_starts[i] <= word_starts[i - 1] + 0.5:
+            word_starts[i] = round(word_starts[i - 1] + 0.5, 3)
+
+    for idx, sc in enumerate(script["scenes"]):
+        start_t = word_starts[idx]
+        end_t = total_dur if idx == total_scenes - 1 else word_starts[idx + 1]
         tpl = sc.get("template", "back_lats")
         fallback = media["panels"].get(tpl) or media["panels"].get("back_lats") or "assets/back_lats.svg"
         visual = generate_unique_panel(
@@ -242,7 +255,7 @@ def main():
         )
         scene_obj = {
             "start": round(start_t, 3),
-            "end": round(max(start_t + 2.0, end_t), 3),
+            "end": round(end_t, 3),
             "label": sc.get("label", ""),
             "sublabel": sc.get("sublabel", ""),
             "accent": sc.get("accent", "white"),
@@ -252,6 +265,10 @@ def main():
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
         scenes.append(scene_obj)
+
+    # Hard assertion: zero gap and zero overlap across every adjacent beat
+    for i in range(len(scenes) - 1):
+        assert scenes[i]["end"] == scenes[i + 1]["start"], f"Beat gap/overlap at {i}: {scenes[i]['end']} != {scenes[i+1]['start']}"
 
     job = {
         "mode": "long" if is_long else "short",

@@ -94,15 +94,23 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
   const showTitles = job.style?.show_minimal_titles === true;
   const scenes = job.scenes || [];
 
-  const bIdx = Math.max(
-    0,
-    scenes.findIndex((b, i) => (i === scenes.length - 1 ? t >= b.start : t >= b.start && t < b.end))
-  );
+  // Strictly contiguous integer-frame beat lookup — ZERO gaps, ZERO overlaps, ZERO Scene-0 flash ever!
+  let bIdx = scenes.length - 1;
+  let sStartF = 0;
+  let sEndF = Math.max(1, Math.ceil(dur * fps));
+  for (let i = 0; i < scenes.length; i++) {
+    const startF = i === 0 ? 0 : Math.round(scenes[i].start * fps);
+    const endF = i === scenes.length - 1 ? Math.max(startF + 1, Math.ceil(dur * fps) + 2) : Math.round(scenes[i + 1].start * fps);
+    if (frame >= startF && frame < endF) {
+      bIdx = i;
+      sStartF = startF;
+      sEndF = endF;
+      break;
+    }
+  }
   const beat = scenes[bIdx];
   if (!beat) return <AbsoluteFill style={{ backgroundColor: bgPrimary }} />;
 
-  const sStartF = Math.round(beat.start * fps);
-  const sEndF = Math.round(Math.min(beat.end, dur) * fps);
   const sFrame = Math.max(0, frame - sStartF);
   const sDurF = Math.max(1, sEndF - sStartF);
   const sProg = interpolate(sFrame, [0, sDurF], [0, 1], { extrapolateRight: 'clamp' });
@@ -159,8 +167,8 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
             maxHeight: isV ? '86%' : '90%',
             maxWidth: '100%',
             objectFit: 'contain',
-            transform: `translateY(${(beat.yOffset ?? 24) + floatY}px) scale(${zoom * (0.96 + 0.04 * enter)})`,
-            opacity: interpolate(sFrame, [0, 4], [0.25, 1], { extrapolateRight: 'clamp' }),
+            transform: `translateY(${(beat.yOffset ?? 24) + floatY}px) scale(${zoom * (0.975 + 0.025 * enter)})`,
+            opacity: 1,
             filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
             WebkitMaskImage: beat.featherEdge
               ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
@@ -182,7 +190,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
             width: beat.circle.size,
             height: beat.circle.size,
             transform: `translate(-50%, -50%) rotate(${(frame * 0.9) % 360}deg) scale(${0.86 + 0.14 * enter})`,
-            opacity: interpolate(sFrame, [0, 8], [0, 0.92], { extrapolateRight: 'clamp' }),
+            opacity: 0.94,
             pointerEvents: 'none',
           }}
         >
@@ -209,7 +217,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
                 top: `${a.y}%`,
                 width: a.size,
                 transform: `translate(${dx}px, ${dy}px) rotate(${a.rotate}deg) scale(${0.82 + 0.18 * enter})`,
-                opacity: enter,
+                opacity: 1,
                 pointerEvents: 'none',
                 filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.7))',
               }}
