@@ -1,6 +1,6 @@
-# Overnight Batch Progress (21/36 OK · 0 failed)
+# Overnight Batch Progress (24/36 OK · 0 failed)
 - Started UTC: `2026-12-19T19:23:48Z`
-- Updated UTC: `2026-12-19T19:55:30Z`
+- Updated UTC: `2026-12-19T19:59:32Z`
 - Mode: `short_30s` (Drive-only, zero YouTube, Anti-Glitch QA Gate ON)
 
 - ✅ `01/36` **Why Your Push-Ups Only Work Your Shoulders** (96.2s) — [Drive](https://drive.google.com/file/d/17rUEhjwW1dKShUJ39qsFU75Sy7l3ffKT/view?usp=drivesdk)
@@ -24,3 +24,6 @@
 - ✅ `19/36` **Hollow Body Hold: The Real Ab Builder** (82.0s) — [Drive](https://drive.google.com/file/d/1wegxk__fgpreybK81AP3HeE9UuvOHJNe/view?usp=drivesdk)
 - ✅ `20/36` **Fixing Rounded Shoulders From Desk Sitting** (78.8s) — [Drive](https://drive.google.com/file/d/1ZmU06877xWjWt3ASuGVnLwFc08Bfujss/view?usp=drivesdk)
 - ✅ `21/36` **Text-Neck Reset: 30-Second Posture Alignment** (87.5s) — [Drive](https://drive.google.com/file/d/15_03n60ZIXLGIwP6SBm-W0Jip1TT3jr0/view?usp=drivesdk)
+- ✅ `22/36` **Why Repeating the Same 20 Reps Stops Working** (80.7s) — [Drive](https://drive.google.com/file/d/1ER7sAi8W47W4iU-p2fX_T357acQPa8-j/view?usp=drivesdk)
+- ✅ `23/36` **Progressive Overload Explained in 30 Seconds** (85.0s) — [Drive](https://drive.google.com/file/d/11vnZsaKc6WHG01LjPOAp41CW02MFYjhf/view?usp=drivesdk)
+- ✅ `24/36` **Rest Days Build More Muscle Than Extra Sets** (74.4s) — [Drive](https://drive.google.com/file/d/1nF3LWzpIfO-iKtdcvseOWWEMrRoHhDaX/view?usp=drivesdk)
