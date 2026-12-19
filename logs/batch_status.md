@@ -1,6 +1,6 @@
-# Overnight Batch Progress (33/36 OK · 0 failed)
+# Overnight Batch Progress (36/36 OK · 0 failed)
 - Started UTC: `2026-12-19T19:23:48Z`
-- Updated UTC: `2026-12-19T20:12:23Z`
+- Updated UTC: `2026-12-19T20:16:36Z`
 - Mode: `short_30s` (Drive-only, zero YouTube, Anti-Glitch QA Gate ON)
 
 - ✅ `01/36` **Why Your Push-Ups Only Work Your Shoulders** (96.2s) — [Drive](https://drive.google.com/file/d/17rUEhjwW1dKShUJ39qsFU75Sy7l3ffKT/view?usp=drivesdk)
@@ -36,3 +36,6 @@
 - ✅ `31/36` **Morning Mobility Before Your First Rep** (80.5s) — [Drive](https://drive.google.com/file/d/1y8olm7qEgZa9TIu-81WUi0lg7ydRB2vZ/view?usp=drivesdk)
 - ✅ `32/36` **Why Discipline Beats Motivation on Hard Days** (117.7s) — [Drive](https://drive.google.com/file/d/1M6_YEtgkJ4OcXkHq37_l2ekNQsSLnHUm/view?usp=drivesdk)
 - ✅ `33/36` **One Clean Habit That Compounds for 90 Days** (80.1s) — [Drive](https://drive.google.com/file/d/1MU-5e6VbORfjk7hIoTPVcYR58vTiezXB/view?usp=drivesdk)
+- ✅ `34/36` **Stop Checking Results Every Morning in the Mirror** (87.3s) — [Drive](https://drive.google.com/file/d/1JpDKriAMh-0y-wppWjwPnWK7yJVfXF8l/view?usp=drivesdk)
+- ✅ `35/36` **Recovery Check: When to Cut Reps in Half** (81.4s) — [Drive](https://drive.google.com/file/d/1iHh7aSwszxZV0JDUq4VrLF4jZ0y3BdKe/view?usp=drivesdk)
+- ✅ `36/36` **Simple Routine. Clean Reps. Zero Excuses.** (83.3s) — [Drive](https://drive.google.com/file/d/1Dj3yC5GskjoZ0mk2jNquUkGWysW60_CG/view?usp=drivesdk)
