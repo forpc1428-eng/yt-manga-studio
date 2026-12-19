@@ -1,9 +1,18 @@
 {
-  "last_checked": "2026-12-19T18:31:15Z",
-  "gemini_keys_count": 0,
-  "healthy_text_models": [],
-  "healthy_image_models": [],
-  "cooldowns": {},
+  "last_checked": "2026-12-19T18:42:11Z",
+  "gemini_keys_count": 1,
+  "healthy_text_models": [
+    "gemini-flash-latest"
+  ],
+  "healthy_image_models": [
+    "gemini-2.5-flash-image",
+    "gemini-3-pro-image-preview"
+  ],
+  "cooldowns": {
+    "gemini:gemini-2.5-flash:k0": 1797792131.5,
+    "gemini:gemini-2.5-flash-lite:k0": 1797792131.6,
+    "gemini:gemini-2.0-flash:k0": 1797792131.7
+  },
   "providers": {
     "groq": {
       "configured": false,
@@ -18,5 +27,55 @@
       "ok": false
     }
   },
-  "model_details": []
+  "model_details": [
+    {
+      "kind": "text",
+      "model": "gemini-2.5-flash",
+      "ok": false,
+      "ms": null,
+      "error": "HTTP 404"
+    },
+    {
+      "kind": "text",
+      "model": "gemini-2.5-flash-lite",
+      "ok": false,
+      "ms": null,
+      "error": "HTTP 404"
+    },
+    {
+      "kind": "text",
+      "model": "gemini-2.0-flash",
+      "ok": false,
+      "ms": null,
+      "error": "HTTP 404"
+    },
+    {
+      "kind": "text",
+      "model": "gemini-flash-latest",
+      "ok": true,
+      "ms": 2410,
+      "error": ""
+    },
+    {
+      "kind": "image",
+      "model": "gemini-2.5-flash-image",
+      "ok": true,
+      "ms": null,
+      "error": ""
+    },
+    {
+      "kind": "image",
+      "model": "gemini-2.0-flash-exp-image-generation",
+      "ok": false,
+      "ms": null,
+      "error": "not listed"
+    },
+    {
+      "kind": "image",
+      "model": "gemini-3-pro-image-preview",
+      "ok": true,
+      "ms": null,
+      "error": ""
+    }
+  ]
 }
