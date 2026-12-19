@@ -34,6 +34,7 @@ function getAuth() {
 async function ghFetch(path, opts = {}) {
   const { repo, token } = getAuth();
   const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+    cache: 'no-store',
     ...opts,
     headers: {
       Authorization: `Bearer ${token}`,
@@ -47,6 +48,38 @@ async function ghFetch(path, opts = {}) {
     throw new Error(`GitHub ${res.status}: ${t.slice(0, 140)}`);
   }
   return res.status === 204 ? null : res.json();
+}
+
+// Passcode-encrypted device-sync magic link (PBKDF2 + AES-GCM-256 in URL #vault=..., never sent to server)
+const _b64uEnc = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+const _b64uDec = (str) => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+
+async function _deriveAesKey(passcode, salt) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(passcode), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' },
+    base,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+async function encryptMagicVault(obj, passcode) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await _deriveAesKey(passcode, salt);
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))));
+  const out = new Uint8Array(28 + cipher.length);
+  out.set(salt, 0); out.set(iv, 16); out.set(cipher, 28);
+  return _b64uEnc(out);
+}
+
+async function decryptMagicVault(blob, passcode) {
+  const raw = _b64uDec(blob);
+  const key = await _deriveAesKey(passcode, raw.slice(0, 16));
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(16, 28) }, key, raw.slice(28));
+  return JSON.parse(new TextDecoder().decode(plain));
 }
 
 function b64ToBytes(b64) {
@@ -221,19 +254,51 @@ async function bind(id, fn) {
   });
 }
 
+async function connectRepo(quiet = false) {
+  const info = await ghFetch('');
+  $('connPill').textContent = info.full_name;
+  $('connPill').classList.add('ok');
+  await loadStudio();
+  await loadHealth().catch(() => {});
+  if (!quiet) log(`Connected to ${info.full_name} (saved permanently in this browser).`);
+  else log(`Auto-connected to ${info.full_name}. Ready.`);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const repo = detectRepo();
   $('repoInput').value = repo;
   $('ghToken').value = localStorage.getItem('ytms_token') || '';
   updateLinks(repo);
 
-  bind('btnConnect', async () => {
-    const info = await ghFetch('');
-    $('connPill').textContent = info.full_name;
-    $('connPill').classList.add('ok');
-    await loadStudio();
-    await loadHealth().catch(() => {});
-    log(`Connected to ${info.full_name}`);
+  const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
+  if (hashMatch) {
+    $('unlockBanner').style.display = 'block';
+    bind('btnUnlockVault', async () => {
+      const pass = $('unlockPass').value;
+      if (!pass) throw new Error('Enter your magic-link passcode');
+      const data = await decryptMagicVault(hashMatch[1], pass);
+      $('repoInput').value = data.repo || repo;
+      $('ghToken').value = data.token || '';
+      localStorage.setItem('ytms_repo', $('repoInput').value.trim());
+      localStorage.setItem('ytms_token', $('ghToken').value.trim());
+      updateLinks($('repoInput').value.trim());
+      $('unlockBanner').style.display = 'none';
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      await connectRepo(false);
+    });
+  } else if ($('ghToken').value.trim() && $('repoInput').value.trim().includes('/')) {
+    connectRepo(true).catch((e) => log(`Saved token auto-connect failed: ${e.message}`));
+  }
+
+  bind('btnConnect', () => connectRepo(false));
+  bind('btnMagicLink', async () => {
+    const { repo: r, token: t } = getAuth();
+    const pass = prompt('Choose a passcode to encrypt your bookmarkable Magic Link (never uploaded anywhere):');
+    if (!pass || pass.length < 4) throw new Error('Use a passcode of at least 4 characters');
+    const blob = await encryptMagicVault({ repo: r, token: t }, pass);
+    const url = `${window.location.origin}${window.location.pathname}#vault=${blob}`;
+    try { await navigator.clipboard.writeText(url); } catch (_) { prompt('Copy your encrypted Magic Link:', url); }
+    log('Encrypted Magic Link copied! Bookmark it on PC/phone — unlock once per device.');
   });
   bind('btnSaveKeys', async () => {
     const saved = [];

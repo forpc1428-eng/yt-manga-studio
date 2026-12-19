@@ -17,6 +17,15 @@
       <div class="status-pill" id="connPill">Not Connected</div>
     </header>
 
+    <section class="card" id="unlockBanner" style="display:none;margin-bottom:14px;">
+      <div class="card-title">Unlock Saved Control Center Link</div>
+      <p class="muted">Enter your passcode to decrypt and save your GitHub connection permanently on this device.</p>
+      <div class="row">
+        <input id="unlockPass" type="password" placeholder="Enter your magic-link passcode" />
+        <button class="btn primary" id="btnUnlockVault">Unlock &amp; Connect</button>
+      </div>
+    </section>
+
     <main class="grid">
       <!-- 01 Connect GitHub -->
       <section class="card">
@@ -28,6 +37,7 @@
         </div>
         <div class="actions">
           <button class="btn primary" id="btnConnect">Connect Repo</button>
+          <button class="btn ghost" id="btnMagicLink">Copy Magic Link (Any Device)</button>
           <a class="btn accent" id="btnColab" target="_blank" rel="noreferrer">Open in Google Colab ↗</a>
           <a class="btn ghost" id="btnOpenActions" target="_blank" rel="noreferrer">Actions ↗</a>
         </div>
