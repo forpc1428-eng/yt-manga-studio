@@ -26,6 +26,7 @@ export type SilkyScene = {
   end: number;
   label?: string;
   sublabel?: string;
+  vibeText?: string; // optional rare cinematic breathing whisper word (1-3 words max)
   accent?: 'white' | 'red' | 'green';
   panel: string;
   panelAlt?: string;
@@ -229,6 +230,37 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
             </div>
           );
         })}
+
+      {/* Rare tasteful vibing text (1-3 words max, softly fades in/out on selected beats only) */}
+      {beat.vibeText ? (
+        <div
+          style={{
+            position: 'absolute',
+            top: isV ? 128 : 54,
+            left: 56,
+            right: 56,
+            textAlign: 'center',
+            pointerEvents: 'none',
+            opacity:
+              interpolate(sFrame, [6, 22], [0, 0.9], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) *
+              interpolate(sFrame, [Math.max(24, sDurF - 22), Math.max(25, sDurF - 4)], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(sFrame, [6, 26], [10, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+          }}
+        >
+          <span
+            style={{
+              fontFamily: 'Impact, "Arial Black", "Segoe UI", sans-serif',
+              fontSize: isV ? 52 : 44,
+              letterSpacing: 7,
+              color: '#F8FAFC',
+              textTransform: 'uppercase',
+              textShadow: '0 6px 26px rgba(0,0,0,0.92), 0 0 18px rgba(120,40,200,0.45)',
+            }}
+          >
+            {beat.vibeText}
+          </span>
+        </div>
+      ) : null}
 
       {/* Optional titles — OFF by default so output is pure ultra-minimal like Chest_Simplified_30s.mp4 */}
       {showTitles && beat.label ? (

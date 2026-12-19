@@ -175,6 +175,7 @@ def main():
     ap.add_argument("--topic", default="")
     ap.add_argument("--output-dir", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--vibe-text", action="store_true", help="Add tasteful rare 1-3 word vibing text cues on select beats")
     args = ap.parse_args()
 
     studio = load_json("config/studio.json", {})
@@ -261,6 +262,15 @@ def main():
             "accent": sc.get("accent", "white"),
             "panel": visual["panel"],
         }
+        # Rare tasteful vibing text on only 1-2 key beats for Shorts (or chapter breaks for Longs)
+        if args.vibe_text:
+            raw_lbl = (sc.get("label") or "").strip()
+            vibe_pool = ["CONTROL", "45° LOCK", "STAY TIGHT", "3s DOWN", "CLEAN REPS", "NO EXCUSES", "REPEAT", "DISCIPLINE"]
+            if is_long:
+                if raw_lbl:
+                    scene_obj["vibeText"] = raw_lbl.upper()[:22]
+            elif idx in (1, total_scenes - 1):
+                scene_obj["vibeText"] = (raw_lbl[:16].upper() if raw_lbl else vibe_pool[(idx + len(script["title"])) % len(vibe_pool)])
         for opt_k in ("panelAlt", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "circle"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
