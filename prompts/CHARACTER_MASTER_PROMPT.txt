@@ -1,0 +1,168 @@
+================================================================================
+MANGA STUDIO — COMPLETE CHARACTER BUILD-UP & MASTER AI PROMPT BIBLE
+================================================================================
+Reference Video : Chest_Simplified_30s.mp4
+Repo            : https://github.com/forpc1428-eng/yt-manga-studio
+Reference PNGs  :
+  - Hero Ref    : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/examples/ref_01_hero.jpg
+  - Pushup Ref  : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/examples/ref_02_pushup.jpg
+  - Full-Body   : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/character_pack/boxing_guard.png
+
+Attach one or more of the reference images above whenever your AI supports
+image conditioning (Gemini, Nano Banana, ChatGPT, Midjourney --cref, Flux).
+Replace [POSE_NAME] with any line from POSE_NAMES_1000.txt.
+
+--------------------------------------------------------------------------------
+1. COMPLETE HEAD-TO-TOE CHARACTER BUILD-UP (LOCK 100% — NEVER ALTER)
+--------------------------------------------------------------------------------
+- ARCHETYPE     : Lean, shredded, stoic young male athlete (early 20s, ~180 cm,
+                  classic aesthetic V-taper seinen manga physique — NOT bloated
+                  bodybuilder, NOT skinny unless pose explicitly says "before/soft").
+- ART STYLE     : High-contrast monochrome black-and-white seinen manga ink
+                  illustration (clean crisp variable-weight black outer contours,
+                  fine sharp directional crosshatching & stippling for muscle
+                  planes and shadows, pure white lit skin planes, zero gray mud).
+- HAIR          : Thick, voluminous, EXTRA CURLY AND VERY WAVY white-grey / silver
+                  manga hair. Abundant tight spirals, layered curved locks, messy
+                  flowing curls fanning outward slightly around the crown, sides,
+                  and nape of neck. Heavy shaggy curly bangs hanging down low
+                  over the forehead and completely covering the brow line.
+- EYES & FACE   : EYES COMPLETELY HIDDEN inside the thick curly bangs AND a
+                  solid, hard-edged pitch-black (#000000) ink shadow band
+                  spanning across the entire upper face from temple to temple
+                  (ZERO visible eyeballs, ZERO irises, ZERO pupils, ZERO eyebrows).
+                  Sharp chiseled jaw, defined cheekbones, straight narrow nose
+                  bridge emerging slightly below the shadow, calm closed neutral
+                  stoic lips (never goofy grinning, never exaggerated screaming
+                  unless pose explicitly requests effort/exhale).
+- NECK & TRAPS  : Thick athletic neck, crisp sternocleidomastoid tendons, sharp
+                  high-set trapezius sloping cleanly into broad rounded deltoids.
+- TORSO         : Shirtless lean shredded upper body. Sculpted squared pectorals
+                  with crisp separation line, clear anterior deltoid striations,
+                  wide flared lats creating a dramatic V-taper, deep tight serratus
+                  and obliques, sharply etched 6-pack abs, crisp lumbar/spinal
+                  groove on rear views.
+- ARMS & HANDS  : Defined vascular forearms, crisp biceps/triceps peak separation,
+                  clean anatomical 5-finger hands with sharp inked knuckles
+                  (NO extra fingers, NO melted hands).
+- SKIN RULE     : CLEAN, DRY, MATTE WHITE-INKED SKIN ONLY.
+                  ZERO sweat drops, ZERO water droplets, ZERO shiny oily specular
+                  highlights, ZERO scars, ZERO tattoos, ZERO wounds, ZERO blood.
+- PANTS         : Long, PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS.
+                  Flat solid black fill with minimal sharp white fold highlight
+                  ticks at hip crease, knee bend, and lower ankle. Legs hang
+                  straight and flare slightly outward at the hem over the ankles
+                  (BOOTCUT silhouette — NEVER joggers, NEVER tight elastic cuffs,
+                  NEVER shorts, NEVER stripes, NEVER logos, NEVER pockets showing).
+- FEET          : 100% BAREFOOT. Clean anatomical white-inked bare feet with 5
+                  clear toes and light crosshatching on heel/arch/instep.
+                  ZERO shoes, ZERO sneakers, ZERO slides, ZERO socks, ZERO wraps.
+- PROPS RULE    : Minimalist black-and-white ink linework only (barbells,
+                  dumbbells, steel pull-up bar, bench, table, mirror, rope, book,
+                  desk, hourglass). Zero colored props, zero brand logos.
+- BACKGROUND    : PURE, FLAT, SOLID BRIGHT CHROMA GREEN (#00FF00) on ALL 4 sides
+                  with generous empty green margins around head, hands, elbows,
+                  and feet so automatic chroma-keying cuts cleanly with zero crop.
+                  ZERO floor shadow, ZERO ground line, ZERO vignette, ZERO fog,
+                  ZERO frame/border box, ZERO watermarks.
+
+--------------------------------------------------------------------------------
+2. COPY-PASTE MASTER PROMPT — SINGLE CHARACTER POSE (ANY AI)
+--------------------------------------------------------------------------------
+Ultra-crisp high-contrast monochrome black-and-white seinen manga ink
+illustration on a PURE SOLID FLAT BRIGHT GREEN (#00FF00) chroma-key background.
+Match the attached reference image EXACTLY (same character, hair, proportions,
+face shadow, pants, and ink crosshatching).
+
+POSE / SCENE: [POSE_NAME]
+
+STRICT CHARACTER LOCK:
+1. Hair: EXTRA CURLY and VERY WAVY thick voluminous white-grey/silver anime hair
+   with abundant tight spirals and flowing curls; heavy curly bangs covering
+   the forehead and brow.
+2. Eyes: COMPLETELY HIDDEN inside the curly bangs AND a solid pitch-black
+   (#000000) ink shadow across the entire upper face (ZERO visible eyes, ZERO
+   pupils, ZERO irises). Sharp stoic jawline, straight nose, neutral calm lips.
+3. Body: Shirtless lean shredded athletic young man (~20s, V-taper), sharp black
+   ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops, ZERO water
+   droplets, ZERO tattoos, ZERO scars).
+4. Pants: Long PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared
+   slightly over the ankles (NO joggers, NO elastic cuffs, NO shorts, NO logos).
+5. Feet: 100% BAREFOOT with clean anatomical toes (NO shoes, NO socks).
+6. Framing: Subject centered with generous empty solid #00FF00 green margins on
+   ALL 4 sides (nothing cropped at edges).
+7. Cleanliness: ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO
+   border/frame, ZERO floor shadows, ZERO red spots, ZERO color tints.
+
+--------------------------------------------------------------------------------
+3. COPY-PASTE PROMPT — PAIRED MOVING REP ANIMATION (FRAME A & FRAME B)
+--------------------------------------------------------------------------------
+Use for exercises (push-ups, pull-ups, squats, curls, boxing slip/guard):
+
+FRAME A (START / UP):
+Generate the EXACT character above performing [POSE_NAME] — START / EXTENDED
+POSITION on a pure flat #00FF00 green background. Lock camera angle, scale,
+horizon line, and foot/hand contact anchor points identically so Frame B swaps
+pixel-for-pixel with zero jumping. ZERO text, ZERO sweat, pure black bootcut
+pants, barefoot, eyes hidden in solid black shadow.
+
+FRAME B (END / PEAK) — Attach Frame A as reference:
+Keep camera angle, canvas dimensions, scale, feet/hand anchor points, hair,
+face shadow, pure black bootcut pants, and lighting 100% IDENTICAL to Frame A.
+Move ONLY the target joints smoothly into the END / CONTRACTED POSITION of
+[POSE_NAME]. Pure flat #00FF00 green background. ZERO text, ZERO sweat.
+
+--------------------------------------------------------------------------------
+4. COPY-PASTE PROMPT — HAND-INKED ELEMENTS & PROPS (#00FF00 GREEN SCREEN)
+--------------------------------------------------------------------------------
+Single isolated hand-inked minimalist vector-style graphic element on a PURE
+SOLID FLAT BRIGHT GREEN (#00FF00) background with wide margins on all 4 sides.
+ELEMENT: [ELEMENT_NAME]
+Style: Bold crisp slightly textured manga brush ink. Use PURE CRIMSON RED
+(#E11D48) with crisp black ink outline ONLY for cue arrows/circles/warnings, OR
+monochrome black-and-white ink for props/objects. Flat clean silhouette, ZERO
+text (unless explicitly requested), ZERO drop shadows, ZERO glow, ZERO gradient,
+ZERO watermark, ZERO border.
+
+--------------------------------------------------------------------------------
+5. COPY-PASTE PROMPT — MINIMALIST BACKGROUNDS (9:16 VERTICAL OR 16:9 WIDE)
+--------------------------------------------------------------------------------
+Minimalist ultra-clean dark cinema background plate for monochrome manga
+animation overlay. NO character, NO people, NO text, NO logos, NO clutter.
+SCENE: [BG_NAME]
+Palette: Deep obsidian black edges (#05000C), rich muted royal-purple radial
+center glow (#4A1080 fading smoothly into #1C0432). Subtle clean atmosphere only
+so a crisp white-and-black manga character pops dramatically at center screen.
+Smooth gradient, zero harsh noise, zero red spots, zero bright distracting props.
+
+--------------------------------------------------------------------------------
+6. UNIVERSAL NEGATIVE PROMPT (PASTE INTO "EXCLUDE / NEGATIVE" BOX)
+--------------------------------------------------------------------------------
+visible eyes, pupils, irises, glowing eyes, anime girl, female, shirt, hoodie,
+tank top, shoes, sneakers, socks, joggers, sweatpants cuffs, shorts, sweat,
+sweat drops, water droplets, oily glossy skin, realistic photo, photorealistic,
+3D render, CGI, colorful clothing, skin tone colors, red blotches, red screen
+spots, text, captions, letters, numbers, typography, logo, watermark, signature,
+white border, frame box, comic panel border, speech bubble, extra fingers,
+missing fingers, extra limbs, deformed anatomy, blurry, messy sketch, floor
+shadow, cast shadow, gray background, white background, gradient background,
+motion blur, lens flare.
+
+--------------------------------------------------------------------------------
+7. MODEL-SPECIFIC QUICK FLAGS (OPTIONAL)
+--------------------------------------------------------------------------------
+- Midjourney  : --ar 9:16 --style raw --no eyes sweat shoes joggers text frame
+- Flux / SDXL : CFG 4.0-6.5, Steps 28-35, attach ref_01_hero.jpg (IP-Adapter 0.75)
+- Gemini/Chat : Attach ref_01_hero.jpg + paste Section 2 prompt verbatim
+- Target size : 1080x1920 (vertical) or 1024x1024 (centered poses for auto-crop)
+
+--------------------------------------------------------------------------------
+8. HOW TO ADD GENERATED IMAGES INTO THIS REPO
+--------------------------------------------------------------------------------
+1. Save generated PNG/JPG green-screen files.
+2. Put character poses in : assets/character_pack/  (auto chroma-keyed if green!)
+3. Put red arrows/props in : assets/elements/
+4. Put style refs in       : assets/examples/
+5. Put custom BGs in       : assets/backgrounds/
+6. Run `python cloud/autopilot.py --mode short_30s` (auto QA-gated & Drive-only).
+================================================================================

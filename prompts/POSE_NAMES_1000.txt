@@ -1,0 +1,1119 @@
+================================================================================
+MANGA STUDIO — 1,000+ POSE, ELEMENT & BACKGROUND LIBRARY
+================================================================================
+Pair ANY entry below with CHARACTER_MASTER_PROMPT.txt (replace [POSE_NAME],
+[ELEMENT_NAME], or [BG_NAME]). Always attach ref_01_hero.jpg or ref_02_pushup.jpg.
+TOTAL UNIQUE ENTRIES: 1089
+================================================================================
+
+### CHEST & PUSH-UPS (100)
+0001. standard push-up top plank
+0002. standard push-up bottom chest near floor
+0003. standard push-up elbows tucked 45 degrees
+0004. wide push-up top
+0005. wide push-up bottom
+0006. diamond push-up top
+0007. diamond push-up bottom
+0008. decline push-up feet elevated top
+0009. decline push-up feet elevated bottom
+0010. incline push-up hands elevated top
+0011. incline push-up hands elevated bottom
+0012. archer push-up leaning left
+0013. archer push-up leaning right
+0014. pseudo planche push-up leaning forward
+0015. clap push-up mid-air peak
+0016. one-arm push-up left arm locked
+0017. one-arm push-up right arm locked
+0018. knuckle push-up top
+0019. fingertip push-up hold
+0020. slow eccentric push-up midpoint
+0021. chest fly dumbbell open stretch
+0022. chest fly dumbbell top squeeze
+0023. incline dumbbell press bottom
+0024. incline dumbbell press top lockout
+0025. flat dumbbell press bottom
+0026. flat dumbbell press top
+0027. cable chest fly arms wide start
+0028. cable chest fly hands meeting center squeeze
+0029. low-to-high cable fly start
+0030. low-to-high cable fly peak
+0031. chest dip bar top lockout
+0032. chest dip bar deep stretch leaning forward
+0033. isometric palm squeeze chest activation
+0034. soft beginner chest before transformation
+0035. sculpted muscular chest armor hero stance
+0036. chest flex side profile pec pop
+0037. upper chest shelf highlighted 3/4 angle
+0038. flat chest slumped posture before
+0039. towel-resistance chest press standing
+0040. ring push-up suspended top
+0041. ring push-up suspended deep stretch
+0042. plyometric explosive push-up launch
+0043. hindu push-up dive low
+0044. hindu push-up cobra top
+0045. pike chest-to-floor shift
+0046. wall push-up beginner learning form
+0047. knee push-up beginner top
+0048. knee push-up beginner bottom
+0049. paused bottom push-up 1 inch above floor
+0050. barbell bench press unracked lockout
+0051. standard push-up top plank (alternate dynamic camera angle)
+0052. standard push-up bottom chest near floor (alternate dynamic camera angle)
+0053. standard push-up elbows tucked 45 degrees (alternate dynamic camera angle)
+0054. wide push-up top (alternate dynamic camera angle)
+0055. wide push-up bottom (alternate dynamic camera angle)
+0056. diamond push-up top (alternate dynamic camera angle)
+0057. diamond push-up bottom (alternate dynamic camera angle)
+0058. decline push-up feet elevated top (alternate dynamic camera angle)
+0059. decline push-up feet elevated bottom (alternate dynamic camera angle)
+0060. incline push-up hands elevated top (alternate dynamic camera angle)
+0061. incline push-up hands elevated bottom (alternate dynamic camera angle)
+0062. archer push-up leaning left (alternate dynamic camera angle)
+0063. archer push-up leaning right (alternate dynamic camera angle)
+0064. pseudo planche push-up leaning forward (alternate dynamic camera angle)
+0065. clap push-up mid-air peak (alternate dynamic camera angle)
+0066. one-arm push-up left arm locked (alternate dynamic camera angle)
+0067. one-arm push-up right arm locked (alternate dynamic camera angle)
+0068. knuckle push-up top (alternate dynamic camera angle)
+0069. fingertip push-up hold (alternate dynamic camera angle)
+0070. slow eccentric push-up midpoint (alternate dynamic camera angle)
+0071. chest fly dumbbell open stretch (alternate dynamic camera angle)
+0072. chest fly dumbbell top squeeze (alternate dynamic camera angle)
+0073. incline dumbbell press bottom (alternate dynamic camera angle)
+0074. incline dumbbell press top lockout (alternate dynamic camera angle)
+0075. flat dumbbell press bottom (alternate dynamic camera angle)
+0076. flat dumbbell press top (alternate dynamic camera angle)
+0077. cable chest fly arms wide start (alternate dynamic camera angle)
+0078. cable chest fly hands meeting center squeeze (alternate dynamic camera angle)
+0079. low-to-high cable fly start (alternate dynamic camera angle)
+0080. low-to-high cable fly peak (alternate dynamic camera angle)
+0081. deficit push-up hands on blocks deep stretch
+0082. deficit push-up top lockout
+0083. spiderman push-up left knee drive
+0084. spiderman push-up right knee drive
+0085. typewriter push-up shifted left
+0086. typewriter push-up shifted right
+0087. tempo 3-second lower push-up mid-rep
+0088. floor press dumbbell bottom
+0089. floor press dumbbell top
+0090. squeeze press dumbbell center hold
+0091. svend press plate hold front
+0092. svend press plate extended
+0093. landmine chest press standing start
+0094. landmine chest press top drive
+0095. pec deck stretch arms back
+0096. pec deck center squeeze elbows together
+0097. cable crossover high-to-low bottom
+0098. single-arm cable chest press
+0099. weighted vest push-up bottom
+0100. band-resisted push-up top lockout
+
+### BACK, LATS & PULL-UPS (100)
+0101. pull-up dead hang arms straight
+0102. pull-up active scapular depression
+0103. pull-up halfway elbows driving down
+0104. pull-up chin clearly over bar
+0105. pull-up chest-to-bar lean back
+0106. pull-up rear view wide lat flare
+0107. pull-up overhand thumbs under bar macro
+0108. pull-up too-wide flared mistake
+0109. pull-up crossed ankles rigid plank
+0110. pull-up negative 3s slow lower midpoint
+0111. chin-up underhand dead hang
+0112. chin-up underhand top squeeze
+0113. neutral-grip pull-up top
+0114. archer pull-up left side
+0115. archer pull-up right side
+0116. commando pull-up left cheek
+0117. commando pull-up right cheek
+0118. l-sit pull-up legs horizontal
+0119. muscle-up explosive transition over bar
+0120. muscle-up top support hold
+0121. table inverted row setup heels planted
+0122. table inverted row halfway pull
+0123. table inverted row chest touching edge
+0124. table inverted row deep stretch bottom
+0125. towel doorframe row start
+0126. towel doorframe row full contraction
+0127. floor towel lat pull sliding forward
+0128. floor towel lat pull squeezed elbows back
+0129. single-arm dumbbell row bottom stretch
+0130. single-arm dumbbell row top hip pocket
+0131. barbell bent-over row hinge setup
+0132. barbell bent-over row pulled to stomach
+0133. pendlay row explosive floor pull
+0134. t-bar row chest-supported squeeze
+0135. seated cable row full stretch
+0136. seated cable row upright squeeze
+0137. lat pulldown wide bar overhead
+0138. lat pulldown pulled to upper chest
+0139. straight-arm lat pulldown start
+0140. straight-arm lat pulldown hips squeeze
+0141. superman floor hold chest lifted
+0142. prone y-t-w floor raise Y
+0143. prone y-t-w floor raise T
+0144. prone y-t-w floor raise W
+0145. face pull rope pulled to temples
+0146. rear-delt spread double-back flex
+0147. dramatic rear lat spread wide wings
+0148. heroic V-taper back walking away
+0149. deadlift barbell floor grip setup
+0150. deadlift barbell top lockout
+0151. one-arm ring row top
+0152. one-arm ring row bottom
+0153. australian pull-up elevated feet top
+0154. australian pull-up elevated feet bottom
+0155. dead hang passive shoulder stretch
+0156. dead hang single-arm left grip
+0157. dead hang single-arm right grip
+0158. scapular shrug hang top
+0159. scapular shrug hang bottom
+0160. meadows row landmine stretch
+0161. meadows row landmine top
+0162. chest-supported dumbbell row top
+0163. chest-supported dumbbell row bottom
+0164. kroc row heavy explosive top
+0165. close-grip pulldown stretch
+0166. close-grip pulldown chin level
+0167. pullover dumbbell deep overhead stretch
+0168. pullover dumbbell chest peak
+0169. hyperextension lower back arched bottom
+0170. hyperextension neutral squeeze top
+0171. rack pull knee height grip
+0172. rack pull upper back lockout
+0173. shrug barbell relaxed stretch
+0174. shrug barbell traps peak
+0175. band pull-apart arms straight front
+0176. band pull-apart chest open wide
+0177. renegade row plank left pull
+0178. renegade row plank right pull
+0179. rope climb pull left high
+0180. rope climb pull right high
+0181. front lever tuck hold
+0182. front lever full horizontal hold
+0183. skin-the-cat gymnastics ring hang
+0184. rear back double-biceps pose
+0185. relaxed wide back rear silhouette
+0186. spine alignment neutral standing rear
+0187. winged lat emphasis 3/4 rear angle
+0188. rounded back deadlift mistake cue
+0189. straight rigid back deadlift fix
+0190. bicep-stealing pull-up mistake pose
+0191. lat-driven elbow-to-pocket fix pose
+0192. grip hook strap close-up hands
+0193. false-grip ring pull-up prep
+0194. weighted dip-belt pull-up hang
+0195. weighted pull-up chin over bar
+0196. hanging knee shrug lat brace
+0197. farmer walk heavy dumbbells rear
+0198. reverse snow angel floor raise
+0199. bird-dog back extension left
+0200. bird-dog back extension right
+
+### SHOULDERS, ARMS & TRAPS (100)
+0201. standing overhead barbell press rack
+0202. standing overhead barbell press lockout
+0203. seated dumbbell shoulder press bottom
+0204. seated dumbbell shoulder press top
+0205. arnold press start palms in
+0206. arnold press lockout palms out
+0207. lateral raise arms at sides start
+0208. lateral raise T-shape peak
+0209. single-arm leaning lateral raise
+0210. front dumbbell raise eye level
+0211. rear delt dumbbell bent fly open
+0212. pike push-up hips high setup
+0213. pike push-up head near floor
+0214. elevated pike push-up deep range
+0215. handstand wall hold belly-to-wall
+0216. handstand wall hold back-to-wall
+0217. handstand freestanding balance hold
+0218. handstand push-up bottom
+0219. upright row close grip top
+0220. kettlebell clean and press rack
+0221. kettlebell clean and press lockout
+0222. standing barbell curl bottom stretch
+0223. standing barbell curl top peak
+0224. alternating dumbbell curl left up
+0225. alternating dumbbell curl right up
+0226. hammer curl neutral grip peak
+0227. incline dumbbell curl full stretch
+0228. incline dumbbell curl peak squeeze
+0229. preacher curl bottom stretch
+0230. preacher curl top contraction
+0231. concentration curl elbow on knee
+0232. spider curl bench peak
+0233. cable curl straight bar top
+0234. zottman curl reverse lower
+0235. reverse barbell curl forearm focus
+0236. chin-up bicep focus half-rep
+0237. overhead dumbbell tricep extension bottom
+0238. overhead dumbbell tricep extension top
+0239. skull crusher bar forehead bottom
+0240. skull crusher bar lockout top
+0241. cable rope tricep pushdown start
+0242. cable rope tricep pushdown split bottom
+0243. tricep bench dip legs straight
+0244. close-grip barbell bench press
+0245. diamond push-up tricep lock
+0246. kickback dumbbell tricep squeeze
+0247. wrist curl seated palm up
+0248. reverse wrist curl seated palm down
+0249. dead-hang forearm grip squeeze
+0250. double biceps front hero flex
+0251. side chest arm thickness flex
+0252. tricep horseshoe rear arm flex
+0253. veiny forearm fist clench macro
+0254. shoulder dislocation band stretch front
+0255. shoulder dislocation band stretch back
+0256. cuban press external rotation
+0257. wall slide scapula mobility start
+0258. wall slide scapula mobility top
+0259. plate steering wheel shoulder raise
+0260. y-raise incline bench shoulders
+0261. t-raise incline bench rear delts
+0262. band lateral raise tension peak
+0263. cable lateral raise behind back
+0264. one-arm overhead kettlebell press
+0265. z-press seated floor overhead
+0266. push press knee dip drive
+0267. push press bar locked overhead
+0268. strict military press chin tuck
+0269. shrug dumbbell standing top
+0270. behind-the-back barbell shrug
+0271. bicep burnout arms shaking fatigue
+0272. cable hammer rope curl peak
+0273. waiter curl single dumbbell both hands
+0274. drag curl elbows behind torso
+0275. 21s lower-half bicep curl
+0276. 21s upper-half bicep curl
+0277. band tricep overhead extension
+0278. single-arm cable tricep extension
+0279. tate press dumbbell chest angle
+0280. jm press barbell tricep lower
+0281. rings tricep extension body lean
+0282. rings bicep curl body suspended
+0283. planche lean straight arms forward
+0284. tuck planche arms locked balance
+0285. straddle planche balance hold
+0286. full planche horizontal balance
+0287. wrist warm-up kneeling palms down
+0288. wrist warm-up kneeling palms up
+0289. elbow circle warm-up stance
+0290. shoulder roll tense shrugging mistake
+0291. shoulders depressed clean posture fix
+0292. arm flared lateral mistake
+0293. slight forward scapular plane fix
+0294. flexed single left arm admiring
+0295. flexed single right arm power
+0296. crossed arms wide delts calm stance
+0297. hand gripping sore bicep fatigue
+0298. hand massaging tight shoulder trap
+0299. measuring bicep tape flex pose
+0300. holding heavy plates at sides
+
+### CORE, ABS & OBLIQUES (100)
+0301. standard forearm plank rigid straight
+0302. high straight-arm plank core braced
+0303. sagging hips plank mistake
+0304. piked hips plank mistake
+0305. hollow body hold lower back glued
+0306. hollow body rock backward tilt
+0307. hollow body rock forward tilt
+0308. dead bug opposite arm-leg extended
+0309. dead bug neutral knees up start
+0310. crunch upper back lifted
+0311. crunch neck pulling mistake
+0312. bicycle crunch left elbow to right knee
+0313. bicycle crunch right elbow to left knee
+0314. reverse crunch hips curled off floor
+0315. hanging straight leg raise bottom
+0316. hanging straight leg raise L-shape
+0317. hanging toes-to-bar peak
+0318. hanging knee raise tucked tight
+0319. hanging windshield wiper left
+0320. hanging windshield wiper right
+0321. side plank left arm stacked
+0322. side plank right arm stacked
+0323. side plank hip dip low
+0324. side plank star leg raised
+0325. russian twist leaned back left
+0326. russian twist leaned back right
+0327. ab wheel rollout kneeling start
+0328. ab wheel rollout full stretch
+0329. ab wheel rollout standing peak
+0330. dragon flag lowered hovering straight
+0331. dragon flag vertical start
+0332. v-up pike fingers touching toes
+0333. l-sit floor parallettes hold
+0334. l-sit bent-knee tuck hold
+0335. v-sit advanced elevated legs
+0336. mountain climber left knee drive
+0337. mountain climber right knee drive
+0338. flutter kick low scissor left up
+0339. flutter kick low scissor right up
+0340. scissor kick wide horizontal cross
+0341. pallof press band held at chest
+0342. pallof press arms straight anti-rotation
+0343. cable woodchopper high-to-low
+0344. cable woodchopper low-to-high
+0345. vacuum stomach drawn deep hollow
+0346. sculpted 6-pack abs flexing front
+0347. obliques twist side flex close-up
+0348. core bracing inhale ribcage down
+0349. pelvic tilt anterior arch mistake
+0350. posterior pelvic tilt locked fix
+0351. heel tap lying side reach left
+0352. heel tap lying side reach right
+0353. suitcase carry heavy one side left
+0354. suitcase carry heavy one side right
+0355. farmer carry dual heavy dumbbells core tight
+0356. bear crawl hovering knees start
+0357. bear crawl opposite step forward
+0358. plank shoulder tap left hand
+0359. plank shoulder tap right hand
+0360. plank saw rocking forward
+0361. plank saw rocking backward
+0362. stir-the-pot ball plank circle
+0363. swiss ball crunch deep stretch
+0364. decline bench sit-up bottom
+0365. decline bench sit-up top
+0366. weighted cable crunch kneeling bent
+0367. weighted cable crunch tall reset
+0368. landmine rainbow twist left
+0369. landmine rainbow twist right
+0370. turkish get-up elbow propped
+0371. turkish get-up tall kneel
+0372. turkish get-up full standing overhead
+0373. cobra stretch abs lengthening
+0374. child pose breathing core reset
+0375. cat-cow spinal arch
+0376. cat-cow spinal round
+0377. side bend dumbbell leaning left
+0378. side bend dumbbell leaning right
+0379. copenhagen plank left inner thigh
+0380. copenhagen plank right inner thigh
+0381. reverse plank hips high straight
+0382. boat pose balanced hands forward
+0383. toe touch lying straight legs up
+0384. jackknife crunch tucked ball
+0385. pike rollout ball hips high
+0386. archer plank arm wide
+0387. single-leg plank raised left
+0388. single-leg plank raised right
+0389. windshield wiper lying knees left
+0390. windshield wiper lying knees right
+0391. plank hip twist dropping left
+0392. plank hip twist dropping right
+0393. ab roller single-knee controlled
+0394. sit-up butterfly legs knees wide
+0395. inchworm walkout hands far
+0396. standing knee-to-elbow crunch left
+0397. standing knee-to-elbow crunch right
+0398. body saw sliding socks core
+0399. front tuck lever core brace
+0400. standing relaxed torso vs braced core
+
+### LEGS, GLUTES & CALVES (100)
+0401. bodyweight squat tall standing start
+0402. bodyweight squat deep parallel bottom
+0403. bodyweight squat ass-to-grass depth
+0404. squat knees caving inward mistake
+0405. squat knees tracking over toes fix
+0406. barbell back squat unracked tall
+0407. barbell back squat deep hole
+0408. barbell front squat clean rack
+0409. barbell front squat deep upright
+0410. goblet squat dumbbell chest bottom
+0411. bulgarian split squat left rear elevated
+0412. bulgarian split squat right bottom
+0413. walking lunge left knee hover
+0414. walking lunge right stride forward
+0415. reverse lunge controlled step back
+0416. side lateral lunge deep left
+0417. side lateral lunge deep right
+0418. curtsy lunge crossover step
+0419. pistol squat left full deep balance
+0420. pistol squat right full deep balance
+0421. assisted pistol squat holding frame
+0422. shrimp squat rear foot held back
+0423. sissy squat knees forward deep lean
+0424. wall sit 90-degree isometric hold
+0425. nordic hamstring curl slow lower
+0426. nordic hamstring curl floor push assist
+0427. romanian deadlift hip hinge mid-shin
+0428. romanian deadlift top glute squeeze
+0429. single-leg rdl balanced horizontal
+0430. glute bridge lying floor hips up
+0431. hip thrust bench shoulders locked top
+0432. single-leg hip thrust raised
+0433. calf raise standing bottom stretch
+0434. calf raise standing peak tiptoe
+0435. single-leg calf raise step edge
+0436. seated calf raise knee bent top
+0437. tibialis raise wall lean toes up
+0438. box jump crouch coiled launch
+0439. box jump mid-air tucked high
+0440. box jump soft landing atop box
+0441. broad jump explosive horizontal air
+0442. skater jump lateral landing left
+0443. skater jump lateral landing right
+0444. step-up knee drive onto bench
+0445. good morning barbell hinge low
+0446. sumo squat wide stance deep
+0447. sumo deadlift wide grip pull
+0448. hack squat deep sled path
+0449. leg curl hamstring squeeze rear
+0450. leg extension quad peak straight
+0451. jump squat coiled bottom
+0452. jump squat vertical mid-air
+0453. split squat jump switch mid-air
+0454. cossack squat deep left straight right
+0455. cossack squat deep right straight left
+0456. duck walk deep squat step
+0457. kneeling squat glute hip hinge
+0458. horse stance wide low martial hold
+0459. calf bounce rapid plyometric
+0460. single-leg hop stick landing
+0461. drop jump rebound launch
+0462. pogo jump stiff ankles air
+0463. ankle dorsiflexion knee-to-wall stretch
+0464. 90-90 hip internal rotation seated
+0465. pigeon stretch deep hip opener
+0466. couch stretch quad hip flexor
+0467. deep asian squat flat heels rest
+0468. barefoot arch short-foot grip cue
+0469. big toe spread balance focus
+0470. heel-elevated squat plates under heels
+0471. tempo pause squat bottom hold
+0472. anderson squat pin dead start
+0473. zercher squat bar in elbow crooks
+0474. kettlebell goblet pulse bottom
+0475. kettlebell swing hip snap lockout
+0476. kettlebell swing hike back deep
+0477. single-leg bridge hamstring focus
+0478. frog pump soles together glutes
+0479. donkey kick kneeling leg raised
+0480. fire hydrant kneeling side raise
+0481. clamshell side-lying hip open
+0482. adductor squeeze ball inner thigh
+0483. seated butterfly groin stretch
+0484. hamstring standing fold touching toes
+0485. hurdler stretch seated one leg
+0486. standing quad pull ankle held
+0487. calf wall stretch straight back leg
+0488. soleus bent-knee wall stretch
+0489. heel walk shin strength
+0490. toe walk calf endurance
+0491. stairs sprint climbing stride
+0492. hill sprint powerful forward lean
+0493. sled push low heavy drive
+0494. sled pull backward quad burn
+0495. atlas stone squat bear hug
+0496. walking barefoot mindful stride
+0497. standing barefoot power stance
+0498. glute lock hip alignment profile
+0499. lower back rounding squat mistake
+0500. chest-up braced deep squat fix
+
+### BOXING, MUAY THAI, MMA & COMBAT (120)
+0501. orthodox boxing high guard neutral
+0502. southpaw boxing high guard neutral
+0503. peek-a-boo tight boxing guard
+0504. philly shell shoulder roll guard
+0505. long guard hand extended framing
+0506. jab left straight full extension
+0507. jab snap step-in footwork
+0508. cross right straight full hip twist
+0509. rear cross chin tucked behind shoulder
+0510. lead left hook tight 90-degree arc
+0511. rear right hook pivot hips
+0512. shovel hook ripping body angle
+0513. lead uppercut rising from knee dip
+0514. rear uppercut explosive hip drive
+0515. overhand right looping heavy punch
+0516. body jab crouched low straight
+0517. left hook to liver crouching
+0518. right straight to solar plexus
+0519. slip left off centerline tight
+0520. slip right off centerline tight
+0521. duck straight down bending knees
+0522. bob and weave rolling left-to-right
+0523. bob and weave rolling right-to-left
+0524. pull back counter chin out of range
+0525. step-back bounce distance reset
+0526. check left hook guard block
+0527. parry jab open palm deflect
+0528. high forearm block shell cover
+0529. body shot elbow tuck block
+0530. angle pivot step left out of line
+0531. angle pivot step right out of line
+0532. shadowboxing explosive combo flow
+0533. heavy bag jab impact recoil
+0534. heavy bag right cross compression
+0535. double-end bag speed timing snap
+0536. speed bag rapid hands rhythm
+0537. jump rope boxing boxer skip light
+0538. jump rope high knees sprint
+0539. jump rope double-under air
+0540. wrapped knuckles fist clench macro
+0541. bare knuckle power fist front
+0542. hands dropped chin exposed mistake
+0543. telegraphed wide swing mistake
+0544. tight chin-down disciplined guard fix
+0545. muay thai tall marching stance
+0546. muay thai lead teep push kick
+0547. muay thai rear teep chest strike
+0548. muay thai roundhouse kick hip turn
+0549. muay thai low leg kick whip
+0550. muay thai head kick high arc
+0551. muay thai shin check block left
+0552. muay thai shin check block right
+0553. muay thai horizontal slashing elbow
+0554. muay thai upward rising elbow
+0555. muay thai downward 12-6 elbow
+0556. muay thai spinning back elbow
+0557. muay thai clinch neck collar tie
+0558. muay thai spear knee strike clinch
+0559. muay thai flying knee launch
+0560. wrestling low stance hands active
+0561. wrestling double-leg takedown shot
+0562. wrestling single-leg knee level lift
+0563. wrestling sprawl hips back defense
+0564. wrestling underhook battle clinch
+0565. bjj guard pull seated scoot
+0566. bjj triangle choke leg lock angle
+0567. bjj kimura grip figure-four
+0568. bjj rear naked choke control
+0569. bjj closed guard posture up
+0570. mma low bouncing hybrid stance
+0571. mma spinning back kick chamber
+0572. mma spinning back kick impact
+0573. karate horse stance punch
+0574. karate side kick full extension
+0575. karate front snap kick
+0576. taekwondo axe kick high vertical
+0577. katana calm seated drawing grip
+0578. katana two-hand overhead ready
+0579. katana horizontal clean slash follow
+0580. martial arts bow respect calm
+0581. footwork L-step diagram stance
+0582. footwork diagonal forward entry
+0583. footwork circle away from power
+0584. switch-stance mid-step hop
+0585. feint shoulder twitch setup
+0586. feint level change drop
+0587. counter left hook after slip right
+0588. counter straight right after pull
+0589. check hook pivoting backward
+0590. split-entry jab slipping outside
+0591. gazelle punch lunging left hook
+0592. superman punch rear leg kickback
+0593. drop-step low inside punch
+0594. in-fighting forehead-to-forehead tight
+0595. framing forearm push create space
+0596. clinched dirty-boxing short uppercut
+0597. breaking opponent posture collar pull
+0598. sweep off-balance kick follow
+0599. spinning heel kick full rotation
+0600. question mark kick snap high
+0601. calf kick stepping outside angle
+0602. oblique kick front knee check
+0603. backfist whip extension
+0604. ridge hand chop side strike
+0605. palm heel strike upright
+0606. neck bridge wrestling strength hold
+0607. medicine ball rotational slam boxing
+0608. heavy bag knee barrage close
+0609. shadowboxing calm mirror stare
+0610. calm fighter hands taped standing
+0611. fighter exhaling sharp focus breath
+0612. calm eyes-shadowed walkout rear
+0613. corner stool calm resting breathe
+0614. exhausted fighter hands on knees
+0615. standing tall victorious zero smirk
+0616. fighter ducking incoming red arrow
+0617. foot pivot heel lifting macro
+0618. hip rotation kinetic chain side
+0619. relaxed loose shoulders before snap
+0620. tense raised shoulders mistake
+
+### CARDIO, RUNNING & MOBILITY (100)
+0621. running tall posture lean slight
+0622. running heel-strike overstride mistake
+0623. running midfoot landing crisp fix
+0624. sprinting explosive block drive phase
+0625. sprinting upright max velocity knee high
+0626. sprinting deceleration stop
+0627. jogging calm steady rhythm profile
+0628. walking brisk arm swing posture
+0629. burpee standing jump launch
+0630. burpee chest-to-floor drop
+0631. burpee snap feet forward crouch
+0632. high knees rapid vertical drive
+0633. butt kicks heel-to-glute sprint
+0634. jumping jack arms overhead wide
+0635. jumping jack tight feet close
+0636. star jump explosive mid-air wide
+0637. lateral shuffle low athletic stance
+0638. carioca grapevine agile step
+0639. battle rope alternating slam waves
+0640. battle rope dual heavy slam
+0641. rowing machine catch leaning forward
+0642. rowing machine drive powerful legs
+0643. rowing machine finish handle at ribs
+0644. assault bike aggressive push-pull
+0645. stationary bike sprint out of saddle
+0646. stairmaster rhythmic step climb
+0647. swimming freestyle stroke reach
+0648. cycling aerodynamic low tuck
+0649. trail running steep uphill lean
+0650. track lane crouch starting blocks
+0651. touching toes hamstring deep fold
+0652. standing forward fold relaxed neck
+0653. deep lunge hip flexor stretch
+0654. low dragon lizard stretch floor
+0655. thoracic spine open book twist
+0656. thread-the-needle shoulder twist
+0657. downward dog calves pressing flat
+0658. upward dog chest tall open
+0659. bridge wheel full spinal arch
+0660. bridge neck warm-up beginner
+0661. seated straddle wide forward fold
+0662. middle split deep progress hold
+0663. front split left leg forward
+0664. front split right leg forward
+0665. shoulder internal rotation behind back
+0666. doorway chest pectoral stretch
+0667. neck side tilt gentle decompression
+0668. neck chin-tuck posture fix
+0669. foam rolling upper back extension
+0670. foam rolling quads prone pressure
+0671. foam rolling lats side lying
+0672. foam rolling calves seated
+0673. lacrosse ball foot arch release
+0674. ankle circles seated slow
+0675. hip CARs standing single-leg
+0676. shoulder CARs slow full circle
+0677. scapular wall angel arms up
+0678. scapular wall angel elbows down
+0679. worlds greatest stretch twisted open
+0680. frog pose inner groin deep
+0681. happy baby lower back flat
+0682. supine spinal twist knee crossed
+0683. seated twist tall spine
+0684. standing side bend overhead reach
+0685. calf eccentric drop slow step
+0686. barefoot balance single leg eyes closed
+0687. bosu instability balance hold
+0688. tightrope heel-to-toe balance walk
+0689. agility ladder fast feet tap
+0690. cone cut hard lateral plant
+0691. vertical jump coiled deep dip
+0692. vertical jump apex reaching high
+0693. hurdle jump tucked knees clear
+0694. rope wave spiral power flow
+0695. kettlebell snatch overhead lock
+0696. kettlebell clean rack
+0697. sandbag bear hug walk
+0698. sandbag over-shoulder heave
+0699. tire flip low explosive grip
+0700. tire flip chest push forward
+0701. sled drag backward rope walk
+0702. prowler sprint high handles
+0703. rowing sprint finish grim focus
+0704. box step-down eccentric control
+0705. heel-to-toe roll slow footwork
+0706. cadence metronome stride side
+0707. relaxed jaw shoulders jogging
+0708. breathing nasal calm stride
+0709. cooldown hands behind head walk
+0710. stretching arms tall sunrise yawns
+0711. morning mobility floor flow squat
+0712. evening decompression floor legs-up-wall
+0713. sciatica figure-four lying stretch
+0714. wrist flexor kneeling rock back
+0715. wrist extensor back-of-hand rock
+0716. forward head posture text-neck
+0717. tall neutral stacked spine posture
+0718. rounded shoulders kyphosis desk
+0719. pulled-back open chest posture fix
+0720. standing straight against wall check
+
+### HABITS, SLEEP, RECOVERY, STUDY & FOCUS (119)
+0721. waking up sitting edge of bed calm
+0722. turning off alarm clock morning
+0723. making bed neat discipline
+0724. cold shower standing calm under stream
+0725. cold plunge ice bath chest deep
+0726. splashing cold water face morning
+0727. brushing teeth calm morning routine
+0728. drinking tall glass water morning
+0729. sunlight morning window face upward
+0730. meditating cross-legged straight spine
+0731. meditating lotus hands mudra calm
+0732. box breathing inhale chest expand
+0733. box breathing exhale slow release
+0734. deep nasal sigh eyes shadowed calm
+0735. writing in journal desk hunched
+0736. writing checklist pen paper top-down
+0737. reading thick book standing calm
+0738. reading book seated armchair quiet
+0739. reading hardcover closeup hands turning
+0740. studying intensely desk lamp night
+0741. studying hunched bad posture mistake
+0742. studying straight stacked spine fix
+0743. typing focused minimalist laptop desk
+0744. coding late night dark monitor glow
+0745. closing laptop shutting work off
+0746. putting phone face-down ignoring
+0747. throwing phone away rejecting distraction
+0748. doomscrolling bed hunched blue glow
+0749. breaking bad habit pushing temptation away
+0750. saying NO palm raised calm refusal
+0751. walking alone calm night rainless street
+0752. walking uphill determined steady stride
+0753. standing on rooftop skyline view rear
+0754. staring quietly out tall window
+0755. looking at dark minimalist mirror
+0756. staring at future muscular reflection
+0757. staring at weak past self silhouette
+0758. shaking hands with own reflection
+0759. standing between two diverging paths
+0760. climbing endless minimalist stone stairs
+0761. reaching top of stair peak silhouette
+0762. holding glowing calm hourglass
+0763. watching sand fall hourglass close-up
+0764. checking classic analog wristwatch
+0765. crossing calendar day mark X
+0766. lifting heavy mental boulder uphill
+0767. breaking iron chains wrists free
+0768. carrying quiet invisible backpack weight
+0769. standing still in swirling crowd
+0770. sitting alone peaceful empty bench
+0771. cooking clean protein meal skillet
+0772. measuring food digital kitchen scale
+0773. chopping vegetables crisp focused
+0774. eating clean bowl seated upright
+0775. eating junk food slumped distracted
+0776. drinking black coffee mug calm
+0777. pouring water glass hydration
+0778. refusing alcohol glass hand raised
+0779. refusing junk plate pushing away
+0780. weighing on floor scale neutral
+0781. tracking notebook pencil workout log
+0782. taking rest day lying flat calm
+0783. sleeping peacefully flat on back
+0784. sleeping side posture pillow aligned
+0785. tossing restless awake insomnia night
+0786. alarm ringing 5am dark room
+0787. stretching morning arms wide bed
+0788. sweeping floor clean minimalist habit
+0789. organizing minimalist desk neatly
+0790. packing gym bag disciplined prep
+0791. walking into quiet empty space
+0792. locking bedroom door focus mode
+0793. headphones on blocking outside noise
+0794. taking headphones off quiet awareness
+0795. counting coins minimalist jar saving
+0796. stacking clean minimalist coin towers
+0797. burning cash waste mistake concept
+0798. signing focused paper contract desk
+0799. drawing strategy blueprint chalkboard
+0800. pointing at minimalist wall chart
+0801. shaking head calm no mistake
+0802. nodding calmly affirmative approval
+0803. index finger raised single key lesson
+0804. two fingers raised rule number two
+0805. three fingers raised three seconds cue
+0806. open palm stop halting motion
+0807. pointing directly forward at viewer
+0808. hand over heart calm conviction
+0809. hand on chin deep strategic thinking
+0810. both hands temple overwhelm stress
+0811. hands resting on hips resolute stance
+0812. arms crossed chest stoic calm
+0813. hands relaxed pockets quiet walk
+0814. hands behind back disciplined pacing
+0815. clenching both fists quiet resolve
+0816. palms upward calm balance scale
+0817. holding tiny seed growth metaphor
+0818. watering small sapling patience
+0819. holding open empty hands minimalism
+0820. writing goal index card morning
+0821. sticking rule note mirror edge
+0822. unplugging tv cord distraction cut
+0823. putting book over phone stack
+0824. sipping herbal tea evening wind-down
+0825. dimming lamp preparing sleep
+0826. putting eyes mask dark sleep
+0827. checking resting pulse wrist fingers
+0828. breathing into belly hand resting
+0829. journaling gratitude end of day
+0830. reviewing week planner sunday night
+0831. walking outdoors barefoot grass
+0832. standing under night starry sky rear
+0833. watching sunrise horizon lone silhouette
+0834. standing inside spotlight beam center
+0835. sitting quietly edge of pier water
+0836. meditating facing blank dark wall
+0837. turning hourglass upside down reset
+0838. stepping forward across chalk line
+0839. standing unmoved wind cloak flutter
+
+### EMOTIONS, COACHING & TRANSFORMATION (90)
+0840. calm stoic neutral portrait chest-up
+0841. focused determination chin slightly down
+0842. quiet frustration head tilted low
+0843. exhausted kneeling head bowed hands floor
+0844. exhausted slumped seated back wall
+0845. burnout hunched rubbing back neck
+0846. confident slight upright shoulder roll
+0847. resolute standing tall chin level
+0848. raw grit jaw clenched vein neck
+0849. peaceful stoic exhale shoulders dropped
+0850. skeptical head tilted arms crossed
+0851. shocked recoil slight lean back
+0852. realization finger snapped upward
+0853. thinking hand under chin side 3/4
+0854. warning calm raised index finger
+0855. commanding pointing straight left
+0856. commanding pointing straight right
+0857. commanding pointing straight down
+0858. commanding pointing straight up
+0859. stop hand flat palm toward camera
+0860. double palm stop slowing pace
+0861. beckoning finger come closer focus
+0862. thumbs down calm rejection mistake
+0863. thumbs up crisp approval fix
+0864. shrug calm unsure beginner confusion
+0865. hand rubbing sore lower back
+0866. hand rubbing sore front shoulder
+0867. hand gripping tight forearm cramp
+0868. hand pinching neck tension
+0869. hand pressing chest breath awareness
+0870. before-and-after skinny vs muscular split
+0871. before-and-after fat vs shredded split
+0872. before-and-after slouched vs tall split
+0873. shadowed skinny past self looking up
+0874. towering muscular future self rear
+0875. walking past old weak silhouette
+0876. day 1 tired struggling beginner
+0877. day 7 slightly steadier form
+0878. day 30 leaner sharper outline
+0879. day 60 heavier advanced posture
+0880. day 90 armored confident hero stance
+0881. year 1 stoic master silhouette
+0882. lone wolf standing quiet edge frame
+0883. crowd silhouettes shocked behind hero
+0884. rival comparison side-by-side heights
+0885. mirror cracked old doubt shattering
+0886. mirror clean sharp self-awareness
+0887. spotlight overhead dramatic solitude
+0888. two hands framing target chest area
+0889. two hands measuring shoulder width
+0890. hands showing narrow vs wide spacing
+0891. hands mimicking elbow tuck angle
+0892. hands mimicking neutral wrist alignment
+0893. counting 1-2-3 slow tempo hand
+0894. flat hand leveling horizon line
+0895. hand tracing straight spine line
+0896. hand tapping center chest cue
+0897. hand tapping upper chest shelf
+0898. hand tapping side lat wing
+0899. hand tapping core abs brace
+0900. hand tapping knee alignment
+0901. hand tapping ankle barefoot root
+0902. lean forward listening intensely
+0903. calm step backward perspective view
+0904. holding back eager rush calm hand
+0905. exhaling chest sink relaxed finish
+0906. inhaling chest tall power prep
+0907. head nod slow affirmation
+0908. eyes-shadowed silhouette dramatic close
+0909. side profile sharp jawline macro
+0910. three-quarter profile curly hair wind
+0911. rear crown curly hair macro
+0912. lower pant leg bootcut flare macro
+0913. barefoot toes grounded flat macro
+0914. back muscles lighting dramatic ink
+0915. shoulder striations closeup ink
+0916. forearm tendons grip closeup ink
+0917. abs crosshatch relief closeup ink
+0918. chest center separation line ink
+0919. calm heroic final outro stance
+0920. walking away fade silhouette rear
+0921. standing legs planted arms loose
+0922. seated stool relaxed lean forward
+0923. seated floor cross-legged calm gaze
+0924. kneeling one knee warrior ready
+0925. rising slowly off floor comeback
+0926. catching breath hands on hips
+0927. wiping brow dry matte gesture
+0928. tapping chest twice self-respect
+0929. bowing head briefly humble close
+
+### HAND-INKED ELEMENTS & PROPS (100)
+0930. red hand-inked straight arrow right
+0931. red hand-inked curved arrow arc
+0932. red hand-inked double-headed arrow
+0933. red hand-inked dashed target circle
+0934. red hand-inked solid focus ring
+0935. red hand-inked sharp X mistake mark
+0936. red hand-inked warning exclamation mark
+0937. red hand-inked downward gravity arrow
+0938. red hand-inked upward drive arrow
+0939. red hand-inked inward squeeze arrows pair
+0940. red hand-inked outward flare arrows pair
+0941. red hand-inked spiral rotation arrow
+0942. red hand-inked elbow angle 45-degree arc
+0943. red hand-inked 90-degree joint bracket
+0944. red hand-inked straight spine line
+0945. red hand-inked curved bad-spine line
+0946. red hand-inked heartbeat pulse spike
+0947. red hand-inked flame burst aura
+0948. red hand-inked lightning tension bolt
+0949. red hand-inked crack shatter line
+0950. emerald green checkmark clean form
+0951. emerald green straight alignment line
+0952. emerald green upward progress arrow
+0953. emerald green tempo bar clean
+0954. emerald green solid lock ring
+0955. monochrome ink hourglass
+0956. monochrome ink analog stopwatch
+0957. monochrome ink alarm clock
+0958. monochrome ink wall calendar page
+0959. monochrome ink steel pull-up bar
+0960. monochrome ink flat weight bench
+0961. monochrome ink incline adjustable bench
+0962. monochrome ink cast-iron dumbbell
+0963. monochrome ink barbell with round plates
+0964. monochrome ink single 20kg plate
+0965. monochrome ink kettlebell silhouette
+0966. monochrome ink gymnastics wooden rings
+0967. monochrome ink parallel dip bars
+0968. monochrome ink sturdy dining table
+0969. monochrome ink heavy wooden door
+0970. monochrome ink bath towel folded
+0971. monochrome ink ab wheel roller
+0972. monochrome ink resistance band loop
+0973. monochrome ink jump rope coil
+0974. monochrome ink boxing heavy bag
+0975. monochrome ink speed bag teardrop
+0976. monochrome ink tall rectangle mirror
+0977. monochrome ink crack mirror overlay
+0978. monochrome ink minimal desk lamp
+0979. monochrome ink open hardcover book
+0980. monochrome ink closed thick book stack
+0981. monochrome ink spiral journal notebook
+0982. monochrome ink fountain pen angled
+0983. monochrome ink sleek open laptop
+0984. monochrome ink smartphone face-down
+0985. monochrome ink cracked smartphone screen
+0986. monochrome ink classic wristwatch
+0987. monochrome ink kitchen digital scale
+0988. monochrome ink clean meal bowl
+0989. monochrome ink tall glass water
+0990. monochrome ink steaming coffee mug
+0991. monochrome ink iron chain link broken
+0992. monochrome ink heavy boulder rock
+0993. monochrome ink minimalist balance scale
+0994. monochrome ink upward line graph
+0995. monochrome ink downward plateau graph
+0996. monochrome ink coin stack tall
+0997. monochrome ink small sprouting sapling
+0998. monochrome ink solid stone staircase
+0999. monochrome ink minimalist compass needle
+1000. monochrome ink clean battery 100%
+1001. monochrome ink drained battery 5%
+1002. monochrome ink brain silhouette minimal
+1003. monochrome ink anatomical heart clean
+1004. monochrome ink lung pair clean
+1005. monochrome ink spine vertebrae stack
+1006. monochrome ink flexed bicep icon
+1007. monochrome ink running shoe crossed-out
+1008. monochrome ink pillow neck alignment
+1009. monochrome ink crescent moon clean
+1010. monochrome ink rising sun horizon
+1011. monochrome ink water droplet icon
+1012. monochrome ink snowflake cold icon
+1013. monochrome ink sound wave calm
+1014. monochrome ink speaker muted icon
+1015. monochrome ink padlock locked icon
+1016. monochrome ink padlock unlocked icon
+1017. monochrome ink chess king piece
+1018. monochrome ink chess pawn piece
+1019. monochrome ink dojo wooden floor line
+1020. monochrome ink motion speed lines burst
+1021. monochrome ink vertical impact shockwave
+1022. monochrome ink horizontal air whoosh
+1023. monochrome ink subtle dust puff
+1024. monochrome ink chalk handprint puff
+1025. monochrome ink single diagonal slash
+1026. monochrome ink crosshatch shadow strip
+1027. monochrome ink dashed horizon rule
+1028. monochrome ink spotlight beam cone
+1029. monochrome ink floor plank grid line
+
+### MINIMALIST BACKGROUNDS (60)
+1030. deep royal-purple radial spotlight dark
+1031. subtle indigo obsidian radial vignette
+1032. pure pitch-black minimalist center glow
+1033. deep violet vertical cinema gradient
+1034. ultra-dark plum studio spotlight
+1035. obsidian matte concrete wall texture
+1036. dark minimalist monochrome gym silhouette
+1037. empty dark home bedroom silhouette
+1038. quiet night rooftop city skyline dark
+1039. minimalist japanese dojo tatami dark
+1040. empty boxing ring corner ropes dark
+1041. lone pull-up bar park dusk dark
+1042. minimalist dark mirror hall reflection
+1043. endless dark stone staircase depth
+1044. dark empty library tall shelves
+1045. minimalist desk lamp pool of light
+1046. starry pitch-black night horizon subtle
+1047. soft misty horizon sunrise silhouette
+1048. dark rainless street lamp glow
+1049. empty minimalist studio cyclorama purple
+1050. deep charcoal subtle vignette grain
+1051. subtle diagonal purple spotlight shaft
+1052. twin vertical light pillars dark
+1053. center circular spotlight stage floor
+1054. horizontal dark perspective floor grid
+1055. abstract monochrome speed-line vortex
+1056. subtle dark smoky ink wisps edge
+1057. deep obsidian with faint rim light
+1058. minimalist dark tunnel light ahead
+1059. split dark/slightly-lit before-after bg
+1060. vertical subtle purple-black gradient 9:16
+1061. horizontal subtle purple-black gradient 16:9
+1062. dark minimalist mountain ridge horizon
+1063. calm ocean horizon dark night
+1064. empty subway corridor perspective dark
+1065. dark warehouse iron beams silhouette
+1066. minimalist window frame moonlight floor
+1067. dark architectural archway symmetry
+1068. empty training mat dark studio
+1069. faint grid blueprint obsidian surface
+1070. deep midnight blue radial spotlight
+1071. soft dusty amethyst center halo
+1072. muted burgundy-black caution accent bg
+1073. muted emerald-black discipline accent bg
+1074. monochrome ink halftone edge vignette
+1075. dark concrete floor wet subtle sheen
+1076. clean void black bottom fade
+1077. spotlight cone descending straight center
+1078. subtle angled rim light left side
+1079. subtle angled rim light right side
+1080. quiet empty locker room bench dark
+1081. dark corridor double doors ahead
+1082. minimalist brutalist pillar hall dark
+1083. dark balcony overlooking fog void
+1084. soft glowing horizon band low
+1085. dark dojo sliding shoji screen glow
+1086. minimalist void with single chalk circle
+1087. dark steel cage mesh faint background
+1088. empty quiet track lane dusk dark
+1089. deep royal-purple 2K widescreen master
+
