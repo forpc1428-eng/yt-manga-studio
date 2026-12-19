@@ -14,7 +14,8 @@
     "gemini:gemini-2.0-flash:k0": 1797792131.7,
     "img:gemini-2.5-flash-image:k0": 1797707688.5,
     "img:gemini-3-pro-image-preview:k0": 1797707688.5,
-    "img:gemini-2.0-flash-exp-image-generation:k0": 1797792288.6
+    "img:gemini-2.0-flash-exp-image-generation:k0": 1797792288.6,
+    "gemini:gemini-flash-latest:k0": 1797707087.3
   },
   "providers": {
     "groq": {
