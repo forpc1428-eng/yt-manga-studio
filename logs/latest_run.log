@@ -1,6 +1,6 @@
-# Overnight Batch Progress (12/36 OK · 0 failed)
+# Overnight Batch Progress (15/36 OK · 0 failed)
 - Started UTC: `2026-12-19T19:23:48Z`
-- Updated UTC: `2026-12-19T19:42:53Z`
+- Updated UTC: `2026-12-19T19:47:15Z`
 - Mode: `short_30s` (Drive-only, zero YouTube, Anti-Glitch QA Gate ON)
 
 - ✅ `01/36` **Why Your Push-Ups Only Work Your Shoulders** (96.2s) — [Drive](https://drive.google.com/file/d/17rUEhjwW1dKShUJ39qsFU75Sy7l3ffKT/view?usp=drivesdk)
@@ -15,3 +15,6 @@
 - ✅ `10/36` **Stop Swinging on Pull-Ups Like This** (77.0s) — [Drive](https://drive.google.com/file/d/1MoEmPhEM_wMYpVYOIjJ_Tq6Pv5dkPNg7/view?usp=drivesdk)
 - ✅ `11/36` **Why Your Hands Drop Every Time You Jab** (82.0s) — [Drive](https://drive.google.com/file/d/1jxetDb0GVDa4FlSZxzwWrJLTuBgzyTC-/view?usp=drivesdk)
 - ✅ `12/36` **Keep Your Chin Tucked: The Boxing Guard Rule** (78.7s) — [Drive](https://drive.google.com/file/d/1dyToL6NLZDzzJOF8bK8kC0uQoWQMcc7S/view?usp=drivesdk)
+- ✅ `13/36` **How to Slip a Straight Punch Without Stepping Back** (94.0s) — [Drive](https://drive.google.com/file/d/1DBHMQm5EwjsAuva4P_V-0OITfrnll2NM/view?usp=drivesdk)
+- ✅ `14/36` **The Stiff Jab Secret Nobody Teaches Beginners** (83.0s) — [Drive](https://drive.google.com/file/d/1BrV6rpz7xDABfe76gofaicaPB5Trm51Y/view?usp=drivesdk)
+- ✅ `15/36` **Shadowboxing 3 Minutes a Day Changes Your Reflexes** (83.8s) — [Drive](https://drive.google.com/file/d/1yiFZej3uIunCkFsEoGRj3Jyhz9BFtY1S/view?usp=drivesdk)
