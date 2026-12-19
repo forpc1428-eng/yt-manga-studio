@@ -1,7 +1,8 @@
 {
   "used_shorts": [
     "feat_01",
-    "feat_02"
+    "feat_02",
+    "feat_03"
   ],
   "used_longs": [],
   "uploads": [
@@ -30,6 +31,21 @@
       "drive_folder_link": "",
       "meta_link": "",
       "timestamp": "20261219_184450"
+    },
+    {
+      "id": "feat_03",
+      "mode": "short_30s",
+      "title": "No Pull-Up Bar? Use Your Dining Table",
+      "duration_s": 35.2,
+      "resolution": "1080x1920",
+      "size_mb": 3.77,
+      "drive_saved": true,
+      "drive_file_id": "1KhtUyabdA_TSLQqJg00ka2kt5e94JoCo",
+      "drive_link": "https://drive.google.com/file/d/1KhtUyabdA_TSLQqJg00ka2kt5e94JoCo/view?usp=drivesdk",
+      "drive_folder": "Manga_Studio_Outputs/Shorts",
+      "drive_folder_link": "https://drive.google.com/drive/folders/1KlcUTiiJKmHbphPaX1CXDpV5l6ly3lLI",
+      "meta_link": "https://drive.google.com/file/d/12dIATbIbg9qmst7xrFuVt_U4DGwJbyxY/view?usp=drivesdk",
+      "timestamp": "20261219_184926"
     }
   ]
 }
