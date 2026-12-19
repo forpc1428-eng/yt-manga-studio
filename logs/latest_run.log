@@ -1,6 +1,6 @@
-# Overnight Batch Progress (27/36 OK · 0 failed)
+# Overnight Batch Progress (30/36 OK · 0 failed)
 - Started UTC: `2026-12-19T19:23:48Z`
-- Updated UTC: `2026-12-19T20:03:29Z`
+- Updated UTC: `2026-12-19T20:07:43Z`
 - Mode: `short_30s` (Drive-only, zero YouTube, Anti-Glitch QA Gate ON)
 
 - ✅ `01/36` **Why Your Push-Ups Only Work Your Shoulders** (96.2s) — [Drive](https://drive.google.com/file/d/17rUEhjwW1dKShUJ39qsFU75Sy7l3ffKT/view?usp=drivesdk)
@@ -30,3 +30,6 @@
 - ✅ `25/36` **Why Sleep Destroys or Builds Your Physique** (77.8s) — [Drive](https://drive.google.com/file/d/1TUYn2L6rBdphVh9MXVsaztVCxHZ2RbWf/view?usp=drivesdk)
 - ✅ `26/36` **The Mirror Trap That Kills Beginner Consistency** (80.5s) — [Drive](https://drive.google.com/file/d/1A9DKl6eZziOHEcvJXDIwBcp0DwXurmb1/view?usp=drivesdk)
 - ✅ `27/36` **Day 1 Soreness vs Real Joint Pain** (76.6s) — [Drive](https://drive.google.com/file/d/1b54E4gAS7WEaePXmvQyLGZ4z5fa8slxg/view?usp=drivesdk)
+- ✅ `28/36` **Why Form Beats Ego Reps Every Single Time** (78.7s) — [Drive](https://drive.google.com/file/d/12FgIPxHlx12q6ZHqNZdkwLVOWKQvwByA/view?usp=drivesdk)
+- ✅ `29/36` **How to Build Barefoot Balance and Grounding** (91.0s) — [Drive](https://drive.google.com/file/d/1B4eEuJDDicu6W4vmEgQJvgqSLWlaITPy/view?usp=drivesdk)
+- ✅ `30/36` **Slow Eccentric Control for Joint-Proof Arms** (83.3s) — [Drive](https://drive.google.com/file/d/10V1r57IvY5RWjUwewk6fW3VLxbE5M3eQ/view?usp=drivesdk)
