@@ -95,7 +95,7 @@ jobs:
         run: |
           git config user.name "yt-manga-bot"
           git config user.email "actions@github.com"
-          git add state/history.json logs/ 2>/dev/null || true
+          git add state/history.json state/image_history.json logs/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: bi-daily long #${{ github.run_number }} [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}" || true

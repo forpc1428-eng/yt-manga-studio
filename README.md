@@ -53,9 +53,9 @@ chmod +x setup.sh && ./setup.sh
 | :--- | :--- | :--- |
 | **Background** | Minimal obsidian/purple radial gradient | Drop `.mp4` into `assets/backgrounds/` & set `assets.background_video` in `config/studio.json` |
 | **Green Screen** | Off | Drop `.mp4`/`.png` into `assets/greenscreen/` & set `assets.green_screen_overlay` (auto chroma-keyed with FFmpeg `colorkey` + `despill`) |
-| **Panels** | 12 minimal manga-ink SVGs (`assets/templates/`) | Drop PNGs into `assets/panels/` (matching names like `pullup.png`, `back_lats.png`, `row.png`, etc.) |
+| **Manga Panels (No Repeats)** | **Fresh unique AI image per scene** (`cloud/image_gen.py` via `GEMINI_KEYS`, optional free Flux fallback, tracked in `state/image_history.json`) | Drop style-reference images in `assets/examples/` (Gemini matches your exact ink style!), or override files in `assets/panels/` |
 | **Audio / SFX** | Synthesized `100 BPM` loop + 5 SFX WAVs | Replace files inside `assets/audio/` |
-| **Topics** | 100 Gym Shorts + 25 Longs | Edit `config/topics.json` |
+| **Topics** | **5 flagship Lats Shorts** (`config/featured_shorts.json`) + **100 Gym Shorts & 25 4-min Longs** | Edit `config/topics.json` |
 
 ---
 

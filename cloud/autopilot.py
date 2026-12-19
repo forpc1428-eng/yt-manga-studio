@@ -12,6 +12,7 @@ import edge_tts
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from image_gen import generate_unique_panel
 from media_prep import prepare_public_assets
 from qa_verify import verify_mp4
 from router import generate_json
@@ -37,6 +38,12 @@ def save_json(rel_path: str, data):
 def pick_topic(topics: dict, history: dict, mode: str, custom_topic: str = ""):
     if custom_topic.strip():
         return {"id": f"custom_{int(datetime.now().timestamp())}", "category": "custom", "template": "back_lats", "title": custom_topic.strip()}
+    if mode == "short":
+        featured = load_json("config/featured_shorts.json", {}).get("shorts", [])
+        used_s = set(history.get("used_shorts", []))
+        for item in featured:
+            if item["id"] not in used_s:
+                return item
     key = "shorts" if mode == "short" else "longs"
     used_key = "used_shorts" if mode == "short" else "used_longs"
     used = set(history.get(used_key, []))
@@ -81,6 +88,10 @@ def fallback_script(topic: dict, mode: str) -> dict:
 
 
 def build_script_with_ai(topic: dict, mode: str, studio: dict) -> dict:
+    # Flagship featured Lats Shorts carry full curated scenes, prompts & overlays
+    if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3:
+        print(f"[script] Using featured flagship script: {topic['id']} ({len(topic['scenes'])} scenes)")
+        return topic
     model = studio.get("ai", {}).get("gemini_model", "gemini-2.5-flash")
     if mode == "short":
         prompt = f"""Create a punchy 32-38 second minimalist manga-style fitness YouTube Short script for: "{topic['title']}".
@@ -95,6 +106,8 @@ Return ONLY strict JSON matching:
       "headline": "2-4 WORD UPPERCASE HOOK",
       "headlineColor": "red" | "green" | "white",
       "template": "back_lats|pullup|row|towel_pull|pushup|shoulder|arms|core|legs|posture|nutrition|mindset",
+      "overlay": "none|blades_down|elbows_pockets|plank_line|elbows_45|red_x_flash|grip_check|lower_back_warn|timer_3s|timer_1s",
+      "imagePrompt": "specific visual manga ink illustration description for this scene (no text)",
       "narration": "concise spoken coaching sentence (~18-24 words)",
       "badge": "optional short stat like 3s LOWER or 3x10",
       "timer": 0 | 1 | 3
@@ -115,6 +128,8 @@ Return ONLY strict JSON matching:
       "headline": "2-4 WORD UPPERCASE SECTION",
       "headlineColor": "red" | "green" | "white",
       "template": "back_lats|pullup|row|towel_pull|pushup|shoulder|arms|core|legs|posture|nutrition|mindset",
+      "overlay": "none|blades_down|elbows_pockets|plank_line|elbows_45|red_x_flash|grip_check|lower_back_warn|timer_3s|timer_1s",
+      "imagePrompt": "specific visual manga ink illustration description for this scene (no text)",
       "narration": "rich, rhythmic coaching paragraph (~85-115 words)",
       "badge": "short stat like 3x10 or 2-3x/WEEK",
       "timer": 0 | 1 | 3,
@@ -153,9 +168,14 @@ async def synthesize_voice(text: str, out_mp3: str, voice_cfg: dict, mode: str) 
     return words
 
 
-def map_scenes_to_word_times(scenes: list, words: list, total_dur: float, panels: dict) -> list:
+def map_scenes_to_word_times(scenes: list, words: list, total_dur: float, panels: dict, studio: dict, topic_title: str, mode: str) -> list:
     out = []
     cursor = 0
+    pub_assets_dir = os.path.join(ROOT, "engine", "public", "assets")
+    img_hist_path = os.path.join(ROOT, "state", "image_history.json")
+    orientation = "vertical" if mode == "short" else "horizontal"
+    assets_cfg = studio.get("assets", {})
+
     for idx, sc in enumerate(scenes):
         count = max(1, len(sc.get("narration", "").split()))
         start_w = words[min(cursor, len(words) - 1)] if words else {"start": 0.0}
@@ -166,12 +186,21 @@ def map_scenes_to_word_times(scenes: list, words: list, total_dur: float, panels
         if end_t <= start_t:
             end_t = start_t + 3.0
         tpl = sc.get("template", "back_lats")
+        fallback_panel = panels.get(tpl) or panels.get("back_lats") or "assets/back_lats.svg"
+        # Generate a fresh unique AI manga panel for every non-blueprint scene (never repeats!)
+        if sc.get("blueprint"):
+            chosen_panel = fallback_panel
+        else:
+            chosen_panel = generate_unique_panel(
+                ROOT, sc, idx, topic_title, orientation, assets_cfg, pub_assets_dir, fallback_panel, img_hist_path
+            )
         out.append({
             "start": round(start_t, 3),
             "end": round(end_t, 3),
             "headline": sc.get("headline", ""),
             "headlineColor": sc.get("headlineColor", "white"),
-            "panel": panels.get(tpl) or panels.get("back_lats") or "assets/back_lats.svg",
+            "panel": chosen_panel,
+            "overlay": sc.get("overlay", "none"),
             "badge": sc.get("badge", ""),
             "timer": int(sc.get("timer", 0) or 0),
             "blueprint": bool(sc.get("blueprint", False)),
@@ -207,7 +236,7 @@ def main():
 
     words = asyncio.run(synthesize_voice(full_text, vo_abs, studio.get("voice", {}), args.mode))
     total_dur = round((words[-1]["end"] + 0.8) if words else 32.0, 3)
-    mapped_scenes = map_scenes_to_word_times(script["scenes"], words, total_dur, media["panels"])
+    mapped_scenes = map_scenes_to_word_times(script["scenes"], words, total_dur, media["panels"], studio, script.get("title", topic["title"]), args.mode)
 
     job = {
         "mode": args.mode,

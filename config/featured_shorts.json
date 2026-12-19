@@ -1,0 +1,256 @@
+{
+  "description": "5 pre-loaded flagship Lats Shorts scripts with exact biomechanical overlays and unique per-scene image prompts. First 5 Shorts run these automatically (with fresh AI-generated images every run).",
+  "shorts": [
+    {
+      "id": "feat_01",
+      "category": "lats",
+      "title": "Why Your Pull-Ups Only Hit Your Biceps",
+      "kicker": "PULL-UP FIX · 1/5",
+      "description": "Stop letting your biceps steal every pull-up. One 2-second scapular rule shifts the load straight into your lats.\n#lats #pullups #calisthenics #homeworkout #backworkout",
+      "tags": ["lats", "pullups", "calisthenics", "home workout", "back workout"],
+      "scenes": [
+        {
+          "headline": "STEALING YOUR WINGS",
+          "headlineColor": "red",
+          "template": "back_lats",
+          "overlay": "none",
+          "badge": "RED ZONE",
+          "timer": 0,
+          "imagePrompt": "Huge wide-backed muscular anime fighter seen from behind with glowing crimson red latissimus dorsi wing muscles, small shadowed skinny version of himself standing behind on the right",
+          "narration": "Your biceps are stealing your wings. Look at that red zone."
+        },
+        {
+          "headline": "ARMS BURN. BACK FLAT.",
+          "headlineColor": "red",
+          "template": "arms",
+          "overlay": "red_x_flash",
+          "badge": "WRONG CUE",
+          "timer": 0,
+          "imagePrompt": "Athletic manga fighter gripping his own arm in pain as his entire bicep and forearm burn with stylized crimson flames while his back stays flat grey",
+          "narration": "Most guys pull their chin up and wonder why their arms burn while their back stays flat."
+        },
+        {
+          "headline": "BLADES DOWN FIRST",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "blades_down",
+          "badge": "2s RULE",
+          "timer": 0,
+          "imagePrompt": "Rear view of athletic shredded man hanging straight in a dead hang on a steel pull-up bar, arms straight overhead, shoulder blades pulling down away from ears",
+          "narration": "Fix it with one two-second rule before every rep. Start in a dead hang. Pull your shoulder blades down and back, away from your ears, before your elbows bend at all."
+        },
+        {
+          "headline": "ELBOWS → POCKETS",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "elbows_pockets",
+          "badge": "3s LOWER",
+          "timer": 3,
+          "imagePrompt": "Side 3/4 view at the top of a strict pull-up, chin clearing bar, chest lifted with slight backward lean, elbows driven down toward hip pockets, crimson lats glowing",
+          "narration": "Now lean back slightly and drive your elbows into your back pockets. Chin over the bar. Three full seconds down. Same bar. Zero extra weight. Twice the lats."
+        }
+      ]
+    },
+    {
+      "id": "feat_02",
+      "category": "pullups",
+      "title": "Stop Doing Wide-Grip Pull-Ups Like This",
+      "kicker": "GRIP MISTAKE · 2/5",
+      "description": "Ultra-wide grip shrinks range of motion and stresses shoulders. Use this exact grip + beginner negative progression.\n#pullupform #vtaper #calisthenics #lats #backday",
+      "tags": ["pull-up grip", "calisthenics", "lats", "back workout", "pullup mistakes"],
+      "scenes": [
+        {
+          "headline": "RUINING YOUR LATS",
+          "headlineColor": "red",
+          "template": "pullup",
+          "overlay": "red_x_flash",
+          "badge": "TOO WIDE",
+          "timer": 0,
+          "imagePrompt": "Rear view of muscular man gripping pull-up bar exaggeratedly ultra-wide with flared elbows and painful crimson warning glow on both shoulder joints",
+          "narration": "Going super wide on pull-ups is ruining your lats. Everyone thinks wider grip equals wider back, but it shrinks your range of motion and torches your shoulders."
+        },
+        {
+          "headline": "THUMBS UNDER BAR",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "grip_check",
+          "badge": "OVERHAND",
+          "timer": 0,
+          "imagePrompt": "Macro close-up of two veiny muscular manga-inked hands gripping a steel horizontal pull-up bar overhand with thumbs clearly wrapped all the way underneath the bar",
+          "narration": "Grab the bar just slightly wider than your shoulders. Overhand. Thumbs wrapped under, never on top."
+        },
+        {
+          "headline": "TIGHT LIKE A PLANK",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "plank_line",
+          "badge": "NO SWING",
+          "timer": 0,
+          "imagePrompt": "Full-body rear view of athletic man hanging from pull-up bar with ankles neatly crossed, glutes squeezed, core locked rigidly straight like a plank",
+          "narration": "Cross your ankles, squeeze your glutes like a plank, and stop swinging."
+        },
+        {
+          "headline": "BEGINNER: 3s NEGATIVES",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "timer_3s",
+          "badge": "3s ↓",
+          "timer": 3,
+          "imagePrompt": "Dramatic side angle of athlete starting chin above pull-up bar slowly lowering downward under gravity with crimson lat wing highlight and crisp motion speed lines",
+          "narration": "If you cannot do a full rep yet, jump to the top and fight gravity down for three full seconds. That eccentric builds your first real pull-up. Build actual wings."
+        }
+      ]
+    },
+    {
+      "id": "feat_03",
+      "category": "lats",
+      "title": "No Pull-Up Bar? Use Your Dining Table",
+      "kicker": "NO BAR FIX · 3/5",
+      "description": "No pull-up bar? Use a sturdy table for inverted rows — rigid plank, 45° elbows, 1s pause, full stretch.\n#homeworkout #nobar #invertedrow #backworkout #calisthenics",
+      "tags": ["inverted row", "no pull-up bar", "home workout", "back thickness", "calisthenics"],
+      "scenes": [
+        {
+          "headline": "TABLE = BACK MACHINE",
+          "headlineColor": "green",
+          "template": "row",
+          "overlay": "none",
+          "badge": "ZERO BAR",
+          "timer": 0,
+          "imagePrompt": "Sturdy minimalist rectangular wooden dining table in stark black and white manga ink linework from side profile on dark purple obsidian background with subtle emerald highlight along edge",
+          "narration": "No pull-up bar? Your dining table just became a back machine. This is the inverted row. Lie underneath, grab the edge slightly wider than your shoulders, heels planted."
+        },
+        {
+          "headline": "ONE RIGID LINE",
+          "headlineColor": "green",
+          "template": "row",
+          "overlay": "plank_line",
+          "badge": "NO HIP SAG",
+          "timer": 0,
+          "imagePrompt": "Side profile manga ink drawing of athletic man underneath a sturdy dining table in straight rigid plank line from head to heels, arms straight holding table edge, mid-back tinted crimson",
+          "narration": "Rule one: one rigid line from head to heels. If your hips sag, the rep is dead. Squeeze your glutes."
+        },
+        {
+          "headline": "45° ELBOW PATH",
+          "headlineColor": "green",
+          "template": "row",
+          "overlay": "elbows_45",
+          "badge": "45°",
+          "timer": 0,
+          "imagePrompt": "Top-down crisp monochrome manga diagram of man rowing underneath table edge with elbows cleanly angled forty-five degrees away from ribs and glowing crimson mid-back",
+          "narration": "Pinch your shoulder blades together, then drive your elbows back at forty-five degrees. Not flared out. Not jammed tight."
+        },
+        {
+          "headline": "1s HOLD · FULL STRETCH",
+          "headlineColor": "green",
+          "template": "row",
+          "overlay": "timer_1s",
+          "badge": "3×10",
+          "timer": 1,
+          "imagePrompt": "Side profile contracted top position of inverted row under dining table, chest touching table underside, crimson glow through middle back and under armpits, straight plank body",
+          "narration": "Touch your chest to the edge, hold one full second, and lower all the way straight. That stretch builds middle-back thickness. Zero gym needed."
+        }
+      ]
+    },
+    {
+      "id": "feat_04",
+      "category": "lats",
+      "title": "The Towel Hack That Wakes Up Dead Lats",
+      "kicker": "ACTIVATION · 4/5",
+      "description": "Train back for years and feel nothing? Run this 2-minute floor towel lat activation before pull-ups.\n#mindmuscleconnection #lats #homeworkout #calisthenics #backtips",
+      "tags": ["towel lat pull", "mind muscle connection", "lat activation", "home workout", "lats"],
+      "scenes": [
+        {
+          "headline": "ZERO BACK FEEL?",
+          "headlineColor": "red",
+          "template": "towel_pull",
+          "overlay": "none",
+          "badge": "WARM-UP",
+          "timer": 0,
+          "imagePrompt": "Top-down overhead monochrome manga illustration of athletic muscular man lying face down on smooth floor gripping a taut rolled white towel overhead with glowing crimson lat wings",
+          "narration": "Train back for years and feel nothing? Try this floor towel hack. Do it for two minutes before your pull-ups to wake up the mind-muscle switch."
+        },
+        {
+          "headline": "TOWEL OVERHEAD",
+          "headlineColor": "white",
+          "template": "towel_pull",
+          "overlay": "grip_check",
+          "badge": "SMOOTH FLOOR",
+          "timer": 0,
+          "imagePrompt": "Side profile manga ink view of man lying face down on floor, chest lifted slightly, neck neutral eyes down, arms stretched overhead clearly gripping a rolled white cloth towel",
+          "narration": "Lie face down on a smooth floor holding a towel overhead, shoulder-width apart, thumbs wrapped like a bar. Lift your chest slightly, eyes on the floor."
+        },
+        {
+          "headline": "3s ARMPIT SQUEEZE",
+          "headlineColor": "green",
+          "template": "towel_pull",
+          "overlay": "timer_3s",
+          "badge": "8–12 REPS",
+          "timer": 3,
+          "imagePrompt": "Side profile contracted floor towel lat pull, elbows driven tight toward hips, hands clearly still gripping the taut white cloth towel beneath his chin, vivid crimson armpit and lat glow",
+          "narration": "Pull the towel tight and slide your elbows toward your hips. Hold that armpit squeeze for three seconds. Lower slow without losing tension. Eight to twelve reps."
+        },
+        {
+          "headline": "NO LOWER BACK ARCH",
+          "headlineColor": "red",
+          "template": "towel_pull",
+          "overlay": "lower_back_warn",
+          "badge": "STOP FORM",
+          "timer": 0,
+          "imagePrompt": "Clean side profile manga back anatomy highlighting excessive lower back arch in warning red versus neutral tight lat squeeze",
+          "narration": "Stop the second your lower back takes over, and watch every pull-up transform."
+        }
+      ]
+    },
+    {
+      "id": "feat_05",
+      "category": "lats",
+      "title": "3-Move Home Lat Blueprint (Zero Gym)",
+      "kicker": "BLUEPRINT · 5/5",
+      "description": "Save this 3-move home V-taper plan: towel pull warm-up, shoulder-width pull-ups, and table inverted rows.\n#latworkout #homeworkout #vtaper #calisthenics #workoutplan",
+      "tags": ["lat blueprint", "home lat workout", "v taper", "calisthenics plan", "no gym"],
+      "scenes": [
+        {
+          "headline": "1. TOWEL PULL",
+          "headlineColor": "green",
+          "template": "towel_pull",
+          "overlay": "none",
+          "badge": "2×10 · 3s HOLD",
+          "timer": 0,
+          "imagePrompt": "Heroic overhead manga drawing of face-down towel floor lat pull activating glowing crimson wing muscles",
+          "narration": "Skinny back to V-taper. Zero gym. Three moves. One: towel floor lat pull warm-up. Two sets of ten, three-second squeeze. That turns your lats on."
+        },
+        {
+          "headline": "2. PULL-UPS (WIDTH)",
+          "headlineColor": "green",
+          "template": "pullup",
+          "overlay": "elbows_pockets",
+          "badge": "3×FAIL · 3s↓",
+          "timer": 0,
+          "imagePrompt": "Rear heroic view of muscular anime man at peak pull-up clearing bar with massive crimson lat wings spreading wide",
+          "narration": "Two: shoulder-width pull-ups for width. Elbows to back pockets. Three sets near failure, three-second lower. Use negatives if needed."
+        },
+        {
+          "headline": "3. TABLE ROW (THICKNESS)",
+          "headlineColor": "green",
+          "template": "row",
+          "overlay": "elbows_45",
+          "badge": "3×10 · 1s HOLD",
+          "timer": 0,
+          "imagePrompt": "Sharp side view of strict inverted row under dining table highlighting mid-back crimson muscle thickness",
+          "narration": "Three: table inverted rows for thickness. Rigid body, elbows forty-five degrees, three sets of ten with a one-second pause."
+        },
+        {
+          "headline": "HOME LAT BLUEPRINT",
+          "headlineColor": "green",
+          "template": "back_lats",
+          "overlay": "none",
+          "badge": "2–3× / WEEK",
+          "timer": 0,
+          "blueprint": true,
+          "imagePrompt": "Epic back portrait of shredded anime fighter with glowing crimson lat wings in pure monochrome ink",
+          "narration": "Run this two to three times a week. Add one rep or one second of control every session. Consistency beats intensity. Screenshot this blueprint."
+        }
+      ]
+    }
+  ]
+}

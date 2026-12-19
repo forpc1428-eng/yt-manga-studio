@@ -20,6 +20,7 @@ export type SceneItem = {
   headline: string;
   headlineColor: 'red' | 'green' | 'white';
   panel: string;
+  overlay?: string;
   badge?: string;
   timer?: number;
   blueprint?: boolean;
@@ -169,8 +170,65 @@ export const MinimalMangaVideo: React.FC<{ job: JobData; orientation: 'vertical'
                 height: '100%',
                 objectFit: 'contain',
                 transform: `scale(${scale})`,
+                borderRadius: scene.panel.endsWith('.svg') ? 0 : 20,
+                WebkitMaskImage: scene.panel.endsWith('.svg')
+                  ? undefined
+                  : 'radial-gradient(ellipse at center, black 64%, transparent 100%)',
+                maskImage: scene.panel.endsWith('.svg')
+                  ? undefined
+                  : 'radial-gradient(ellipse at center, black 64%, transparent 100%)',
               }}
             />
+
+            {/* Rich Minimal Biomechanical Overlays */}
+            {scene.overlay === 'blades_down' ? (
+              <svg width="100%" height="100%" viewBox="0 0 800 800" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                {[215, 585].map((cx, i) => (
+                  <g key={i} transform={`translate(${cx}, ${370 + Math.sin(sFrame * 0.18) * 18})`}>
+                    <line x1="0" y1="-44" x2="0" y2="42" stroke={accentGreen} strokeWidth="14" strokeLinecap="round" />
+                    <polygon points="-26,28 26,28 0,72" fill={accentGreen} />
+                  </g>
+                ))}
+              </svg>
+            ) : null}
+
+            {scene.overlay === 'elbows_pockets' ? (
+              <svg width="100%" height="100%" viewBox="0 0 800 800" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                <path d="M210 310 Q150 470 290 590" fill="none" stroke={accentGreen} strokeWidth="12" strokeLinecap="round" strokeDasharray="380" strokeDashoffset={380 * (1 - Math.min(1, sProg * 1.8))} />
+                <path d="M590 310 Q650 470 510 590" fill="none" stroke={accentGreen} strokeWidth="12" strokeLinecap="round" strokeDasharray="380" strokeDashoffset={380 * (1 - Math.min(1, sProg * 1.8))} />
+              </svg>
+            ) : null}
+
+            {scene.overlay === 'plank_line' ? (
+              <svg width="100%" height="100%" viewBox="0 0 800 800" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                <line x1="120" y1="590" x2={120 + 540 * Math.min(1, sProg * 2.2)} y2={590 - 210 * Math.min(1, sProg * 2.2)} stroke={accentGreen} strokeWidth="8" strokeDasharray="20 12" strokeLinecap="round" />
+              </svg>
+            ) : null}
+
+            {scene.overlay === 'red_x_flash' ? (
+              <svg width="360" height="360" viewBox="0 0 360 360" style={{ position: 'absolute', opacity: 0.65 + 0.25 * Math.sin(sFrame * 0.45), pointerEvents: 'none' }}>
+                <line x1="65" y1="65" x2="295" y2="295" stroke={accentRed} strokeWidth="30" strokeLinecap="round" />
+                <line x1="295" y1="65" x2="65" y2="295" stroke={accentRed} strokeWidth="30" strokeLinecap="round" />
+              </svg>
+            ) : null}
+
+            {scene.overlay === 'elbows_45' ? (
+              <div style={{ position: 'absolute', top: 24, left: 24, border: `2px solid ${accentGreen}`, background: 'rgba(6,6,10,0.88)', borderRadius: 16, padding: '10px 20px', fontFamily: 'Impact, sans-serif', fontSize: 42, color: accentGreen }}>
+                45°
+              </div>
+            ) : null}
+
+            {scene.overlay === 'grip_check' ? (
+              <div style={{ position: 'absolute', bottom: 24, right: 24, border: `2px solid ${accentGreen}`, background: 'rgba(6,6,10,0.9)', borderRadius: 999, padding: '10px 22px', fontFamily: 'monospace', fontSize: 20, fontWeight: 700, color: accentGreen }}>
+                ✓ THUMBS UNDER
+              </div>
+            ) : null}
+
+            {scene.overlay === 'lower_back_warn' ? (
+              <div style={{ position: 'absolute', top: 24, left: '50%', transform: 'translateX(-50%)', border: `2px solid ${accentRed}`, background: 'rgba(30,6,12,0.92)', borderRadius: 999, padding: '10px 24px', fontFamily: 'monospace', fontSize: 18, fontWeight: 700, color: accentRed, whiteSpace: 'nowrap' }}>
+                ⚠ NO LOWER BACK ARCH
+              </div>
+            ) : null}
 
             {/* Optional Countdown Timer */}
             {scene.timer && scene.timer > 0 ? (

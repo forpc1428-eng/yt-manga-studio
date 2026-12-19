@@ -100,6 +100,22 @@
             </select>
           </div>
         </div>
+        <div class="row">
+          <div>
+            <label>Fresh AI Panels (No Repeats)</label>
+            <select id="cfgFreshImgs">
+              <option value="true">ON — New Manga Panel Per Scene</option>
+              <option value="false">OFF — Use assets/panels/ or SVGs</option>
+            </select>
+          </div>
+          <div>
+            <label>Free Flux Fallback <span class="hint">when no Gemini key</span></label>
+            <select id="cfgFreeFallback">
+              <option value="true">ON — Pollinations Flux</option>
+              <option value="false">OFF — Clean SVG Fallback</option>
+            </select>
+          </div>
+        </div>
         <div class="actions">
           <button class="btn primary" id="btnSaveStudio">Save studio.json</button>
           <button class="btn ghost" id="btnLoadStudio">Reload</button>

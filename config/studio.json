@@ -43,7 +43,9 @@
     "green_screen_color": "0x00FF00",
     "green_screen_similarity": 0.28,
     "green_screen_blend": 0.08,
-    "use_gemini_panels": false,
+    "generate_new_images": true,
+    "free_image_fallback": true,
+    "style_examples_dir": "assets/examples",
     "panel_fallback": "svg"
   },
   "ai": {

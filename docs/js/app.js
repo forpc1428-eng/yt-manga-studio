@@ -84,6 +84,8 @@ async function loadStudio() {
   $('cfgRed').value = currentStudio.style?.accent_target || '#E11D48';
   $('cfgGreen').value = currentStudio.style?.accent_cue || '#10B981';
   $('cfgPrivacy').value = currentStudio.channel?.privacy || 'private';
+  if ($('cfgFreshImgs')) $('cfgFreshImgs').value = String(currentStudio.assets?.generate_new_images ?? true);
+  if ($('cfgFreeFallback')) $('cfgFreeFallback').value = String(currentStudio.assets?.free_image_fallback ?? true);
   log('Loaded config/studio.json');
 }
 
@@ -96,6 +98,8 @@ async function saveStudio() {
   currentStudio.assets.green_screen_overlay = $('cfgGreenScreen').value.trim();
   currentStudio.style.accent_target = $('cfgRed').value;
   currentStudio.style.accent_cue = $('cfgGreen').value;
+  if ($('cfgFreshImgs')) currentStudio.assets.generate_new_images = $('cfgFreshImgs').value === 'true';
+  if ($('cfgFreeFallback')) currentStudio.assets.free_image_fallback = $('cfgFreeFallback').value === 'true';
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(currentStudio, null, 2))));
   const res = await ghFetch('/contents/config/studio.json', {
     method: 'PUT',
