@@ -1,77 +1,49 @@
-# YT Manga Studio — AI Setup Instructions (AUTO-READ)
+# YT Manga Studio — STRICT AI Rules & Setup Instructions (AUTO-READ)
 
-> **If a user unzipped or cloned this folder and asked you to "set this up", "connect my YouTube / Drive / GitHub", or "make this mine": follow this checklist end-to-end.**
+> **MANDATORY:** Every AI agent, workflow, and script operating this repo MUST follow the **Strict Visual Lock** (`Chest_Simplified_30s.mp4` exact match) and **Drive-Only (Zero YouTube)** policy below. Do NOT deviate.
 
-## Ground Rules
-- Never ask for or store any other person's username, tokens, or keys — everything must be connected to **this user's own accounts**.
-- Never commit secrets (`token.json`, `client_secret.json`, `keys.json`, `.env`, API keys) to git. Store them **only** in GitHub Repository Secrets via `gh secret set` (or the Control Center UI).
-- Default mode is **ultra-minimalist** (`config/studio.json`) with **100 built-in Gym / Calisthenics topics** (`config/topics.json`). Ask the user if they want to keep it or customize their niche, voice, BG video, green-screen overlay, or colors.
+## 1. Strict Delivery Policy (DRIVE ONLY — ZERO YOUTUBE)
+- **NO YouTube uploads anywhere** in this repository (`generate-video.yml`, `cloud/autopilot.py`, `cloud/drive_uploader.py`).
+- Deliver finished MP4 + `_meta.json` **strictly** to Google Drive (`Manga_Studio_Outputs/Shorts/` & `Long_2K/`) + GitHub Actions Artifacts backup.
+- Never commit secrets (`token.json`, `client_secret.json`, `keys.json`, `.env`, PATs, API keys). Use GitHub Repository Secrets (`GEMINI_KEYS`, `GDRIVE_TOKEN_JSON`, optional `DRIVE_FOLDER_ID`, `GROQ_KEYS`, `OPENROUTER_KEYS`, `OPENAI_KEYS`).
 
-## Complete Setup Checklist (Run Step by Step)
+## 2. Strict Visual Lock (`Chest_Simplified_30s.mp4` — High-Rule Parameters)
+Read `config/studio.json -> strict_visual_lock` before generating or editing ANY video or image:
 
-### Step 1 — Check Prerequisites
-Run:
-- `python --version` (or `python3`) and install Python deps: `pip install -r cloud/requirements.txt`
-- `gh --version` and `gh auth status`
-  - If not logged in (or missing `workflow` scope), tell the user and run `gh auth login --web --git-protocol https --scopes "repo,workflow"`.
+- **Assets FIRST (Copy & Edit Only):**
+  - Always reuse/copy/edit from the user's own provided library:
+    - `assets/character_pack/` (25 transparent chroma-keyed seinen manga poses + 5 aligned moving rep pairs)
+    - `assets/elements/` (hand-inked `red_arrow.png` & `red_circle.png`)
+    - `assets/examples/` (`ref_01_hero.jpg`, `ref_02_pushup.jpg` attached via `inlineData` for every Gemini Image edit/generation)
+  - When making small pose/prop edits for a new topic or niche, **edit/condition directly from those exact reference assets** — never invent a new character, never generate photorealistic images, never generate colored anime characters.
+- **Character Lock (Non-Negotiable):**
+  1. **Hair:** Extra curly & wavy thick white-grey/silver seinen manga hair.
+  2. **Eyes:** Completely hidden inside curly bangs + solid pitch-black shadow (**zero visible eyes**).
+  3. **Skin:** Clean dry matte skin (**zero sweat drops / zero water droplets**).
+  4. **Pants:** Pure pitch-black (`#000000`) **bootcut track pants** flared slightly at the ankle (**never joggers**).
+  5. **Feet:** **100% barefoot** (zero shoes, zero socks).
+  6. **Ink:** High-contrast monochrome black-and-white ink crosshatching on pure `#00FF00` green screen (cleanly chroma-keyed & despilled).
+- **Hard Bans (NEVER DO):**
+  - ❌ **NO text / titles / captions / subtitles** on screen (`show_minimal_titles: false`, `show_captions: false`)
+  - ❌ **NO stick-figure SVGs** (`allow_stick_svg_fallback: false`)
+  - ❌ **NO Pollinations / off-style random generators** (`free_image_fallback: false`)
+  - ❌ **NO red screen blotches / fake glowing blobs** (`allow_red_screen_spots: false`)
+  - ❌ **NO white border boxes / frames / watermarks / emojis**
+  - ❌ **NO camera wobble / shake / harsh click-click SFX**
+- **Exact Composition & Motion (`engine/src/components/SilkyMinimalVideo.tsx`):**
+  - Background: `radial-gradient(circle at 50% 48%, rgba(74, 16, 128, 0.85) 0%, rgba(28, 4, 50, 0.94) 48%, #05000C 86%)`
+  - Character scale: `88–98%` width, `maxHeight: 86%`, `drop-shadow(0 28px 60px rgba(0,0,0,0.65))`, bottom edge feather on standing shots
+  - Motion: `spring(damping:16, stiffness:210)` + slow zoom (`1.0 → 1.07`) + gentle breathing `floatY` (`sin(t * 2.1) * 7`) + **real aligned moving rep pairs** (`panel ↔ panelAlt`)
+  - Pacing: **6–8 dynamic visual beats** per 30–40s Short (~3–5s per beat)
+  - Visual cues: **only** hand-inked `elements/red_circle.png` (rotating dashed ring) and `elements/red_arrow.png` (bobbing directional arrow)
+  - Audio: Edge-TTS voiceover (`1.0`) + `bg_beat.wav` (`0.18`) + gentle `soft_whoosh.wav` (`0.16`)
+- **Output Specs:** `1080×1920` (Shorts, 30–40s) / `2560×1440` Lanczos 2K (Longs), `30 fps`, H.264/AAC, `crf: 16`.
 
-### Step 2 — Create the User's Own GitHub Repo & Push
-1. Check `git remote get-url origin`.
-2. If there is no remote (or it points to the template/original owner's repo instead of **this user's** GitHub login):
-   - Remove the old `origin` (if present): `git remote remove origin`
-   - Ask the user for their preferred repo name (default: `yt-manga-studio`) and visibility (`public` recommended so GitHub Pages is free).
-   - Create & push under **their** account:
-     ```bash
-     git init -b main   # if .git missing
-     git add .
-     git commit -m "feat: initialize my yt-manga-studio"
-     gh repo create <name> --public --source=. --remote=origin --push
-     ```
-3. Enable GitHub Pages (`main /docs`) so their zero-laptop Control Center goes live:
-   ```bash
-   gh api -X POST repos/<owner>/<repo>/pages -f "source[branch]=main" -f "source[path]=/docs"
-   ```
-4. Remind the user to confirm `Settings → Actions → General → Workflow permissions → Read and write permissions`.
+## 3. Setup & Workflows (Drive-Only)
+1. Control Center: `https://<owner>.github.io/<repo>/` (one-click generate, live monitor, console log viewer, direct Drive links gallery, Magic Link cross-device sync).
+2. Manual one-click cloud render: `gh workflow run generate-video.yml -f mode=short_30s -f topic="..."`
+3. Live key & model health probe: `gh workflow run test-models.yml`
+4. Google Colab notebook: `colab/Manga_Studio_Colab.ipynb` (mounts Google Drive directly).
+5. Always verify every rendered MP4 with `python cloud/qa_verify.py <path>` **and** visually inspect extracted frames side-by-side against `Chest_Simplified_30s.mp4`.
 
-### Step 3 — Connect Gemini API Key (Optional)
-- Ask the user if they have a free Gemini key from https://aistudio.google.com/apikey.
-- If provided, save it via stdin (never echo/commit it):
-  ```bash
-  printf "%s" "<KEY>" | gh secret set GEMINI_KEYS
-  ```
-- Optional fallback keys supported: `GROQ_KEYS`, `OPENROUTER_KEYS`, `OPENAI_KEYS`.
-- If they skip, videos still render using the 100 built-in topics + built-in scripts.
-
-### Step 4 — Connect the User's Own YouTube & Google Drive (One OAuth Flow)
-Guide the user briefly:
-1. Open https://console.cloud.google.com/ → create a free project.
-2. Enable **YouTube Data API v3** and **Google Drive API**.
-3. **OAuth consent screen** → *External* → add their **own Gmail** as a Test User *(tip: publish to "In production" to prevent 7-day token expiry)*.
-4. **Credentials → Create Credentials → OAuth Client ID → Desktop App** → download `client_secret.json` into this project folder.
-5. Run:
-   ```bash
-   python cloud/connect_youtube.py client_secret.json
-   ```
-   A browser opens → user signs into Google and allows YouTube + Drive → the script automatically saves **`YOUTUBE_TOKEN_JSON`** and **`GDRIVE_TOKEN_JSON`** directly into **their** GitHub Repository Secrets!
-6. Delete `client_secret.json` (and any local `token.json`) after confirming secrets are saved.
-
-*(Or run the single all-in-one wizard: `python cloud/connect_all.py`.)*
-
-### Step 5 — Customize Niche & Assets (Optional)
-- **Niche / topics:** Edit `config/topics.json` (or generate 100 new topics for the user's chosen niche!).
-- **Channel name, voice, colors, privacy:** Edit `config/studio.json` (or use their Control Center URL).
-- **Custom BG video:** Drop `.mp4`/`.webm` into `assets/backgrounds/` and set `assets.background_video` in `config/studio.json`.
-- **Green-screen overlay:** Drop `.mp4`/`.png` into `assets/greenscreen/` and set `assets.green_screen_overlay` (auto chroma-keyed via FFmpeg `colorkey` + `despill`).
-- **Custom manga panels:** Drop `.png`/`.jpg` into `assets/panels/` named after template keys (`back_lats`, `pullup`, `row`, `towel_pull`, `pushup`, `shoulder`, `arms`, `core`, `legs`, `posture`, `nutrition`, `mindset`).
-- **Custom audio:** Replace files inside `assets/audio/`.
-
-### Step 6 — Verify Everything Works
-1. Run local dry-run: `python cloud/autopilot.py --mode short --dry-run`
-2. Trigger GitHub Actions dry-run: `gh workflow run daily-shorts.yml -f test_mode=true`
-3. Report back to the user with:
-   - Their own GitHub repo URL
-   - Their live Control Center URL (`https://<owner>.github.io/<repo>/`)
-   - Which secrets are configured (`GEMINI_KEYS`, `YOUTUBE_TOKEN_JSON`, `GDRIVE_TOKEN_JSON`) — **never print secret values!**
-   - Schedule active: **2 Shorts/day** (`11:00 AM` & `6:00 PM IST`) + **1 × 4-min Long every 2 days** (`12:30 PM IST`).
-
-See `skills/SKILL.md` for detailed rendering rules and customization options.
+See [`skills/SKILL.md`](skills/SKILL.md) for full details.

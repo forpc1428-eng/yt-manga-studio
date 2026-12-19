@@ -1,2 +1,6 @@
-Read AGENTS.md and skills/SKILL.md first when setting up, connecting YouTube/Drive/GitHub, customizing assets/topics, or running YT Manga Studio.
-Never commit secrets (token.json, client_secret.json, keys.json, .env) to git. Store them only in GitHub Repository Secrets.
+STRICT RULES FOR ALL AI AGENTS:
+1. Read AGENTS.md, skills/SKILL.md, and config/studio.json (strict_visual_lock) BEFORE any edit or generation.
+2. Match Chest_Simplified_30s.mp4 pixel-for-pixel: royal-purple radial spotlight, ZERO text/captions, ZERO stick SVGs, ZERO Pollinations, ZERO photorealistic/color images, ZERO camera wobble, ZERO harsh click SFX.
+3. Copy/edit ONLY from assets/character_pack/, assets/elements/ (red_arrow.png, red_circle.png), and assets/examples/ (inlineData reference conditioning).
+4. Character lock: extra curly wavy white-grey hair hiding eyes in solid pitch-black shadow, dry matte skin (no sweat), pure pitch-black bootcut track pants (not joggers), 100% barefoot.
+5. Drive-only delivery (zero YouTube uploads). Never commit secrets or API keys.
