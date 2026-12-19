@@ -272,6 +272,25 @@ CHAR_LIBRARY_BEATS = {
         "panel": "char_pack/you_point.png",
         "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 25, "featherEdge": True,
     },
+    "boxing_guard": {
+        "panel": "char_pack/boxing_guard.png",
+        "panelAlt": "char_pack/boxing_slip.png",
+        "repSec": 1.6,
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 18, "featherEdge": True,
+        "circle": {"x": 45, "y": 28, "size": 210},
+    },
+    "boxing_jab": {
+        "panel": "char_pack/boxing_jab.png",
+        "scale": 0.98, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20, "featherEdge": True,
+        "arrows": [{"x": 14, "y": 32, "rotate": 180, "size": 125, "bob": True}],
+    },
+    "boxing_slip": {
+        "panel": "char_pack/boxing_slip.png",
+        "panelAlt": "char_pack/boxing_guard.png",
+        "repSec": 1.4,
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+        "arrows": [{"x": 38, "y": 22, "rotate": 90, "size": 115, "bob": True}],
+    },
 }
 
 DEFAULT_BEAT_SEQUENCE = ["hook_chest", "mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
@@ -300,6 +319,8 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
         candidates = ["pushup_front", "pushup_side", "incline", "decline"]
     elif any(k in text for k in ("rest", "recover", "sleep", "time", "day", "week")):
         candidates = ["recovery", "day1", "mirror"]
+    elif any(k in text for k in ("box", "jab", "punch", "fight", "guard", "slip", "dodge", "spar", "reflex")):
+        candidates = ["boxing_guard", "boxing_jab", "boxing_slip", "hero_full"]
     elif any(k in text for k in ("core", "abs", "brace", "crunch", "hollow")):
         candidates = ["core", "pushup_side", "hero_full"]
 
