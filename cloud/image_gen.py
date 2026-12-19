@@ -130,7 +130,7 @@ def _load_style_examples(root: str, max_refs: int = 2) -> list[dict]:
 
 def _try_gemini_images(prompt: str, refs: list[dict], out_path: str) -> str:
     """Auto-switch across every healthy Gemini key & image model. Returns winning model name or ''."""
-    keys = split_keys("GEMINI_KEYS", "GEMINI_API_KEY")
+    keys = split_keys("GEMINI_IMG_KEYS", "GEMINI_KEYS", "GEMINI_API_KEY")
     if not keys:
         return ""
     health = load_health()

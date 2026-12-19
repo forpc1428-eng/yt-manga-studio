@@ -25,8 +25,10 @@ DEFAULT_TEXT_MODELS = [
 
 DEFAULT_IMAGE_MODELS = [
     "gemini-2.5-flash-image",
-    "gemini-2.0-flash-exp-image-generation",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3.1-flash-lite-image",
     "gemini-3-pro-image-preview",
+    "nano-banana-pro-preview",
 ]
 
 COOLDOWN_429_SEC = 1800   # 30 min cooldown on quota hit

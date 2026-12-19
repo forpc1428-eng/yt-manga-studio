@@ -239,7 +239,7 @@ async function loadHealth() {
 
 let liveTimer = null;
 let autoRefresh = true;
-const EXPECTED_SECRETS = ['GEMINI_KEYS', 'GROQ_KEYS', 'OPENROUTER_KEYS', 'GDRIVE_TOKEN_JSON', 'DRIVE_FOLDER_ID'];
+const EXPECTED_SECRETS = ['GEMINI_KEYS', 'GEMINI_IMG_KEYS', 'GROQ_KEYS', 'OPENROUTER_KEYS', 'GDRIVE_TOKEN_JSON', 'DRIVE_FOLDER_ID'];
 
 function escHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
