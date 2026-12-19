@@ -88,28 +88,42 @@
         <div class="log-box" id="logBox">Ready.</div>
       </section>
 
-      <!-- 05 Live Activity & Saved Secrets Monitor -->
+      <!-- 05 Live Activity, Steps & Console Logs -->
       <section class="card" style="grid-column: 1 / -1;">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span>05 · Live Activity &amp; Step-by-Step Progress</span>
+          <span>05 · Live Activity, Steps &amp; Console Logs</span>
           <span class="badge" id="livePulse">Idle</span>
         </div>
         <div class="secret-pills" id="secretPills">
           <span class="badge">Secrets: connect repo to inspect</span>
         </div>
         <div class="actions">
-          <button class="btn ghost" id="btnRefreshLive">Refresh Now</button>
-          <button class="btn ghost" id="btnToggleAuto">Auto-Refresh: ON (8s)</button>
+          <button class="btn ghost" id="btnRefreshLive">Refresh All Now</button>
+          <button class="btn ghost" id="btnToggleAuto">Auto-Sync: ON (6s)</button>
           <a class="btn ghost" id="btnActionsLive" target="_blank" rel="noreferrer">Open Full Actions Logs ↗</a>
         </div>
         <div class="live-list" id="liveList">
           <div class="log-box">Connect your repo to see live running jobs, active steps, Drive upload status, and saved secrets.</div>
         </div>
+        <label style="margin-top:14px;">Latest Run Console Log <span class="hint">from logs/latest_run.log · auto-synced</span></label>
+        <div class="console-box" id="consoleLogBox">Waiting for first run log...</div>
       </section>
 
-      <!-- 06 Style & Character Lock -->
+      <!-- 06 Generated Videos & Google Drive Gallery -->
       <section class="card" style="grid-column: 1 / -1;">
-        <div class="card-title">06 · Live Model Health &amp; Style Config</div>
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>06 · Generated Videos &amp; Google Drive Gallery</span>
+          <span class="badge" id="galleryCount">0 videos</span>
+        </div>
+        <p class="muted" style="margin-bottom:6px;">Every rendered video with live <strong>Saved to Drive</strong> status, direct Drive video link, Drive folder link, metadata JSON, resolution, duration &amp; size.</p>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="log-box">Connect your repo to load generated videos and Google Drive links.</div>
+        </div>
+      </section>
+
+      <!-- 07 Style & Character Lock -->
+      <section class="card" style="grid-column: 1 / -1;">
+        <div class="card-title">07 · Live Model Health &amp; Style Config</div>
         <div class="row">
           <div>
             <label>Fresh AI Panels (Chroma-Keyed PNGs)</label>

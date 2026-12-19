@@ -7,13 +7,13 @@ import time
 FOLDER_MIME = "application/vnd.google-apps.folder"
 
 
-def save_to_local_drive_dir(file_path: str, drive_dir: str, subfolder: str = "") -> str:
+def save_to_local_drive_dir(file_path: str, drive_dir: str, subfolder: str = "") -> dict:
     target_dir = os.path.join(drive_dir, subfolder) if subfolder else drive_dir
     os.makedirs(target_dir, exist_ok=True)
     dst = os.path.join(target_dir, os.path.basename(file_path))
     shutil.copy2(file_path, dst)
     print(f"[drive] Saved directly to Drive path: {dst}")
-    return dst
+    return {"name": os.path.basename(file_path), "local_path": dst, "folder": subfolder}
 
 
 def upload_to_drive_api(file_path: str, folder_name: str = "Manga_Studio_Outputs", subfolder: str = "", mime_type: str = "video/mp4") -> dict | None:
@@ -59,7 +59,10 @@ def upload_to_drive_api(file_path: str, folder_name: str = "Manga_Studio_Outputs
             resp = None
             while resp is None:
                 _, resp = req.next_chunk()
-            print(f"[drive] Uploaded cleanly -> {resp.get('webViewLink')}")
+            resp["folder"] = f"{folder_name}/{subfolder}" if subfolder else folder_name
+            resp["folder_id"] = target_id
+            resp["folder_link"] = f"https://drive.google.com/drive/folders/{target_id}"
+            print(f"[drive] Uploaded cleanly -> {resp.get('webViewLink')} (folder: {resp['folder_link']})")
             return resp
         except Exception as exc:
             print(f"[drive] Upload attempt {attempt}/3 failed: {exc}")
@@ -68,8 +71,8 @@ def upload_to_drive_api(file_path: str, folder_name: str = "Manga_Studio_Outputs
     return None
 
 
-def backup_to_drive(video_path: str, folder_name: str = "Manga_Studio_Outputs", subfolder: str = ""):
+def backup_to_drive(video_path: str, folder_name: str = "Manga_Studio_Outputs", subfolder: str = "", mime_type: str = "video/mp4"):
     local_mount = os.environ.get("COLAB_DRIVE_DIR", "").strip()
     if local_mount:
         return save_to_local_drive_dir(video_path, local_mount, subfolder)
-    return upload_to_drive_api(video_path, folder_name=folder_name, subfolder=subfolder)
+    return upload_to_drive_api(video_path, folder_name=folder_name, subfolder=subfolder, mime_type=mime_type)

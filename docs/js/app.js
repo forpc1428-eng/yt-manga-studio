@@ -245,6 +245,12 @@ function escHtml(s) {
   return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+function decodeGhContent(b64) {
+  const bin = atob((b64 || '').replace(/\n/g, ''));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
 function fmtAgo(iso) {
   if (!iso) return '';
   const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
@@ -263,6 +269,61 @@ async function refreshSecretsBadges() {
       return `<span class="badge ${ok ? 'ok' : ''}">${ok ? '✓' : '○'} ${k}</span>`;
     }).join('');
   } catch (_) {}
+}
+
+async function loadGallery() {
+  const grid = $('galleryGrid');
+  const count = $('galleryCount');
+  if (!grid) return;
+  try {
+    const data = await ghFetch('/contents/state/history.json');
+    const hist = JSON.parse(decodeGhContent(data.content));
+    const outs = (hist.outputs || []).slice().reverse();
+    const savedN = outs.filter((v) => v.drive_saved).length;
+    if (count) count.textContent = `${outs.length} videos · ${savedN} in Drive`;
+    if (!outs.length) {
+      grid.innerHTML = '<div class="log-box">No generated videos yet. Click ▶ 30s Short → Drive, ▶ 60s Short → Drive, or ▶ 4-Min 2K Long → Drive above!</div>';
+      return;
+    }
+    grid.innerHTML = outs.map((v) => {
+      const saved = Boolean(v.drive_saved);
+      const driveBtn = v.drive_link
+        ? `<a class="btn accent" href="${escHtml(v.drive_link)}" target="_blank" rel="noreferrer">Open Video in Drive ↗</a>`
+        : '';
+      const folderBtn = v.drive_folder_link
+        ? `<a class="btn ghost" href="${escHtml(v.drive_folder_link)}" target="_blank" rel="noreferrer">Drive Folder ↗</a>`
+        : '';
+      const metaBtn = v.meta_link
+        ? `<a class="btn ghost" href="${escHtml(v.meta_link)}" target="_blank" rel="noreferrer">Meta JSON ↗</a>`
+        : '';
+      const sizeTxt = v.size_mb ? ` · ${v.size_mb} MB` : '';
+      return `<div class="vid-card ${saved ? 'saved' : ''}">
+        <div class="live-head">
+          <span class="badge ${saved ? 'ok' : 'fail'}">${saved ? '✓ SAVED TO DRIVE' : '○ NOT SAVED TO DRIVE'}</span>
+          <span class="badge">${escHtml(v.mode || 'video')}</span>
+        </div>
+        <div class="vid-title">${escHtml(v.title || v.id || 'Untitled')}</div>
+        <div class="vid-meta">${escHtml(v.resolution || '—')} · ${escHtml(v.duration_s || '?')}s${sizeTxt} · ${escHtml(v.timestamp || '')}</div>
+        ${v.drive_folder ? `<div class="vid-meta">Folder: ${escHtml(v.drive_folder)}</div>` : ''}
+        <div class="vid-links">${driveBtn}${folderBtn}${metaBtn}</div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    grid.innerHTML = `<div class="log-box">No history loaded yet (${escHtml(e.message)}).</div>`;
+  }
+}
+
+async function loadConsoleLog() {
+  const box = $('consoleLogBox');
+  if (!box) return;
+  try {
+    const data = await ghFetch('/contents/logs/latest_run.log');
+    const text = decodeGhContent(data.content).trim();
+    box.textContent = text || 'Run log is empty.';
+    box.scrollTop = box.scrollHeight;
+  } catch (_) {
+    box.textContent = 'No logs/latest_run.log yet — click Dry-Run Test or any Generate button to populate live logs here!';
+  }
 }
 
 async function refreshLive() {
@@ -299,18 +360,33 @@ async function refreshLive() {
           }
         } catch (_) {}
       }
+      let artifactsHtml = '';
+      if (!isActive && r === runs[0]) {
+        try {
+          const arts = await ghFetch(`/actions/runs/${r.id}/artifacts`);
+          const list = arts.artifacts || [];
+          if (list.length) {
+            artifactsHtml = `<div class="vid-links" style="margin-top:8px;">${list.map((a) =>
+              `<a class="btn ghost" href="${escHtml(r.html_url)}#artifacts" target="_blank" rel="noreferrer">⬇ Artifact: ${escHtml(a.name)} (${Math.max(0.1, (a.size_in_bytes || 0) / 1048576).toFixed(1)} MB)</a>`
+            ).join('')}</div>`;
+          }
+        } catch (_) {}
+      }
       return `<div class="live-run ${cls}">
         <div class="live-head">
           <div>
             <span class="badge ${badgeCls}">${escHtml(badgeTxt)}</span>
             <span class="live-name" style="margin-left:8px;">${escHtml(r.name)} #${r.run_number}</span>
           </div>
-          <div class="live-meta">${fmtAgo(r.updated_at || r.created_at)} · <a href="${escHtml(r.html_url)}" target="_blank" rel="noreferrer" style="color:var(--accent);">Logs ↗</a></div>
+          <div class="live-meta">${fmtAgo(r.updated_at || r.created_at)} · <a href="${escHtml(r.html_url)}" target="_blank" rel="noreferrer" style="color:var(--accent);">Raw Logs ↗</a></div>
         </div>
         ${stepsHtml}
+        ${artifactsHtml}
       </div>`;
     }));
     $('liveList').innerHTML = cards.join('');
+    loadConsoleLog().catch(() => {});
+    loadGallery().catch(() => {});
     if (runs[0]?.conclusion === 'success') loadHealth().catch(() => {});
   } catch (e) {
     pulse.textContent = 'Offline / Error';
@@ -324,7 +400,7 @@ function startLivePolling() {
   refreshLive();
   liveTimer = setInterval(() => {
     if (autoRefresh && $('ghToken').value.trim()) refreshLive();
-  }, 8000);
+  }, 6000);
 }
 
 async function dispatchVideo(mode, testMode = false) {
@@ -422,7 +498,7 @@ window.addEventListener('DOMContentLoaded', () => {
   bind('btnRefreshLive', async () => { await refreshSecretsBadges(); await refreshLive(); });
   bind('btnToggleAuto', () => {
     autoRefresh = !autoRefresh;
-    $('btnToggleAuto').textContent = `Auto-Refresh: ${autoRefresh ? 'ON (8s)' : 'PAUSED'}`;
+    $('btnToggleAuto').textContent = `Auto-Sync: ${autoRefresh ? 'ON (6s)' : 'PAUSED'}`;
     if (autoRefresh) refreshLive();
   });
   bind('btnSaveStudio', saveStudio);

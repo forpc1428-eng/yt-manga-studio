@@ -262,24 +262,46 @@ def main():
     # Save cleanly to Google Drive ONLY (NO YouTube upload!)
     subfolder = "Long_2K" if is_long else "Shorts"
     folder_name = studio.get("channel", {}).get("drive_folder_name", "Manga_Studio_Outputs")
-    drive_res = backup_to_drive(final_mp4, folder_name=folder_name, subfolder=subfolder)
-    backup_to_drive(meta_path, folder_name=folder_name, subfolder=subfolder)
+    drive_res = backup_to_drive(final_mp4, folder_name=folder_name, subfolder=subfolder, mime_type="video/mp4")
+    meta_res = backup_to_drive(meta_path, folder_name=folder_name, subfolder=subfolder, mime_type="application/json")
+    drive_info = drive_res if isinstance(drive_res, dict) else {}
+    meta_info = meta_res if isinstance(meta_res, dict) else {}
+    drive_link = drive_info.get("webViewLink", "")
+    drive_folder_link = drive_info.get("folder_link", "")
 
     used_key = "used_longs" if is_long else "used_shorts"
     if not topic["id"].startswith("custom_") and topic["id"] not in history.get(used_key, []):
         history.setdefault(used_key, []).append(topic["id"])
     history.setdefault("outputs", []).append({
-        "id": topic["id"], "mode": args.mode, "title": script["title"],
-        "duration_s": qa["duration_s"], "resolution": qa["resolution"],
-        "drive_saved": bool(drive_res), "timestamp": stamp,
+        "id": topic["id"],
+        "mode": args.mode,
+        "title": script["title"],
+        "duration_s": qa["duration_s"],
+        "resolution": qa["resolution"],
+        "size_mb": qa["size_mb"],
+        "drive_saved": bool(drive_res),
+        "drive_file_id": drive_info.get("id", ""),
+        "drive_link": drive_link,
+        "drive_folder": drive_info.get("folder", f"{folder_name}/{subfolder}"),
+        "drive_folder_link": drive_folder_link,
+        "meta_link": meta_info.get("webViewLink", ""),
+        "timestamp": stamp,
     })
     save_json("state/history.json", history)
 
     log_path = os.path.join(ROOT, "logs", f"{stamp}_{args.mode}.md")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, "w", encoding="utf-8") as f:
-        f.write(f"# {args.mode} — {script['title']}\n\n- Resolution: `{qa['resolution']}`\n- Duration: `{qa['duration_s']}s`\n- Size: `{qa['size_mb']} MB`\n- Saved to Drive: `{bool(drive_res)}`\n")
-    print(f"[studio] COMPLETE (Drive-only, no YT) -> {final_mp4}")
+        f.write(
+            f"# {args.mode} — {script['title']}\n\n"
+            f"- Resolution: `{qa['resolution']}`\n"
+            f"- Duration: `{qa['duration_s']}s`\n"
+            f"- Size: `{qa['size_mb']} MB`\n"
+            f"- Saved to Drive: `{bool(drive_res)}`\n"
+            f"- Drive Link: {drive_link or 'not uploaded'}\n"
+            f"- Drive Folder: {drive_folder_link or 'n/a'}\n"
+        )
+    print(f"[studio] COMPLETE (Drive-only, no YT) -> {final_mp4} | Drive: {drive_link or 'NOT SAVED'}")
 
 
 if __name__ == "__main__":

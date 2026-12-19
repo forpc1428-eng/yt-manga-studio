@@ -70,15 +70,22 @@ jobs:
           OPENAI_KEYS: ${{ secrets.OPENAI_KEYS }}
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_TOPIC: ${{ github.event.inputs.topic }}
+          INPUT_TEST_MODE: ${{ github.event.inputs.test_mode }}
         run: |
-          ARGS="--mode ${{ github.event.inputs.mode }}"
-          if [ -n "${{ github.event.inputs.topic }}" ]; then
-            ARGS="$ARGS --topic \"${{ github.event.inputs.topic }}\""
+          set -o pipefail
+          mkdir -p logs
+          ARGS=(--mode "${INPUT_MODE}")
+          if [ -n "${INPUT_TOPIC}" ]; then
+            ARGS+=(--topic "${INPUT_TOPIC}")
           fi
-          if [ "${{ github.event.inputs.test_mode }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          if [ "${INPUT_TEST_MODE}" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          eval python -u cloud/autopilot.py $ARGS
+          echo "[run #${GITHUB_RUN_NUMBER}] mode=${INPUT_MODE} test=${INPUT_TEST_MODE} started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > logs/latest_run.log
+          python -u cloud/autopilot.py "${ARGS[@]}" 2>&1 | tee -a logs/latest_run.log
+          tail -n 250 logs/latest_run.log > logs/latest_run.tmp && mv logs/latest_run.tmp logs/latest_run.log
 
       - name: Upload MP4 & metadata artifact (safe backup)
         if: always()
@@ -90,12 +97,14 @@ jobs:
             work/*/*.mp4
             work/*/*_meta.json
             logs/*.md
+            logs/latest_run.log
 
-      - name: Commit updated history, image hashes & model health
+      - name: Commit updated history, Drive links, logs & model health
         if: always()
         run: |
           git config user.name "manga-studio-bot"
           git config user.email "actions@github.com"
+          if [ -f logs/latest_run.log ]; then tail -n 250 logs/latest_run.log > logs/latest_run.tmp && mv logs/latest_run.tmp logs/latest_run.log; fi
           git add state/history.json state/image_history.json state/model_health.json logs/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: generate ${{ github.event.inputs.mode }} #${{ github.run_number }} [skip ci]"
