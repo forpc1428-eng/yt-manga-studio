@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (18/50 OK · 0 failed)
+# Batch Progress — `short_30s` (21/50 OK · 0 failed)
 - Started UTC: `2026-12-20T07:36:58Z`
-- Updated UTC: `2026-12-20T08:00:07Z`
+- Updated UTC: `2026-12-20T08:03:50Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/50` **Why Your Push-Ups Only Work Your Shoulders** (93.8s) — [Drive](https://drive.google.com/file/d/1x3LvuYRrpalcvpje7WRW5iSvYVWH9Pj3/view?usp=drivesdk)
@@ -21,3 +21,6 @@
 - ✅ `16/50` **Stop Doing 100 Crunches: Fix Your Core Brace** (75.2s · text) — [Drive](https://drive.google.com/file/d/1wyx1rnwyOiNsySkoojt8UrLUhzD-2LXH/view?usp=drivesdk)
 - ✅ `17/50` **The Rigid Plank Rule From Head to Heels** (71.7s) — [Drive](https://drive.google.com/file/d/1MoVBQFPBWw4DhU9OILM2b60phJXNeyP9/view?usp=drivesdk)
 - ✅ `18/50` **Why Lower Back Pain Hits During Core Work** (77.5s · text) — [Drive](https://drive.google.com/file/d/1t8pZBFQ09MLkytMhCcOSKEU7OvV9uwo3/view?usp=drivesdk)
+- ✅ `19/50` **Hollow Body Hold: The Real Ab Builder** (73.5s) — [Drive](https://drive.google.com/file/d/1ETTNwjtzG4UJVrnIuUQJnlzuLzC5wy10/view?usp=drivesdk)
+- ✅ `20/50` **Fixing Rounded Shoulders From Desk Sitting** (70.8s · text) — [Drive](https://drive.google.com/file/d/1J_bD34DyO17BPHY6bqVT-yj9eyV-RoYk/view?usp=drivesdk)
+- ✅ `21/50` **Text-Neck Reset: 30-Second Posture Alignment** (76.6s) — [Drive](https://drive.google.com/file/d/1BXLpFWHMHIhoLU9zpXi36Ul8MvjN6FL1/view?usp=drivesdk)
