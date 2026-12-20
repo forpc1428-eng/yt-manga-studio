@@ -276,11 +276,19 @@ async function loadGallery() {
   const count = $('galleryCount');
   if (!grid) return;
   try {
-    const data = await ghFetch('/contents/state/history.json');
-    const hist = JSON.parse(decodeGhContent(data.content));
-    const outs = (hist.outputs || []).slice().reverse();
+    const files = ['state/history_longs.json', 'state/history_shorts50.json', 'state/history.json'];
+    let all = [];
+    for (const fp of files) {
+      try {
+        const data = await ghFetch(`/contents/${fp}`);
+        const hist = JSON.parse(decodeGhContent(data.content));
+        if (Array.isArray(hist.outputs)) all = all.concat(hist.outputs);
+      } catch (_) {}
+    }
+    const outs = all.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
     const savedN = outs.filter((v) => v.drive_saved).length;
-    if (count) count.textContent = `${outs.length} videos · ${savedN} in Drive`;
+    const longsN = outs.filter((v) => v.mode === 'long_4min_2k').length;
+    if (count) count.textContent = `${outs.length} videos · ${savedN} in Drive · ${longsN} 2K longs`;
     if (!outs.length) {
       grid.innerHTML = '<div class="log-box">No generated videos yet. Click ▶ 30s Short → Drive, ▶ 60s Short → Drive, or ▶ 4-Min 2K Long → Drive above!</div>';
       return;

@@ -44,7 +44,7 @@ jobs:
         run: |
           if [ ! -d node_modules/@remotion ]; then npm install --no-audit --no-fund; fi
           npx remotion browser ensure || true
-      - name: Render 10 Full 4-Min 2K Landscape Videos -> Google Drive
+      - name: Render 10 Unique Full 4-Min 2K Videos -> Google Drive
         env:
           GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
           GEMINI_IMG_KEYS: ${{ secrets.GEMINI_IMG_KEYS }}
@@ -56,7 +56,7 @@ jobs:
           INPUT_LIMIT: ${{ github.event.inputs.limit }}
           INPUT_TEST_MODE: ${{ github.event.inputs.test_mode }}
         run: |
-          ARGS=(--manifest config/overnight_10_longs.json --mode long_4min_2k --vibe-text --checkpoint-every 1 --status-file logs/batch_10longs.md)
+          ARGS=(--manifest config/scripts_10_longs.json --mode long_4min_2k --vibe-text --checkpoint-every 1 --status-file logs/batch_10longs.md --history-file state/history_longs.json)
           if [ -n "${INPUT_LIMIT}" ] && [ "${INPUT_LIMIT}" != "0" ]; then ARGS+=(--limit "${INPUT_LIMIT}"); fi
           if [ "${INPUT_TEST_MODE}" = "true" ]; then ARGS+=(--dry-run); fi
           python -u cloud/batch_run.py "${ARGS[@]}"
@@ -67,4 +67,4 @@ jobs:
           retention-days: 14
           path: |
             logs/batch_10longs.md
-            state/history.json
+            state/history_longs.json

@@ -24,15 +24,19 @@ from router import generate_json
 
 
 def load_json(rel_path: str, default):
-    p = os.path.join(ROOT, rel_path)
+    p = rel_path if os.path.isabs(rel_path) else os.path.join(ROOT, rel_path)
     if not os.path.isfile(p):
         return default
-    with open(p, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as exc:
+        print(f"[warn] Could not parse {rel_path} ({exc}) — using safe default.")
+        return default
 
 
 def save_json(rel_path: str, data):
-    p = os.path.join(ROOT, rel_path)
+    p = rel_path if os.path.isabs(rel_path) else os.path.join(ROOT, rel_path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
@@ -99,6 +103,29 @@ def fallback_script(topic: dict, mode: str) -> dict:
 
 
 def build_script(topic: dict, mode: str, studio: dict) -> dict:
+    # 1. Guaranteed 100% unique curated scripts first (ZERO repeats, ZERO rate-limit fallback!)
+    lib_path = "config/scripts_10_longs.json" if mode.startswith("long") else "config/scripts_50_shorts.json"
+    lib = load_json(lib_path, {})
+    exact = lib.get(topic["title"])
+    if exact and isinstance(exact.get("scenes"), list) and len(exact["scenes"]) >= 3:
+        vibes = exact.get("vibe") or []
+        print(f"[script] Loaded unique curated script from {lib_path} ({len(exact['scenes'])} scenes).")
+        return {
+            "title": topic["title"],
+            "scenes": [
+                {
+                    "label": s.get("label", ""),
+                    "sublabel": s.get("sublabel", ""),
+                    "vibe": vibes[i] if i < len(vibes) else None,
+                    "accent": s.get("accent", "white"),
+                    "template": s.get("template", "back_lats"),
+                    "imagePrompt": s.get("imagePrompt", ""),
+                    "narration": s.get("narration", ""),
+                }
+                for i, s in enumerate(exact["scenes"])
+            ],
+        }
+
     if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3 and mode != "long_4min_2k":
         return {
             "title": topic["title"],
@@ -176,11 +203,12 @@ def main():
     ap.add_argument("--output-dir", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--vibe-text", action="store_true", help="Add tasteful rare 1-3 word vibing text cues on select beats")
+    ap.add_argument("--history-file", default="state/history.json", help="Isolated history JSON path (prevents parallel merge conflicts)")
     args = ap.parse_args()
 
     studio = load_json("config/studio.json", {})
     topics = load_json("config/topics.json", {"shorts": [], "longs": []})
-    history = load_json("state/history.json", {"used_shorts": [], "used_longs": [], "outputs": []})
+    history = load_json(args.history_file, {"used_shorts": [], "used_longs": [], "outputs": []})
 
     topic = pick_topic(topics, history, args.mode, args.topic)
     print(f"[studio] mode={args.mode} | topic={topic['id']} | {topic['title']}")
@@ -264,13 +292,15 @@ def main():
         }
         # Rare tasteful vibing text on only 1-2 key beats for Shorts (or chapter breaks for Longs)
         if args.vibe_text:
+            custom_vibe = sc.get("vibe")
             raw_lbl = (sc.get("label") or "").strip()
-            vibe_pool = ["CONTROL", "45° LOCK", "STAY TIGHT", "3s DOWN", "CLEAN REPS", "NO EXCUSES", "REPEAT", "DISCIPLINE"]
             if is_long:
                 if raw_lbl:
                     scene_obj["vibeText"] = raw_lbl.upper()[:22]
-            elif idx in (1, total_scenes - 1):
-                scene_obj["vibeText"] = (raw_lbl[:16].upper() if raw_lbl else vibe_pool[(idx + len(script["title"])) % len(vibe_pool)])
+            elif custom_vibe:
+                scene_obj["vibeText"] = str(custom_vibe).upper()[:18]
+            elif idx in (1, total_scenes - 1) and raw_lbl:
+                scene_obj["vibeText"] = raw_lbl[:16].upper()
         for opt_k in ("panelAlt", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "circle"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
@@ -317,7 +347,7 @@ def main():
         except OSError:
             pass
 
-    qa = verify_mp4(final_mp4, min_dur=15.0 if not is_long else 90.0)
+    qa = verify_mp4(final_mp4, min_dur=15.0 if not is_long else 150.0)
     meta_path = os.path.join(out_dir, f"{args.mode}_{stamp}_meta.json")
     with open(meta_path, "w", encoding="utf-8") as f:
         json.dump({"topic": topic, "script": script, "qa": qa, "created_utc": stamp}, f, indent=2)
@@ -350,7 +380,7 @@ def main():
         "meta_link": meta_info.get("webViewLink", ""),
         "timestamp": stamp,
     })
-    save_json("state/history.json", history)
+    save_json(args.history_file, history)
 
     log_path = os.path.join(ROOT, "logs", f"{stamp}_{args.mode}.md")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
