@@ -161,13 +161,26 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </AbsoluteFill>
       ) : null}
 
-      {/* Exact lowercase chunky white + thick black outline voice-synced text (matches user's Slackey screenshot 1:1!) */}
+      {/* Selective exact-voice-synced Slackey lowercase captions:
+          - Smooth soft fade-in/out + gentle lift (ZERO bouncy scale!)
+          - NOT all spoken words shown (selective high-impact phrases only)
+          - Crisp pure white (#FFFFFF) + key impact word in crimson red (#E11D48), thick black ink outline */}
       {(() => {
         const cues = job.textCues || [];
-        const activeCue = cues.find((c) => t >= c.start && t < c.end);
+        const activeCue = cues.find((c) => t >= c.start - 0.08 && t <= c.end + 0.25);
         if (!activeCue) return null;
-        const cIn = interpolate(t, [activeCue.start, activeCue.start + 0.08], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-        const popScale = interpolate(cIn, [0, 1], [0.92, 1.0]);
+        const fadeIn = interpolate(t, [activeCue.start - 0.08, activeCue.start + 0.24], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        const fadeOut = interpolate(t, [activeCue.end - 0.14, activeCue.end + 0.22], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        const softOp = Math.min(fadeIn, fadeOut);
+        const softY = interpolate(fadeIn, [0, 1], [8, 0]);
+        const words = activeCue.text.toLowerCase().trim().split(/\s+/);
+        const accentNorm = (activeCue.accentWord || '').toLowerCase().replace(/[^a-z0-9]/g, '');
         return (
           <div
             style={{
@@ -177,7 +190,8 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
               right: 44,
               textAlign: 'center',
               pointerEvents: 'none',
-              transform: `scale(${popScale})`,
+              opacity: softOp,
+              transform: `translateY(${softY}px)`,
               zIndex: 20,
             }}
           >
@@ -188,13 +202,26 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
                 letterSpacing: 1,
                 lineHeight: 1.15,
                 textTransform: 'lowercase',
-                color: '#FFFFFF',
                 WebkitTextStroke: isV ? '12px #000000' : '10px #000000',
                 paintOrder: 'stroke fill',
                 filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.85))',
               }}
             >
-              {activeCue.text.toLowerCase()}
+              {words.map((w, wi) => {
+                const wNorm = w.replace(/[^a-z0-9]/g, '');
+                const isRed = Boolean(accentNorm && wNorm === accentNorm);
+                return (
+                  <span
+                    key={wi}
+                    style={{
+                      color: isRed ? '#E11D48' : '#FFFFFF',
+                      marginRight: wi < words.length - 1 ? 14 : 0,
+                    }}
+                  >
+                    {w}
+                  </span>
+                );
+              })}
             </span>
           </div>
         );

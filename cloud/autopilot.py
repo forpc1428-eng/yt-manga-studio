@@ -326,29 +326,48 @@ def main():
     for i in range(len(scenes) - 1):
         assert scenes[i]["end"] == scenes[i + 1]["start"], f"Beat gap/overlap at {i}: {scenes[i]['end']} != {scenes[i+1]['start']}"
 
-    # Exact millisecond Edge-TTS WordBoundary rolling 3-4 word lowercase captions (1:1 match to Slackey screenshot!)
+    # Selective exact-millisecond WordBoundary Slackey lowercase phrases (NOT all text — tasteful key moments only!)
+    # Highlights the key impact word inside each phrase in crimson red (#E11D48).
+    IMPACT_WORDS = {
+        "chest", "armor", "lats", "lat", "wings", "wing", "shoulders", "shoulder", "delts", "delt",
+        "core", "abs", "plank", "hollow", "rigid", "three", "seconds", "pause", "squeeze", "stretch",
+        "elbows", "elbow", "chin", "jab", "cross", "hook", "slip", "guard", "pivot", "range",
+        "posture", "ankles", "calves", "squats", "squat", "grip", "hang", "forearms", "towel", "wrists",
+        "sleep", "recovery", "rest", "discipline", "overload", "control", "breath", "barefoot",
+        "balance", "consistency", "shadowboxing", "negatives", "decline", "incline", "archer",
+        "focus", "plateau", "mirror", "protein", "water", "cold", "walk", "habit", "never", "years",
+        "stop", "clean", "repeat", "width", "taper", "slow", "tension", "strong", "iron", "still",
+    }
     text_cues = []
     if words:
-        chunk_words = []
+        min_gap = 6.2 if is_long else 4.8
+        last_cue_t = -min_gap
         for wi, w in enumerate(words):
-            clean = w["text"].strip()
-            if not clean:
-                continue
-            chunk_words.append(w)
-            char_len = sum(len(x["text"]) for x in chunk_words)
-            is_end = (wi == len(words) - 1)
-            pause_after = (words[wi + 1]["start"] - w["end"]) if not is_end else 1.0
-            if len(chunk_words) >= 4 or char_len >= 22 or pause_after >= 0.35 or is_end:
-                c_start = round(float(chunk_words[0]["start"]), 3)
-                next_start = float(words[wi + 1]["start"]) if not is_end else float(total_dur)
-                c_end = round(min(next_start, float(chunk_words[-1]["end"]) + 0.32), 3)
-                if c_end <= c_start:
-                    c_end = round(c_start + 0.4, 3)
-                phrase = " ".join(x["text"].strip(".,!?;:\"'") for x in chunk_words).lower().strip()
-                if phrase:
-                    text_cues.append({"start": c_start, "end": c_end, "text": phrase})
-                chunk_words = []
-        print(f"[cues] Built {len(text_cues)} exact WordBoundary lowercase Slackey phrases!")
+            clean = "".join(ch for ch in w["text"] if ch.isalnum()).lower()
+            if clean in IMPACT_WORDS and (w["start"] - last_cue_t) >= min_gap and w["start"] >= 0.9 and w["end"] <= total_dur - 1.0:
+                # Build natural 3-word window centered around the spoken impact word
+                i0 = max(0, wi - 1)
+                i1 = min(len(words), wi + 2)
+                slice_w = words[i0:i1]
+                # Keep short & punchy (max ~22 chars)
+                while len(slice_w) > 2 and sum(len(x["text"]) for x in slice_w) > 22:
+                    if slice_w[-1] is w:
+                        slice_w = slice_w[1:]
+                    else:
+                        slice_w = slice_w[:-1]
+                phrase = " ".join(x["text"].strip(".,!?;:\"'") for x in slice_w).lower().strip()
+                if not phrase:
+                    continue
+                c_start = round(float(slice_w[0]["start"]), 3)
+                c_end = round(min(total_dur - 0.35, float(slice_w[-1]["end"]) + 0.72), 3)
+                text_cues.append({
+                    "start": c_start,
+                    "end": c_end,
+                    "text": phrase,
+                    "accentWord": clean,
+                })
+                last_cue_t = w["start"]
+        print(f"[cues] Built {len(text_cues)} selective soft-fade red-accent Slackey phrases!")
 
     job = {
         "mode": "long" if is_long else "short",
