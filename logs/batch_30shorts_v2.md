@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (12/30 OK · 0 failed)
+# Batch Progress — `short_30s` (15/30 OK · 0 failed)
 - Started UTC: `2026-12-20T09:07:15Z`
-- Updated UTC: `2026-12-20T09:23:32Z`
+- Updated UTC: `2026-12-20T09:27:21Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/30` **Archer Push-Ups: Build One-Arm Strength at Home** (88.4s) — [Drive](https://drive.google.com/file/d/1jR1eVxZU9foR2krx5YGCCTFXeBoV5dMY/view?usp=drivesdk)
@@ -15,3 +15,6 @@
 - ✅ `10/30` **Jump Rope Footwork: 5 Minutes Beats 30 Minutes Jogging** (80.0s) — [Drive](https://drive.google.com/file/d/1oQd3TGgWtEN6VIZK2sCBgd9J2Po-Cnan/view?usp=drivesdk)
 - ✅ `11/30` **Hollow Body Rocks: Turn Static Abs Into Real Power** (71.3s) — [Drive](https://drive.google.com/file/d/1W4EJNlh89SK5kiwL2xNBHReUW-kJP7OV/view?usp=drivesdk)
 - ✅ `12/30` **Dead Bug Fix: Bulletproof Your Lower Spine** (80.1s) — [Drive](https://drive.google.com/file/d/1FXRdYAjnZEWaUSz_MRc-Bbe3A8sHN1x5/view?usp=drivesdk)
+- ✅ `13/30` **Side Plank Hold: Carve Sharp Oblique Armor** (74.5s) — [Drive](https://drive.google.com/file/d/16Ed6scD24TsW57dEk-evrGRABczFpZS8/view?usp=drivesdk)
+- ✅ `14/30` **Deep Bodyweight Squats: Fix Tight Ankles First** (79.6s) — [Drive](https://drive.google.com/file/d/1fr0fUuXCQg02RNBuMGzZhyrjg6onnXIs/view?usp=drivesdk)
+- ✅ `15/30` **Why Your Calves Stay Small No Matter What** (73.3s) — [Drive](https://drive.google.com/file/d/16Sky2AU0tDo542jhhn0k1uM5P3R4p2BC/view?usp=drivesdk)
