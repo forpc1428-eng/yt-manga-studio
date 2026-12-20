@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (18/30 OK · 0 failed)
+# Batch Progress — `short_30s` (21/30 OK · 0 failed)
 - Started UTC: `2026-12-20T09:07:15Z`
-- Updated UTC: `2026-12-20T09:31:19Z`
+- Updated UTC: `2026-12-20T09:35:34Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/30` **Archer Push-Ups: Build One-Arm Strength at Home** (88.4s) — [Drive](https://drive.google.com/file/d/1jR1eVxZU9foR2krx5YGCCTFXeBoV5dMY/view?usp=drivesdk)
@@ -21,3 +21,6 @@
 - ✅ `16/30` **Single-Leg Balance Test: Check Your Real Age** (77.9s) — [Drive](https://drive.google.com/file/d/19sdDErlfQ9viBUQFG07REGOhGxcwC3rg/view?usp=drivesdk)
 - ✅ `17/30` **Protein Timing Myth: What Actually Builds Muscle** (78.4s) — [Drive](https://drive.google.com/file/d/1AQ4EvxwK-_KMuq5YQmL-NCvDz0NEPumt/view?usp=drivesdk)
 - ✅ `18/30` **Why Dehydration Quietly Kills 20% of Your Reps** (80.6s) — [Drive](https://drive.google.com/file/d/1rOMQxlC9VVCCPYhZJ5_PsX6vQ8dY1ndX/view?usp=drivesdk)
+- ✅ `19/30` **Cold Shower Reality Check: Worth It or Hype** (87.3s) — [Drive](https://drive.google.com/file/d/1sW04ohywxYDKDvFsuWQsXkEYFhD1opHC/view?usp=drivesdk)
+- ✅ `20/30` **Why Doomscrolling Destroys Deep Work Focus** (77.4s) — [Drive](https://drive.google.com/file/d/1fImTZcRFocJfTCm5I51VmITcLClVBUpp/view?usp=drivesdk)
+- ✅ `21/30` **The 5-Minute Morning Walk Nobody Takes Seriously** (88.8s) — [Drive](https://drive.google.com/file/d/1Iedmn2Qf8Kv01weZ5U1Pgddv6i6JhYvw/view?usp=drivesdk)
