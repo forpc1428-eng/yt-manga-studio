@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (27/30 OK · 0 failed)
+# Batch Progress — `short_30s` (30/30 OK · 0 failed)
 - Started UTC: `2026-12-20T09:07:15Z`
-- Updated UTC: `2026-12-20T09:44:21Z`
+- Updated UTC: `2026-12-20T09:48:27Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/30` **Archer Push-Ups: Build One-Arm Strength at Home** (88.4s) — [Drive](https://drive.google.com/file/d/1jR1eVxZU9foR2krx5YGCCTFXeBoV5dMY/view?usp=drivesdk)
@@ -30,3 +30,6 @@
 - ✅ `25/30` **Rear Delt Fix: Why Front-Heavy Workouts Hurt** (93.3s) — [Drive](https://drive.google.com/file/d/1JtwVZ7h5jauPG5y5TfAoSJ61mYyEnkMx/view?usp=drivesdk)
 - ✅ `26/30` **Why Your Abs Disappear After One Big Meal** (96.8s) — [Drive](https://drive.google.com/file/d/1u9eAEvEXC26IwabsJ-dDleKk3S6yNzax/view?usp=drivesdk)
 - ✅ `27/30` **Wrist Warm-Up: Save Yourself From Nagging Pain** (86.6s) — [Drive](https://drive.google.com/file/d/1Yx0brsBT8wtWHuLX8lK1sp2jjWPX-gMt/view?usp=drivesdk)
+- ✅ `28/30` **Nasal Breathing: Calm Your Heart Rate Mid-Set** (90.9s) — [Drive](https://drive.google.com/file/d/16TS8Ot4f2JfCOlUojsHIGq5PAxXuB1qM/view?usp=drivesdk)
+- ✅ `29/30` **Stop Comparing Day 10 to Someone Else's Year 5** (83.9s) — [Drive](https://drive.google.com/file/d/1HIngVx_k53l8cnsdvD_zKg57B-B1afkZ/view?usp=drivesdk)
+- ✅ `30/30` **The Quiet Rule: Never Skip Two Days in a Row** (70.2s) — [Drive](https://drive.google.com/file/d/15BSTrHOE-U5fxpg-bZdtUeEueXsyOod5/view?usp=drivesdk)
