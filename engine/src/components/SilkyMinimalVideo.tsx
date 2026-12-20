@@ -42,6 +42,13 @@ export type SilkyScene = {
   circle?: { x: number; y: number; size: number };
 };
 
+export type VoiceCue = {
+  start: number;
+  end: number;
+  text: string;
+  accentWord?: string;
+};
+
 export type SilkyJob = {
   mode: 'short' | 'long';
   title: string;
@@ -51,6 +58,7 @@ export type SilkyJob = {
   gsOverlay?: string;
   hasRedArrow?: boolean;
   hasRedCircle?: boolean;
+  textCues?: VoiceCue[];
   style?: {
     bg_primary?: string;
     bg_glow?: string;
@@ -137,6 +145,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgPrimary, overflow: 'hidden' }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap');`}</style>
       {/* Exact deep royal-purple radial spotlight */}
       <AbsoluteFill
         style={{
@@ -152,13 +161,61 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </AbsoluteFill>
       ) : null}
 
+      {/* Exact millisecond voice-synced text cues (clean Anton/Oswald bold white + 1 crimson accent word, ZERO boxes/clutter) */}
+      {(() => {
+        const cues = job.textCues || [];
+        const activeCue = cues.find((c) => t >= c.start - 0.05 && t <= c.end + 0.15);
+        if (!activeCue) return null;
+        const cIn = interpolate(t, [activeCue.start - 0.05, activeCue.start + 0.14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const cOut = interpolate(t, [activeCue.end - 0.18, activeCue.end + 0.12], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const cOp = Math.min(cIn, cOut);
+        const cY = interpolate(cIn, [0, 1], [14, 0]);
+        const words = activeCue.text.trim().split(/\s+/);
+        const accentUpper = (activeCue.accentWord || words[words.length - 1] || '').toUpperCase();
+        return (
+          <div
+            style={{
+              position: 'absolute',
+              top: isV ? 96 : 42,
+              left: 56,
+              right: 56,
+              textAlign: 'center',
+              pointerEvents: 'none',
+              opacity: cOp,
+              transform: `translateY(${cY}px)`,
+              zIndex: 20,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: '"Anton", "Oswald", Impact, "Arial Black", sans-serif',
+                fontSize: isV ? 74 : 64,
+                letterSpacing: 3,
+                lineHeight: 1.0,
+                textTransform: 'uppercase',
+                textShadow: '0 8px 28px rgba(0,0,0,0.92), 0 2px 6px rgba(0,0,0,0.95)',
+              }}
+            >
+              {words.map((w, wi) => {
+                const isAcc = w.replace(/[^A-Za-z0-9°]/g, '').toUpperCase() === accentUpper.replace(/[^A-Za-z0-9°]/g, '');
+                return (
+                  <span key={wi} style={{ color: isAcc ? red : '#F8FAFC', marginRight: wi < words.length - 1 ? 16 : 0 }}>
+                    {w}
+                  </span>
+                );
+              })}
+            </span>
+          </div>
+        );
+      })()}
+
       {/* Main full-scale transparent chroma-keyed character */}
       <AbsoluteFill
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: isV ? '60px 36px' : '48px 120px',
+          padding: isV ? '150px 36px 50px' : '98px 120px 36px',
         }}
       >
         <div
@@ -270,6 +327,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </div>
       ) : null}
 
+      {/* Character shifted slightly lower only when top voice-synced text is active so head never touches text */}
       {/* Optional titles — OFF by default so output is pure ultra-minimal like Chest_Simplified_30s.mp4 */}
       {showTitles && beat.label ? (
         <div

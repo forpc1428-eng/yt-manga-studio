@@ -225,52 +225,74 @@ def main():
     words = asyncio.run(synth_vo(full_text, os.path.join(ROOT, "engine", "public", vo_rel), studio.get("voice", {}), args.mode))
     total_dur = round((words[-1]["end"] + 1.2) if words else 30.0, 3)
 
+    # Subdivide long chapters into continuous ~5s visual clips (40+ crisp images for 4-min videos!)
     is_long = args.mode.startswith("long")
     orientation = "horizontal" if is_long else "vertical"
     pub_assets_dir = os.path.join(ROOT, "engine", "public", "assets")
     img_hist = os.path.join(ROOT, "state", "image_history.json")
 
-    # Also ensure assets/audio/ has bg_beat.wav & soft_whoosh.wav (already in repo)
-    if args.mode == "short_30s" and len(script["scenes"]) < 6 and words:
-        # Automatically expand short 4-beat topics into 6-8 dynamic visual cuts matching Chest_Simplified_30s pacing!
-        expanded = []
-        extra_templates = ["mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
-        for i, sc in enumerate(script["scenes"]):
-            expanded.append(sc)
-            if len(sc.get("narration", "").split()) >= 18 and len(expanded) < 8:
-                parts = sc["narration"].split(". ")
-                if len(parts) >= 2:
-                    mid = len(parts) // 2
-                    sc["narration"] = ". ".join(parts[:mid]).strip() + "."
-                    expanded.append({
-                        "label": "", "sublabel": "", "accent": sc.get("accent", "green"),
-                        "template": extra_templates[(i + 2) % len(extra_templates)],
-                        "narration": ". ".join(parts[mid:]).strip(),
-                        "imagePrompt": sc.get("imagePrompt", ""),
-                    })
-        script["scenes"] = expanded
+    if words:
+        target_clip_sec = 5.2 if is_long else 4.8
+        # Build flat list of (word_obj, scene_meta) aligned 1:1 with script narration
+        meta_per_word = []
+        for s in script["scenes"]:
+            cnt = max(1, len(s.get("narration", "").split()))
+            for _ in range(cnt):
+                meta_per_word.append(s)
+        while len(meta_per_word) < len(words):
+            meta_per_word.append(script["scenes"][-1])
+
+        clips = []
+        c_start_idx = 0
+        for i in range(1, len(words)):
+            cur_dur = words[i]["end"] - words[c_start_idx]["start"]
+            # Prefer breaking right after a pause/sentence end once clip hits >= 4.0s
+            prev_end = words[i - 1]["end"]
+            pause = words[i]["start"] - prev_end
+            at_chapter_switch = (meta_per_word[i] is not meta_per_word[i - 1])
+            if (at_chapter_switch and cur_dur >= 3.2) or (cur_dur >= target_clip_sec and pause >= 0.12) or cur_dur >= target_clip_sec + 1.8:
+                slice_words = words[c_start_idx:i]
+                base_sc = meta_per_word[c_start_idx]
+                clips.append({
+                    "start": 0.0 if not clips else round(float(slice_words[0]["start"]), 3),
+                    "narration": " ".join(w["text"] for w in slice_words),
+                    "template": base_sc.get("template", "back_lats"),
+                    "label": base_sc.get("label", ""),
+                    "sublabel": base_sc.get("sublabel", ""),
+                    "accent": base_sc.get("accent", "white"),
+                    "imagePrompt": base_sc.get("imagePrompt", ""),
+                })
+                c_start_idx = i
+        # Final clip
+        tail_words = words[c_start_idx:]
+        if tail_words:
+            base_sc = meta_per_word[min(c_start_idx, len(meta_per_word) - 1)]
+            if clips and (total_dur - tail_words[0]["start"]) < 2.2:
+                clips[-1]["narration"] += " " + " ".join(w["text"] for w in tail_words)
+            else:
+                clips.append({
+                    "start": 0.0 if not clips else round(float(tail_words[0]["start"]), 3),
+                    "narration": " ".join(w["text"] for w in tail_words),
+                    "template": base_sc.get("template", "back_lats"),
+                    "label": base_sc.get("label", ""),
+                    "sublabel": base_sc.get("sublabel", ""),
+                    "accent": base_sc.get("accent", "white"),
+                    "imagePrompt": base_sc.get("imagePrompt", ""),
+                })
+        print(f"[clips] Built {len(clips)} continuous visual beats (~{round(total_dur / max(1, len(clips)), 1)}s/clip) for {args.mode}!")
+    else:
+        clips = [{"start": 0.0, **s} for s in script["scenes"]]
 
     # Strictly contiguous zero-gap, zero-overlap beat timeline (impossible for any frame to flash Scene 0!)
     scenes = []
-    cursor = 0
     used_char_keys = []
-    total_scenes = len(script["scenes"])
-    word_starts = []
-    for idx, sc in enumerate(script["scenes"]):
-        cnt = max(1, len(sc.get("narration", "").split()))
-        st = 0.0 if idx == 0 else float(words[min(cursor, len(words) - 1)]["start"])
-        if idx > 0 and st <= word_starts[-1] + 0.5:
-            st = round(word_starts[-1] + 2.0, 3)
-        word_starts.append(round(st, 3))
-        cursor = min(len(words), cursor + cnt)
-
-    # Ensure strictly monotonic boundaries within total_dur
+    total_scenes = len(clips)
+    word_starts = [round(c["start"], 3) for c in clips]
+    word_starts[0] = 0.0
     for i in range(1, len(word_starts)):
-        word_starts[i] = min(word_starts[i], round(total_dur - 1.5 * (len(word_starts) - i), 3))
-        if word_starts[i] <= word_starts[i - 1] + 0.5:
-            word_starts[i] = round(word_starts[i - 1] + 0.5, 3)
+        word_starts[i] = max(round(word_starts[i - 1] + 1.8, 3), min(word_starts[i], round(total_dur - 1.5 * (len(word_starts) - i), 3)))
 
-    for idx, sc in enumerate(script["scenes"]):
+    for idx, sc in enumerate(clips):
         start_t = word_starts[idx]
         end_t = total_dur if idx == total_scenes - 1 else word_starts[idx + 1]
         tpl = sc.get("template", "back_lats")
@@ -290,17 +312,6 @@ def main():
             "accent": sc.get("accent", "white"),
             "panel": visual["panel"],
         }
-        # Rare tasteful vibing text on only 1-2 key beats for Shorts (or chapter breaks for Longs)
-        if args.vibe_text:
-            custom_vibe = sc.get("vibe")
-            raw_lbl = (sc.get("label") or "").strip()
-            if is_long:
-                if raw_lbl:
-                    scene_obj["vibeText"] = raw_lbl.upper()[:22]
-            elif custom_vibe:
-                scene_obj["vibeText"] = str(custom_vibe).upper()[:18]
-            elif idx in (1, total_scenes - 1) and raw_lbl:
-                scene_obj["vibeText"] = raw_lbl[:16].upper()
         for opt_k in ("panelAlt", "panelHighlight", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
@@ -310,6 +321,38 @@ def main():
     for i in range(len(scenes) - 1):
         assert scenes[i]["end"] == scenes[i + 1]["start"], f"Beat gap/overlap at {i}: {scenes[i]['end']} != {scenes[i+1]['start']}"
 
+    # Extract rare, punchy, EXACT MILLISECOND WordBoundary-synced text cues (Anton bold white + 1 crimson word)
+    IMPACT_WORDS = {
+        "chest", "armor", "lats", "wings", "shoulders", "shoulder", "delts", "core", "abs", "plank",
+        "three", "seconds", "pause", "squeeze", "stretch", "elbows", "chin", "jab", "slip", "guard",
+        "posture", "sleep", "recovery", "discipline", "overload", "control", "breath", "barefoot",
+        "balance", "progression", "consistency", "shadowboxing", "negatives", "decline", "incline",
+        "hollow", "rigid", "focus", "plateau", "mirror", "clean", "repeat", "width", "taper",
+    }
+    text_cues = []
+    if args.vibe_text and words:
+        min_gap = 10.5 if is_long else 8.5
+        last_cue_t = -min_gap
+        for wi, w in enumerate(words):
+            clean = "".join(ch for ch in w["text"] if ch.isalnum()).lower()
+            if clean in IMPACT_WORDS and (w["start"] - last_cue_t) >= min_gap and w["start"] >= 1.2 and w["end"] <= total_dur - 1.2:
+                # Pair with adjacent word for a sharp 2-word punch when natural
+                if wi + 1 < len(words) and len(words[wi + 1]["text"]) <= 8 and words[wi + 1]["start"] - w["end"] < 0.25:
+                    nxt = "".join(ch for ch in words[wi + 1]["text"] if ch.isalnum() or ch == "-")
+                    cue_txt = f"{clean.upper()} {nxt.upper()}".strip()
+                    cue_end = max(w["end"] + 0.9, words[wi + 1]["end"] + 0.65)
+                else:
+                    cue_txt = clean.upper()
+                    cue_end = w["end"] + 1.15
+                text_cues.append({
+                    "start": round(w["start"], 3),
+                    "end": round(min(total_dur - 0.3, cue_end), 3),
+                    "text": cue_txt,
+                    "accentWord": clean.upper(),
+                })
+                last_cue_t = w["start"]
+        print(f"[cues] Synced {len(text_cues)} exact WordBoundary text cues!")
+
     job = {
         "mode": "long" if is_long else "short",
         "title": script["title"],
@@ -318,7 +361,8 @@ def main():
         "bgVideo": media["bg_video"],
         "gsOverlay": media["gs_overlay"],
         "hasRedArrow": media.get("has_red_arrow", False),
-        "hasRedCircle": media.get("has_red_circle", False),
+        "hasRedCircle": False,
+        "textCues": text_cues,
         "style": studio.get("style", {}),
         "video": studio.get("video", {}),
         "scenes": scenes,
