@@ -4,7 +4,7 @@
 
 ## 1. Strict Delivery Policy (DRIVE ONLY — ZERO YOUTUBE)
 - **NO YouTube uploads anywhere** in this repository (`generate-video.yml`, `cloud/autopilot.py`, `cloud/drive_uploader.py`).
-- Deliver finished MP4 + `_meta.json` **strictly** to Google Drive (`Manga_Studio_Outputs/Shorts/` & `Long_2K/`) + GitHub Actions Artifacts backup.
+- Deliver finished MP4 + `_meta.json` **strictly** to Google Drive (`Manga_Studio_Outputs/Shorts/` & `Long_2K/`), **auto-save every newly generated AI image PNG to `Manga_Studio_Outputs/Generated_Images/`**, + GitHub Actions Artifacts backup.
 - Never commit secrets (`token.json`, `client_secret.json`, `keys.json`, `.env`, PATs, API keys). Use GitHub Repository Secrets (`GEMINI_KEYS`, `GDRIVE_TOKEN_JSON`, optional `DRIVE_FOLDER_ID`, `GROQ_KEYS`, `OPENROUTER_KEYS`, `OPENAI_KEYS`).
 
 ## 2. Strict Visual Lock (`Chest_Simplified_30s.mp4` — High-Rule Parameters)

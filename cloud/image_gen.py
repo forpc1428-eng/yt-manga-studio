@@ -469,7 +469,20 @@ def generate_unique_panel(
         with open(history_path, "w", encoding="utf-8") as f:
             json.dump(hist, f, indent=2)
         print(f"[img] Fresh keyed PNG ({source}) -> {out_name}")
-        return {
+
+        # Auto-backup every newly generated AI PNG straight to Google Drive (Manga_Studio_Outputs/Generated_Images/)
+        drive_img_link = ""
+        if bool(assets_cfg.get("save_generated_images_to_drive", True)):
+            try:
+                from drive_uploader import backup_to_drive
+                img_res = backup_to_drive(out_abs, folder_name="Manga_Studio_Outputs", subfolder="Generated_Images", mime_type="image/png")
+                if isinstance(img_res, dict) and img_res.get("webViewLink"):
+                    drive_img_link = img_res["webViewLink"]
+                    print(f"[img] Backed up new AI image to Drive -> {drive_img_link}")
+            except Exception as exc:
+                print(f"[img] Drive image backup skipped safely: {exc}")
+
+        out_obj = {
             "panel": f"assets/{out_name}",
             "scale": 0.96,
             "zoomFrom": 1.0,
@@ -477,6 +490,9 @@ def generate_unique_panel(
             "yOffset": 24,
             "featherEdge": True,
         }
+        if drive_img_link:
+            out_obj["driveImageLink"] = drive_img_link
+        return out_obj
 
     if curated:
         print(f"[img] Scene {scene_idx}: Gemini quota/unavailable -> curated transparent manga pose: {curated['panel']}" + (f" <-> {curated['panelAlt']}" if curated.get("panelAlt") else ""))

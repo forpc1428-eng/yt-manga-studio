@@ -41,6 +41,8 @@
     "green_screen_similarity": 0.28,
     "green_screen_blend": 0.08,
     "generate_new_images": true,
+    "save_generated_images_to_drive": true,
+    "drive_images_subfolder": "Generated_Images",
     "free_image_fallback": false,
     "style_examples_dir": "assets/examples",
     "character_lock": "Ultra-crisp high-contrast monochrome black-and-white seinen manga ink illustration on a PURE SOLID BRIGHT GREEN (#00FF00) background. STRICT CHARACTER LOCK: (1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and flowing curls. (2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND deep solid pitch-black ink shadow across upper face (ZERO visible eyes). (3) Body: shirtless lean shredded athletic young man, sharp ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops). (4) Pants: PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over ankles (NOT joggers). (5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). Generous bright green margins on ALL 4 sides. ZERO text, ZERO watermarks."
