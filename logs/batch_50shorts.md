@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (15/50 OK · 0 failed)
+# Batch Progress — `short_30s` (18/50 OK · 0 failed)
 - Started UTC: `2026-12-20T07:36:58Z`
-- Updated UTC: `2026-12-20T07:56:21Z`
+- Updated UTC: `2026-12-20T08:00:07Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/50` **Why Your Push-Ups Only Work Your Shoulders** (93.8s) — [Drive](https://drive.google.com/file/d/1x3LvuYRrpalcvpje7WRW5iSvYVWH9Pj3/view?usp=drivesdk)
@@ -18,3 +18,6 @@
 - ✅ `13/50` **How to Slip a Straight Punch Without Stepping Back** (74.6s) — [Drive](https://drive.google.com/file/d/1Fk73Dt-067H8Mg0rIlyzoGkWVVPA8Ce8/view?usp=drivesdk)
 - ✅ `14/50` **The Stiff Jab Secret Nobody Teaches Beginners** (73.0s · text) — [Drive](https://drive.google.com/file/d/1LgoC2Eoicfss6fFhzLUWb-8ZuvI72nYz/view?usp=drivesdk)
 - ✅ `15/50` **Shadowboxing 3 Minutes a Day Changes Your Reflexes** (68.8s) — [Drive](https://drive.google.com/file/d/1rIgpuc_3hEUfN-EZZ_sp_NrD1VohW0RQ/view?usp=drivesdk)
+- ✅ `16/50` **Stop Doing 100 Crunches: Fix Your Core Brace** (75.2s · text) — [Drive](https://drive.google.com/file/d/1wyx1rnwyOiNsySkoojt8UrLUhzD-2LXH/view?usp=drivesdk)
+- ✅ `17/50` **The Rigid Plank Rule From Head to Heels** (71.7s) — [Drive](https://drive.google.com/file/d/1MoVBQFPBWw4DhU9OILM2b60phJXNeyP9/view?usp=drivesdk)
+- ✅ `18/50` **Why Lower Back Pain Hits During Core Work** (77.5s · text) — [Drive](https://drive.google.com/file/d/1t8pZBFQ09MLkytMhCcOSKEU7OvV9uwo3/view?usp=drivesdk)
