@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (24/30 OK · 0 failed)
+# Batch Progress — `short_30s` (27/30 OK · 0 failed)
 - Started UTC: `2026-12-20T09:07:15Z`
-- Updated UTC: `2026-12-20T09:39:43Z`
+- Updated UTC: `2026-12-20T09:44:21Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/30` **Archer Push-Ups: Build One-Arm Strength at Home** (88.4s) — [Drive](https://drive.google.com/file/d/1jR1eVxZU9foR2krx5YGCCTFXeBoV5dMY/view?usp=drivesdk)
@@ -27,3 +27,6 @@
 - ✅ `22/30` **Why Multitasking Makes You Weak at Everything** (78.8s) — [Drive](https://drive.google.com/file/d/1vN_IG6zYTl3qJQ6ucbvmhteax-OCMNCD/view?usp=drivesdk)
 - ✅ `23/30` **The 1% Rule: Beat Yesterday by One Millimeter** (75.4s) — [Drive](https://drive.google.com/file/d/14JhTtNDdpS-33GyZgpTek1MlUBHjjrJz/view?usp=drivesdk)
 - ✅ `24/30` **Scapular Push-Ups: The Secret Upper-Back Stabilizer** (93.5s) — [Drive](https://drive.google.com/file/d/1D14SrTOQg_6pecQUwWyMq8e_t1e6k1sR/view?usp=drivesdk)
+- ✅ `25/30` **Rear Delt Fix: Why Front-Heavy Workouts Hurt** (93.3s) — [Drive](https://drive.google.com/file/d/1JtwVZ7h5jauPG5y5TfAoSJ61mYyEnkMx/view?usp=drivesdk)
+- ✅ `26/30` **Why Your Abs Disappear After One Big Meal** (96.8s) — [Drive](https://drive.google.com/file/d/1u9eAEvEXC26IwabsJ-dDleKk3S6yNzax/view?usp=drivesdk)
+- ✅ `27/30` **Wrist Warm-Up: Save Yourself From Nagging Pain** (86.6s) — [Drive](https://drive.google.com/file/d/1Yx0brsBT8wtWHuLX8lK1sp2jjWPX-gMt/view?usp=drivesdk)
