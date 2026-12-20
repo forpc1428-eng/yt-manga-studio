@@ -145,7 +145,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
 
   return (
     <AbsoluteFill style={{ backgroundColor: bgPrimary, overflow: 'hidden' }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap');`}</style>
+      <style>{`@font-face { font-family: 'SlackeyLocal'; src: url('${staticFile('fonts/Slackey.ttf')}') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }`}</style>
       {/* Exact deep royal-purple radial spotlight */}
       <AbsoluteFill
         style={{
@@ -161,49 +161,40 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </AbsoluteFill>
       ) : null}
 
-      {/* Exact millisecond voice-synced text cues (clean Anton/Oswald bold white + 1 crimson accent word, ZERO boxes/clutter) */}
+      {/* Exact lowercase chunky white + thick black outline voice-synced text (matches user's Slackey screenshot 1:1!) */}
       {(() => {
         const cues = job.textCues || [];
-        const activeCue = cues.find((c) => t >= c.start - 0.05 && t <= c.end + 0.15);
+        const activeCue = cues.find((c) => t >= c.start && t < c.end);
         if (!activeCue) return null;
-        const cIn = interpolate(t, [activeCue.start - 0.05, activeCue.start + 0.14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-        const cOut = interpolate(t, [activeCue.end - 0.18, activeCue.end + 0.12], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-        const cOp = Math.min(cIn, cOut);
-        const cY = interpolate(cIn, [0, 1], [14, 0]);
-        const words = activeCue.text.trim().split(/\s+/);
-        const accentUpper = (activeCue.accentWord || words[words.length - 1] || '').toUpperCase();
+        const cIn = interpolate(t, [activeCue.start, activeCue.start + 0.08], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+        const popScale = interpolate(cIn, [0, 1], [0.92, 1.0]);
         return (
           <div
             style={{
               position: 'absolute',
-              top: isV ? 96 : 42,
-              left: 56,
-              right: 56,
+              top: isV ? 104 : 46,
+              left: 44,
+              right: 44,
               textAlign: 'center',
               pointerEvents: 'none',
-              opacity: cOp,
-              transform: `translateY(${cY}px)`,
+              transform: `scale(${popScale})`,
               zIndex: 20,
             }}
           >
             <span
               style={{
-                fontFamily: '"Anton", "Oswald", Impact, "Arial Black", sans-serif',
-                fontSize: isV ? 74 : 64,
-                letterSpacing: 3,
-                lineHeight: 1.0,
-                textTransform: 'uppercase',
-                textShadow: '0 8px 28px rgba(0,0,0,0.92), 0 2px 6px rgba(0,0,0,0.95)',
+                fontFamily: '"SlackeyLocal", "Slackey", Impact, sans-serif',
+                fontSize: isV ? 56 : 52,
+                letterSpacing: 1,
+                lineHeight: 1.15,
+                textTransform: 'lowercase',
+                color: '#FFFFFF',
+                WebkitTextStroke: isV ? '12px #000000' : '10px #000000',
+                paintOrder: 'stroke fill',
+                filter: 'drop-shadow(0 6px 0 rgba(0,0,0,0.85))',
               }}
             >
-              {words.map((w, wi) => {
-                const isAcc = w.replace(/[^A-Za-z0-9°]/g, '').toUpperCase() === accentUpper.replace(/[^A-Za-z0-9°]/g, '');
-                return (
-                  <span key={wi} style={{ color: isAcc ? red : '#F8FAFC', marginRight: wi < words.length - 1 ? 16 : 0 }}>
-                    {w}
-                  </span>
-                );
-              })}
+              {activeCue.text.toLowerCase()}
             </span>
           </div>
         );

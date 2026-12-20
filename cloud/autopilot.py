@@ -321,37 +321,29 @@ def main():
     for i in range(len(scenes) - 1):
         assert scenes[i]["end"] == scenes[i + 1]["start"], f"Beat gap/overlap at {i}: {scenes[i]['end']} != {scenes[i+1]['start']}"
 
-    # Extract rare, punchy, EXACT MILLISECOND WordBoundary-synced text cues (Anton bold white + 1 crimson word)
-    IMPACT_WORDS = {
-        "chest", "armor", "lats", "wings", "shoulders", "shoulder", "delts", "core", "abs", "plank",
-        "three", "seconds", "pause", "squeeze", "stretch", "elbows", "chin", "jab", "slip", "guard",
-        "posture", "sleep", "recovery", "discipline", "overload", "control", "breath", "barefoot",
-        "balance", "progression", "consistency", "shadowboxing", "negatives", "decline", "incline",
-        "hollow", "rigid", "focus", "plateau", "mirror", "clean", "repeat", "width", "taper",
-    }
+    # Exact millisecond Edge-TTS WordBoundary rolling 3-4 word lowercase captions (1:1 match to Slackey screenshot!)
     text_cues = []
-    if args.vibe_text and words:
-        min_gap = 10.5 if is_long else 8.5
-        last_cue_t = -min_gap
+    if words:
+        chunk_words = []
         for wi, w in enumerate(words):
-            clean = "".join(ch for ch in w["text"] if ch.isalnum()).lower()
-            if clean in IMPACT_WORDS and (w["start"] - last_cue_t) >= min_gap and w["start"] >= 1.2 and w["end"] <= total_dur - 1.2:
-                # Pair with adjacent word for a sharp 2-word punch when natural
-                if wi + 1 < len(words) and len(words[wi + 1]["text"]) <= 8 and words[wi + 1]["start"] - w["end"] < 0.25:
-                    nxt = "".join(ch for ch in words[wi + 1]["text"] if ch.isalnum() or ch == "-")
-                    cue_txt = f"{clean.upper()} {nxt.upper()}".strip()
-                    cue_end = max(w["end"] + 0.9, words[wi + 1]["end"] + 0.65)
-                else:
-                    cue_txt = clean.upper()
-                    cue_end = w["end"] + 1.15
-                text_cues.append({
-                    "start": round(w["start"], 3),
-                    "end": round(min(total_dur - 0.3, cue_end), 3),
-                    "text": cue_txt,
-                    "accentWord": clean.upper(),
-                })
-                last_cue_t = w["start"]
-        print(f"[cues] Synced {len(text_cues)} exact WordBoundary text cues!")
+            clean = w["text"].strip()
+            if not clean:
+                continue
+            chunk_words.append(w)
+            char_len = sum(len(x["text"]) for x in chunk_words)
+            is_end = (wi == len(words) - 1)
+            pause_after = (words[wi + 1]["start"] - w["end"]) if not is_end else 1.0
+            if len(chunk_words) >= 4 or char_len >= 22 or pause_after >= 0.35 or is_end:
+                c_start = round(float(chunk_words[0]["start"]), 3)
+                next_start = float(words[wi + 1]["start"]) if not is_end else float(total_dur)
+                c_end = round(min(next_start, float(chunk_words[-1]["end"]) + 0.32), 3)
+                if c_end <= c_start:
+                    c_end = round(c_start + 0.4, 3)
+                phrase = " ".join(x["text"].strip(".,!?;:\"'") for x in chunk_words).lower().strip()
+                if phrase:
+                    text_cues.append({"start": c_start, "end": c_end, "text": phrase})
+                chunk_words = []
+        print(f"[cues] Built {len(text_cues)} exact WordBoundary lowercase Slackey phrases!")
 
     job = {
         "mode": "long" if is_long else "short",

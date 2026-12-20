@@ -50,6 +50,15 @@ def prepare_public_assets(root: str, studio: dict) -> dict:
             if fname.lower().endswith((".wav", ".mp3", ".m4a")):
                 shutil.copy2(os.path.join(src_audio, fname), os.path.join(pub_audio, fname))
 
+    # 1b. Bundled fonts (Slackey.ttf -> exact chunky black-outlined lowercase caption match)
+    src_fonts = os.path.join(root, "assets", "fonts")
+    pub_fonts = os.path.join(pub, "fonts")
+    if os.path.isdir(src_fonts):
+        os.makedirs(pub_fonts, exist_ok=True)
+        for fname in os.listdir(src_fonts):
+            if fname.lower().endswith((".ttf", ".otf", ".woff2")):
+                shutil.copy2(os.path.join(src_fonts, fname), os.path.join(pub_fonts, fname))
+
     # 2. Templates (SVG defaults)
     tpl_dir = os.path.join(root, "assets", "templates")
     panel_dir = os.path.join(root, "assets", "panels")
