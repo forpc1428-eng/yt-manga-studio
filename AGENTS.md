@@ -24,18 +24,19 @@ Read `config/studio.json -> strict_visual_lock` before generating or editing ANY
   5. **Feet:** **100% barefoot** (zero shoes, zero socks).
   6. **Ink:** High-contrast monochrome black-and-white ink crosshatching on pure `#00FF00` green screen (cleanly chroma-keyed & despilled).
 - **Hard Bans (NEVER DO):**
-  - ❌ **NO text / titles / captions / subtitles** on screen (`show_minimal_titles: false`, `show_captions: false`)
+  - ❌ **NO floating red dashed circles (`red_circle.png` PERMANENTLY BANNED!)**
+  - ❌ **NO blurry red screen blotches / fake glowing blobs** (`allow_red_screen_spots: false`)
   - ❌ **NO stick-figure SVGs** (`allow_stick_svg_fallback: false`)
   - ❌ **NO Pollinations / off-style random generators** (`free_image_fallback: false`)
-  - ❌ **NO red screen blotches / fake glowing blobs** (`allow_red_screen_spots: false`)
   - ❌ **NO white border boxes / frames / watermarks / emojis**
   - ❌ **NO camera wobble / shake / harsh click-click SFX**
 - **Exact Composition & Motion (`engine/src/components/SilkyMinimalVideo.tsx`):**
   - Background: `radial-gradient(circle at 50% 48%, rgba(74, 16, 128, 0.85) 0%, rgba(28, 4, 50, 0.94) 48%, #05000C 86%)`
   - Character scale: `88–98%` width, `maxHeight: 86%`, `drop-shadow(0 28px 60px rgba(0,0,0,0.65))`, bottom edge feather on standing shots
+  - **Anatomical Crimson Muscle Highlight (REQUIRED for muscle-focused videos):** generate paired `base.png` + `base_red.png` filling **STRICTLY** inside the exact target muscle outline (pecs, lats, delts, abs, triceps) in crisp `#DC143C` watercolor while preserving ALL black ink crosshatching lines underneath. Pulse smoothly via `opacity: 0.14 + 0.80 * (0.5 + 0.5 * Math.sin(t * 2.55))`.
   - Motion: `spring(damping:16, stiffness:210)` + slow zoom (`1.0 → 1.07`) + gentle breathing `floatY` (`sin(t * 2.1) * 7`) + **real aligned moving rep pairs** (`panel ↔ panelAlt`)
-  - Pacing: **6–8 dynamic visual beats** per 30–40s Short (~3–5s per beat)
-  - Visual cues: **only** hand-inked `elements/red_circle.png` (rotating dashed ring) and `elements/red_arrow.png` (bobbing directional arrow)
+  - Pacing & Length: **7–9 dynamic visual beats/frames** per Short (`3–4.5s` each), **duration `32–42s`** (`~85–105 words` unique script, NEVER under 30s!)
+  - Visual cues: **only** hand-inked `elements/red_arrow.png` (bobbing directional arrow) + anatomical `*_red.png` muscle highlight. Rare 1–3 word vibing `vibeText` allowed on select beats only.
   - Audio: Edge-TTS voiceover (`1.0`) + `bg_beat.wav` (`0.18`) + gentle `soft_whoosh.wav` (`0.16`)
 - **Output Specs:** `1080×1920` (Shorts, 30–40s) / `2560×1440` Lanczos 2K (Longs), `30 fps`, H.264/AAC, `crf: 16`.
 

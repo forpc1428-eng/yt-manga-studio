@@ -301,7 +301,7 @@ def main():
                 scene_obj["vibeText"] = str(custom_vibe).upper()[:18]
             elif idx in (1, total_scenes - 1) and raw_lbl:
                 scene_obj["vibeText"] = raw_lbl[:16].upper()
-        for opt_k in ("panelAlt", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "circle"):
+        for opt_k in ("panelAlt", "panelHighlight", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
         scenes.append(scene_obj)

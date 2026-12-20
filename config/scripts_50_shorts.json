@@ -1,4 +1,17 @@
 {
+  "V-Taper Shoulders & Lats: Build Wide Armor": {
+    "vibe": [null, "WIDE FRAME", null, "CAPPED DELTS", null, "WING LOCK", null, "V-TAPER"],
+    "scenes": [
+      {"template": "back_lats", "narration": "Most guys chase chest size for months and still look narrow from behind because their lat wings never wake up."},
+      {"template": "delts_front", "narration": "Real width comes from pairing wide flared lats directly against sharp rounded shoulder caps above a tight waist."},
+      {"template": "coach", "narration": "Stop shrugging your ears upward during pulls and presses — that steals tension away from both target muscles."},
+      {"template": "back_lats", "narration": "Before bending an elbow, depress your shoulder blades smoothly down and feel those outer wings lock hard."},
+      {"template": "delts_front", "narration": "On shoulder work, lift calmly in a slight forward plane rather than flaring straight behind your spine."},
+      {"template": "core", "narration": "Keep your ribs tucked downward and core armored tight so the silhouette tapers sharply from shoulders down to hips."},
+      {"template": "pushup_side", "narration": "Control every lowering phase for three full silent seconds so joints stay safe while real muscle density builds."},
+      {"template": "back_lats", "narration": "Wide lats. Capped delts. Tight waist. Stack that simple formula calmly every week."}
+    ]
+  },
   "Why Your Push-Ups Only Work Your Shoulders": {
     "vibe": [null, "FLARE KILL", null, "45° LOCK", null, "ARMOR"],
     "scenes": [

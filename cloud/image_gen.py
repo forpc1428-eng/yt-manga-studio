@@ -195,7 +195,6 @@ CHAR_LIBRARY_BEATS = {
         "panelAlt": "char_pack/muscular_chest.png",
         "midSwap": True,
         "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 40, "featherEdge": True,
-        "circle": {"x": 42, "y": 47, "size": 280},
     },
     "mirror": {
         "panel": "char_pack/dream_mirror.png",
@@ -241,6 +240,7 @@ CHAR_LIBRARY_BEATS = {
     },
     "hero": {
         "panel": "char_pack/muscular_chest.png",
+        "panelHighlight": "char_pack/muscular_chest_red.png",
         "scale": 0.98, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 30, "featherEdge": True,
     },
     "hero_full": {
@@ -260,8 +260,19 @@ CHAR_LIBRARY_BEATS = {
         "panel": "char_pack/recovery_hourglass.png",
         "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20, "featherEdge": True,
     },
+    "back_lats": {
+        "panel": "char_pack/back_lats.png",
+        "panelHighlight": "char_pack/back_lats_red.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 18, "featherEdge": True,
+    },
+    "delts_front": {
+        "panel": "char_pack/delts_front.png",
+        "panelHighlight": "char_pack/delts_front_red.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 18, "featherEdge": True,
+    },
     "core": {
         "panel": "char_pack/flex_core.png",
+        "panelHighlight": "char_pack/flex_core_red.png",
         "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 25, "featherEdge": True,
     },
     "fatigue": {
@@ -277,7 +288,6 @@ CHAR_LIBRARY_BEATS = {
         "panelAlt": "char_pack/boxing_slip.png",
         "repSec": 1.6,
         "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 18, "featherEdge": True,
-        "circle": {"x": 45, "y": 28, "size": 210},
     },
     "boxing_jab": {
         "panel": "char_pack/boxing_jab.png",
@@ -342,6 +352,10 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
         candidates = ["mirror", "mirror_alt", "skinny_front", "day1", "fatigue"]
     elif any(k in text for k in ("stop", "wrong", "mistake", "ruin", "never", "trap", "burn", "pain", "flare")):
         candidates = ["coach", "point", "reasoning", "day1", "fatigue"]
+    elif any(k in text for k in ("lat", "wing", "v-taper", "vtaper", "back width", "rear", "dead hang", "pull-up", "pullup")):
+        candidates = ["back_lats", "incline", "cable", "hero_full"]
+    elif any(k in text for k in ("delt", "shoulder cap", "broad", "lateral", "wide frame", "capped")):
+        candidates = ["delts_front", "hero_front", "incline", "coach"]
     elif any(k in text for k in ("incline", "upper", "dumbbell", "bench", "shelf", "table", "row", "pull")):
         candidates = ["incline", "cable", "decline", "pushup_side"]
     elif any(k in text for k in ("cable", "fly", "squeeze", "center", "inner", "contract", "pause", "pinch")):
@@ -377,8 +391,16 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
 
     used_keys.append(chosen_key)
     spec = dict(CHAR_LIBRARY_BEATS[chosen_key])
+    spec.pop("circle", None)  # Red dashed circle permanently banned!
     if spec.get("panelAlt") and spec["panelAlt"] not in available:
         spec.pop("panelAlt", None)
+    if spec.get("panelHighlight") and spec["panelHighlight"] not in available:
+        spec.pop("panelHighlight", None)
+    # Auto-attach *_red.png anatomical highlight if present in character_pack
+    if not spec.get("panelHighlight"):
+        auto_red = spec["panel"].replace(".png", "_red.png")
+        if auto_red in available:
+            spec["panelHighlight"] = auto_red
     return spec
 
 

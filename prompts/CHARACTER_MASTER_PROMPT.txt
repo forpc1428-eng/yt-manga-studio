@@ -113,6 +113,25 @@ Move ONLY the target joints smoothly into the END / CONTRACTED POSITION of
 [POSE_NAME]. Pure flat #00FF00 green background. ZERO text, ZERO sweat.
 
 --------------------------------------------------------------------------------
+3B. COPY-PASTE PROMPT — ANATOMICAL CRIMSON MUSCLE HIGHLIGHT (SLOW FLICKER PAIR)
+--------------------------------------------------------------------------------
+Attach the clean monochrome pose (base.png) as reference:
+
+Keep EVERY single pixel of the character, pose, curly white-grey hair, solid
+black shadowed eyes, dry matte skin, ink crosshatching lines, pure pitch-black
+bootcut track pants, framing, and PURE SOLID #00FF00 green background 100%
+IDENTICAL to the attached image.
+
+ONLY ONE CHANGE:
+Fill ONLY the exact anatomical [TARGET_MUSCLE — e.g., left & right pectoral
+muscles / latissimus dorsi wings / rounded deltoid caps / 6-pack rectus
+abdominis / triceps] STRICTLY inside its black ink outlines with a rich, crisp,
+hand-inked crimson red (#DC143C) manga watercolor tint so ALL original black ink
+crosshatching lines remain 100% sharp and visible right through the red tint.
+ZERO bleed outside that muscle, ZERO red circle, ZERO blurry glow blob, ZERO
+text, pure #00FF00 green background. Save as `<pose_name>_red.png`.
+
+--------------------------------------------------------------------------------
 4. COPY-PASTE PROMPT — HAND-INKED ELEMENTS & PROPS (#00FF00 GREEN SCREEN)
 --------------------------------------------------------------------------------
 Single isolated hand-inked minimalist vector-style graphic element on a PURE

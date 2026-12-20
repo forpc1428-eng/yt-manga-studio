@@ -67,9 +67,11 @@
       "framing": "88-98% width, maxHeight 86%, drop-shadow(0 28px 60px rgba(0,0,0,0.65)), bottom edge feather on standing shots"
     },
     "animation_rules": {
-      "target_beats_per_30s": 6,
-      "min_beats_per_30s": 6,
-      "max_beats_per_30s": 8,
+      "target_beats_per_30s": 8,
+      "min_beats_per_30s": 7,
+      "max_beats_per_30s": 10,
+      "min_short_duration_sec": 32,
+      "target_short_duration_sec": [32, 42],
       "spring_damping": 16,
       "spring_stiffness": 210,
       "zoom_range": [1.0, 1.07],
@@ -80,7 +82,11 @@
     },
     "overlay_rules": {
       "use_red_arrow_png_only": true,
-      "use_red_circle_png_only": true,
+      "use_red_circle_png_only": false,
+      "allow_red_circle": false,
+      "use_anatomical_muscle_highlight": true,
+      "muscle_highlight_color": "#DC143C",
+      "muscle_highlight_flicker": "smooth sine 0.14 <-> 0.94 inside exact black-ink muscle outline ONLY (base + *_red.png pair)",
       "allow_red_screen_spots": false,
       "allow_emojis_or_badges": false
     },

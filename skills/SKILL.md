@@ -14,8 +14,9 @@ Read [`AGENTS.md`](../AGENTS.md) and `config/studio.json -> strict_visual_lock` 
    - `assets/examples/` (`ref_01_hero.jpg`, `ref_02_pushup.jpg` attached via `inlineData` for every Gemini Image edit)
 2. **Never** generate photorealistic photos, colored anime, random anime girls, stick-figure SVGs, or Pollinations Flux fallbacks.
 3. **Character Lock:** Extra curly/wavy white-grey hair hiding both eyes in solid black shadow (zero visible eyes), clean dry matte skin (zero sweat), pure pitch-black bootcut track pants (never joggers), 100% barefoot, monochrome ink crosshatching on `#00FF00` green screen.
-4. **Zero text/captions/badges/red screen spots/click-click SFX/camera wobble.**
-5. **Exact framing & background:** `radial-gradient(circle at 50% 48%, rgba(74, 16, 128, 0.85) 0%, rgba(28, 4, 50, 0.94) 48%, #05000C 86%)`, character `88–98%` width, `maxHeight: 86%`, `drop-shadow(0 28px 60px rgba(0,0,0,0.65))`, bottom feather on standing shots, `6–8` dynamic beats per 30–40s Short, `red_circle.png` & `red_arrow.png` cues only.
+4. **NO `red_circle.png`**, NO blurry red screen spots, NO click-click SFX, NO camera wobble, NO spammy captions (rare 1–3 word vibing `vibeText` OK on select beats).
+5. **Anatomical Muscle Highlight (REQUIRED):** For muscle-focused clips, pair `base.png` + `base_red.png` filling **strictly** inside the exact black-ink muscle outline in `#DC143C` watercolor (all black crosshatching crisp underneath) with slow smooth sine flicker (`0.14 ↔ 0.94`).
+6. **Pacing & Framing:** `7–9` dynamic visual beats per Short, **`32–42s` duration** (never under 30s), royal-purple radial spotlight, `88–98%` width, `drop-shadow(0 28px 60px rgba(0,0,0,0.65))`, `elements/red_arrow.png` cues only.
 6. **Audio:** Edge-TTS voiceover (`1.0`) + `bg_beat.wav` (`0.18`) + `soft_whoosh.wav` (`0.16`).
 
 ## Delivery & Privacy Rules

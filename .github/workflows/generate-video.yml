@@ -77,7 +77,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p logs
-          ARGS=(--mode "${INPUT_MODE}")
+          ARGS=(--mode "${INPUT_MODE}" --vibe-text)
           if [ -n "${INPUT_TOPIC}" ]; then
             ARGS+=(--topic "${INPUT_TOPIC}")
           fi

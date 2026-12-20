@@ -30,6 +30,7 @@ export type SilkyScene = {
   accent?: 'white' | 'red' | 'green';
   panel: string;
   panelAlt?: string;
+  panelHighlight?: string; // exact pixel-aligned anatomical crimson muscle version (slow sine flicker!)
   repSec?: number;
   midSwap?: boolean;
   scale?: number;
@@ -160,16 +161,17 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
           padding: isV ? '60px 36px' : '48px 120px',
         }}
       >
-        <Img
-          src={staticFile(activePanel)}
+        <div
           style={{
+            position: 'relative',
             width: isV ? `${(beat.scale ?? 0.95) * 100}%` : undefined,
             height: isV ? undefined : '88%',
             maxHeight: isV ? '86%' : '90%',
             maxWidth: '100%',
-            objectFit: 'contain',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
             transform: `translateY(${(beat.yOffset ?? 24) + floatY}px) scale(${zoom * (0.975 + 0.025 * enter)})`,
-            opacity: 1,
             filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
             WebkitMaskImage: beat.featherEdge
               ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
@@ -178,31 +180,37 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
               ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
               : undefined,
           }}
-        />
-      </AbsoluteFill>
-
-      {/* Hand-inked rotating red dashed circle (only on key focus beats) */}
-      {beat.circle && job.hasRedCircle !== false ? (
-        <div
-          style={{
-            position: 'absolute',
-            left: `${beat.circle.x}%`,
-            top: `${beat.circle.y}%`,
-            width: beat.circle.size,
-            height: beat.circle.size,
-            transform: `translate(-50%, -50%) rotate(${(frame * 0.9) % 360}deg) scale(${0.86 + 0.14 * enter})`,
-            opacity: 0.94,
-            pointerEvents: 'none',
-          }}
         >
           <Img
-            src={staticFile('elements/red_circle.png')}
-            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            src={staticFile(activePanel)}
+            style={{
+              width: isV ? '100%' : undefined,
+              height: isV ? undefined : '100%',
+              maxHeight: '100%',
+              maxWidth: '100%',
+              objectFit: 'contain',
+              display: 'block',
+            }}
           />
+          {/* Exact anatomical crimson muscle highlight slowly flickering/breathing (NO blurry blobs, NO red circles!) */}
+          {beat.panelHighlight && !showAlt ? (
+            <Img
+              src={staticFile(beat.panelHighlight)}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                opacity: 0.14 + 0.80 * (0.5 + 0.5 * Math.sin((frame / fps) * 2.55)),
+                pointerEvents: 'none',
+              }}
+            />
+          ) : null}
         </div>
-      ) : null}
+      </AbsoluteFill>
 
-      {/* Hand-inked bobbing red directional arrows */}
+      {/* Hand-inked bobbing red directional arrows (red_circle.png PERMANENTLY BANNED!) */}
       {job.hasRedArrow !== false &&
         beat.arrows?.map((a, idx) => {
           const bob = a.bob ? Math.sin((frame / fps) * 6.5 + idx * Math.PI) * 16 : 0;
