@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (6/30 OK · 0 failed)
+# Batch Progress — `short_30s` (9/30 OK · 0 failed)
 - Started UTC: `2026-12-20T09:07:15Z`
-- Updated UTC: `2026-12-20T09:15:40Z`
+- Updated UTC: `2026-12-20T09:19:39Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/30` **Archer Push-Ups: Build One-Arm Strength at Home** (88.4s) — [Drive](https://drive.google.com/file/d/1jR1eVxZU9foR2krx5YGCCTFXeBoV5dMY/view?usp=drivesdk)
@@ -9,3 +9,6 @@
 - ✅ `04/30` **Towel Pull-Ups: Build Thick Forearms Without Dumbbells** (81.3s) — [Drive](https://drive.google.com/file/d/1Q0qS0nkM138dwOM94cDMpbi2VKSimimy/view?usp=drivesdk)
 - ✅ `05/30` **Pike Push-Ups: Vertical Pressing With Zero Weights** (83.0s) — [Drive](https://drive.google.com/file/d/1WeuekNX9M4vZaIE7giKn9lio9LvmraOs/view?usp=drivesdk)
 - ✅ `06/30` **How to Stop Your Elbows From Clicking on Push-Ups** (95.0s) — [Drive](https://drive.google.com/file/d/1vSWP_vad0gs_bahhN7p7H_1w1uFN4E7p/view?usp=drivesdk)
+- ✅ `07/30` **The Lead Uppercut Rule Most Fighters Miss** (83.3s) — [Drive](https://drive.google.com/file/d/1jGf12NfJrVWeLk3zsweyDJztO5ewTIk8/view?usp=drivesdk)
+- ✅ `08/30` **Why Your Rear Cross Feels Slow and Weak** (76.9s) — [Drive](https://drive.google.com/file/d/149iGXRvztCuMpNt8t9rlBdf7WTKchHg0/view?usp=drivesdk)
+- ✅ `09/30` **Check Hook Basics: Punish Aggressive Pressure** (77.7s) — [Drive](https://drive.google.com/file/d/1UugG3tPor4xiz7-U2Xf5fSeIjBT4El-9/view?usp=drivesdk)
