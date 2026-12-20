@@ -339,6 +339,9 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
     text = f"{scene.get('template', '')} {scene.get('imagePrompt', '')} {scene.get('narration', '')} {scene.get('label', '')}".lower()
 
     candidates = []
+    tpl_exact = (scene.get("template") or "").strip().lower()
+    if tpl_exact in CHAR_LIBRARY_BEATS:
+        candidates.append(tpl_exact)
     if scene_idx == 0:
         if any(k in text for k in ("box", "jab", "punch", "guard", "slip", "reflex")):
             candidates = ["boxing_guard", "boxing_jab", "hero"]
