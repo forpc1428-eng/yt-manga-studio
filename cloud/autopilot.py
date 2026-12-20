@@ -104,27 +104,32 @@ def fallback_script(topic: dict, mode: str) -> dict:
 
 def build_script(topic: dict, mode: str, studio: dict) -> dict:
     # 1. Guaranteed 100% unique curated scripts first (ZERO repeats, ZERO rate-limit fallback!)
-    lib_path = "config/scripts_10_longs.json" if mode.startswith("long") else "config/scripts_50_shorts.json"
-    lib = load_json(lib_path, {})
-    exact = lib.get(topic["title"])
-    if exact and isinstance(exact.get("scenes"), list) and len(exact["scenes"]) >= 3:
-        vibes = exact.get("vibe") or []
-        print(f"[script] Loaded unique curated script from {lib_path} ({len(exact['scenes'])} scenes).")
-        return {
-            "title": topic["title"],
-            "scenes": [
-                {
-                    "label": s.get("label", ""),
-                    "sublabel": s.get("sublabel", ""),
-                    "vibe": vibes[i] if i < len(vibes) else None,
-                    "accent": s.get("accent", "white"),
-                    "template": s.get("template", "back_lats"),
-                    "imagePrompt": s.get("imagePrompt", ""),
-                    "narration": s.get("narration", ""),
-                }
-                for i, s in enumerate(exact["scenes"])
-            ],
-        }
+    lib_paths = (
+        ["config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
+        if mode.startswith("long")
+        else ["config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
+    )
+    for lib_path in lib_paths:
+        lib = load_json(lib_path, {})
+        exact = lib.get(topic["title"])
+        if exact and isinstance(exact.get("scenes"), list) and len(exact["scenes"]) >= 3:
+            vibes = exact.get("vibe") or []
+            print(f"[script] Loaded unique curated script from {lib_path} ({len(exact['scenes'])} scenes).")
+            return {
+                "title": topic["title"],
+                "scenes": [
+                    {
+                        "label": s.get("label", ""),
+                        "sublabel": s.get("sublabel", ""),
+                        "vibe": vibes[i] if i < len(vibes) else None,
+                        "accent": s.get("accent", "white"),
+                        "template": s.get("template", "back_lats"),
+                        "imagePrompt": s.get("imagePrompt", ""),
+                        "narration": s.get("narration", ""),
+                    }
+                    for i, s in enumerate(exact["scenes"])
+                ],
+            }
 
     if isinstance(topic.get("scenes"), list) and len(topic["scenes"]) >= 3 and mode != "long_4min_2k":
         return {

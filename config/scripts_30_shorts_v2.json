@@ -1,0 +1,302 @@
+{
+  "Archer Push-Ups: Build One-Arm Strength at Home": {
+    "scenes": [
+      {"template": "pushup_front", "narration": "Once regular push-ups feel easy, jumping straight to one-arm attempts wrecks your balance and shoulders."},
+      {"template": "coach", "narration": "Archer push-ups bridge that gap cleanly by shifting heavy load onto one side while the opposite arm stabilizes."},
+      {"template": "decline", "narration": "Set your hands wide, bend one elbow tightly tucked at forty-five degrees, and slide your chest straight toward that palm."},
+      {"template": "muscular_chest", "narration": "Keep the assisting arm locked almost straight so the working pectoral carries seventy percent of your bodyweight."},
+      {"template": "pushup_side", "narration": "Lower over three slow seconds, freeze motionless at the bottom, and drive back to center smoothly."},
+      {"template": "hero_full", "narration": "Alternate sides calmly and build serious single-arm armor with zero equipment."}
+    ]
+  },
+  "Pseudo Planche Lean: Unlock Freak Shoulder Caps": {
+    "scenes": [
+      {"template": "delts_front", "narration": "Gymnasts develop massive rounded shoulder caps using one brutal lean most lifters never try."},
+      {"template": "pushup_front", "narration": "Turn your fingertips slightly outward on the floor and push your entire shoulders far ahead of your wrists."},
+      {"template": "pushup_side", "narration": "Keep elbows locked completely straight while protracting your upper back tall toward the ceiling."},
+      {"template": "core", "narration": "Tuck your tailbone under hard so your hips stay frozen in a steel horizontal line."},
+      {"template": "fatigue", "narration": "Ten honest leaning seconds torch front deltoids harder than fifty lazy shoulder presses."},
+      {"template": "delts_front", "narration": "Master the lean gradually and watch your shoulder width explode."}
+    ]
+  },
+  "Grip Strength Secret: Dead Hang 60 Seconds Daily": {
+    "scenes": [
+      {"template": "back_lats", "narration": "A weak grip cuts every back workout short long before your lats actually reach real fatigue."},
+      {"template": "day1", "narration": "The instant your fingers peel open, heavy pulling strength vanishes into thin air."},
+      {"template": "hero_front", "narration": "Simply hang motionless from any overhead bar for sixty accumulated seconds every single day."},
+      {"template": "reasoning", "narration": "Wrap all four fingers deep over the bar and clamp the thumb locked firmly underneath."},
+      {"template": "recovery", "narration": "Decompress your spine, open tight shoulders, and forge iron forearms at the exact same time."},
+      {"template": "back_lats", "narration": "Iron hands unlock every serious upper-body lift."}
+    ]
+  },
+  "Towel Pull-Ups: Build Thick Forearms Without Dumbbells": {
+    "scenes": [
+      {"template": "coach", "narration": "Slick steel bars let lazy hands rest halfway through every set of pulls."},
+      {"template": "back_lats", "narration": "Drape two thick folded towels over the bar and grip the loose fabric tightly instead."},
+      {"template": "incline", "narration": "Crushing cloth recruits every tiny flexor muscle across your wrists, fingers, and thick upper forearms."},
+      {"template": "pushup_side", "narration": "Keep your body dead still without swinging as you pull elbows neatly toward your hips."},
+      {"template": "fatigue", "narration": "Your forearms will scream cleanly after just four honest slow repetitions."},
+      {"template": "hero_front", "narration": "Swap smooth metal for rough cotton and watch grip strength climb fast."}
+    ]
+  },
+  "Pike Push-Ups: Vertical Pressing With Zero Weights": {
+    "scenes": [
+      {"template": "delts_front", "narration": "Standard push-ups build chest thickness, yet skip direct overhead strength across the shoulder caps."},
+      {"template": "pushup_side", "narration": "Walk your bare feet inward and drive hips straight toward the ceiling into a sharp upside-down V."},
+      {"template": "pushup_front", "narration": "Lower the crown of your head forward ahead of your fingertips creating a clean triangular press."},
+      {"template": "delts_front", "narration": "Keep elbows angled slightly forward instead of flaring wide out toward both walls."},
+      {"template": "decline", "narration": "Pause a quiet beat near the floor, then drive upward until shoulders lock tall beside your ears."},
+      {"template": "hero_full", "narration": "Build vertical pressing power anywhere you own a floor."}
+    ]
+  },
+  "How to Stop Your Elbows From Clicking on Push-Ups": {
+    "scenes": [
+      {"template": "day1", "narration": "Sharp clicking inside your elbow during push-ups almost always traces back to wrist drift and rushed locking."},
+      {"template": "coach", "narration": "When hands collapse inward or slam violently into straight lockout, tendons snap across bony grooves."},
+      {"template": "pushup_front", "narration": "Stack shoulders, elbows, and wrists smoothly vertically with fingers spread wide gripping the floor."},
+      {"template": "pushup_side", "narration": "Lower slowly over three full seconds and stop just short of hyper-extending your elbow joint."},
+      {"template": "recovery", "narration": "Spend sixty calm seconds warming forearms and wrists with gentle kneeling rocks beforehand."},
+      {"template": "hero", "narration": "Quiet controlled joints outlast loud ego reps every decade."}
+    ]
+  },
+  "The Lead Uppercut Rule Most Fighters Miss": {
+    "scenes": [
+      {"template": "boxing_guard", "narration": "Dropping your fist straight down to your hip before throwing an uppercut begs for a counter hook."},
+      {"template": "boxing_slip", "narration": "Instead, bend both knees subtly downward first while keeping your knuckles glued right beside your chin."},
+      {"template": "boxing_jab", "narration": "Uncoil violently upward through legs, hip rotation, and lifted shoulder driving a tight vertical arc."},
+      {"template": "coach", "narration": "Your rear hand never leaves your cheekbone for a single split second during the launch."},
+      {"template": "boxing_slip", "narration": "Short economical travel packs terrifying inside stopping power."},
+      {"template": "boxing_guard", "narration": "Load with the legs, never with a lazy dangling arm."}
+    ]
+  },
+  "Why Your Rear Cross Feels Slow and Weak": {
+    "scenes": [
+      {"template": "boxing_jab", "narration": "Throwing a rear cross using only arm muscles leaves seventy percent of your power sitting asleep."},
+      {"template": "reasoning", "narration": "Real knockout speed starts at the floor the exact instant your back heel pivots cleanly outward."},
+      {"template": "boxing_slip", "narration": "Drive hip forward, turn torso sharply, and lift your rear shoulder snugly across your chin."},
+      {"template": "boxing_guard", "narration": "Keep your lead hand pinned tightly high to guard against incoming counters while extending."},
+      {"template": "boxing_jab", "narration": "Snap the fist straight back along the exact same rail faster than it left."},
+      {"template": "boxing_guard", "narration": "Squash the bug with your back foot and feel instant weight."}
+    ]
+  },
+  "Check Hook Basics: Punish Aggressive Pressure": {
+    "scenes": [
+      {"template": "boxing_guard", "narration": "When a bigger opponent charges straight forward throwing wild shots, never trade blind power in a straight line."},
+      {"template": "boxing_slip", "narration": "Step your lead foot slightly sideways while swinging your rear heel smoothly outward behind you."},
+      {"template": "boxing_jab", "narration": "As their momentum flies blindly past, snap a short tight lead hook directly across their jawline."},
+      {"template": "reasoning", "narration": "You turn the entire corner clean and vanish off the centerline simultaneously."},
+      {"template": "boxing_slip", "narration": "Calm angle beats reckless brawling every single round."},
+      {"template": "boxing_guard", "narration": "Pivot clean, strike tight, leave nothing behind."}
+    ]
+  },
+  "Jump Rope Footwork: 5 Minutes Beats 30 Minutes Jogging": {
+    "scenes": [
+      {"template": "chill", "narration": "Heavy heel-stomping jogs drain knees while barely sharpening timing, agility, or fast-twitch balance."},
+      {"template": "boxing_guard", "narration": "Five crisp minutes skipping barefoot lightly on the balls of your feet builds razor boxing rhythm."},
+      {"template": "boxing_slip", "narration": "Bounce barely an inch above the floor with relaxed wrists spinning tiny tight circles beside your hips."},
+      {"template": "core", "narration": "Keep your chest tall, elbows tucked softly, and breathing steady entirely through the nose."},
+      {"template": "boxing_jab", "narration": "Your calves harden, posture snaps upright, and foot speed doubles inside weeks."},
+      {"template": "hero_full", "narration": "Light feet move faster than heavy legs ever could."}
+    ]
+  },
+  "Hollow Body Rocks: Turn Static Abs Into Real Power": {
+    "scenes": [
+      {"template": "core", "narration": "Once a thirty-second hollow hold feels calm, stillness stops forcing fresh abdominal strength."},
+      {"template": "pushup_side", "narration": "Keep your lower back glued tight to the ground while initiating tiny controlled forward-backward rocks."},
+      {"template": "core", "narration": "Never bend at the knees or swing your arms to cheat the smooth curved shape."},
+      {"template": "fatigue", "narration": "Every millimeter of rocking multiplies crushing tension right across the lower six-pack fibers."},
+      {"template": "recovery", "narration": "Stop instantly if your lumbar spine loses contact with the floor."},
+      {"template": "core", "narration": "Solid rigid curve turns soft abs into steel."}
+    ]
+  },
+  "Dead Bug Fix: Bulletproof Your Lower Spine": {
+    "scenes": [
+      {"template": "skinny_side", "narration": "Sit-ups crush spinal discs while doing almost nothing to stop your lower back from arching during lifts."},
+      {"template": "core", "narration": "Lie flat, knees stacked above hips, arms vertical, and crush the waist flat into the carpet."},
+      {"template": "pushup_side", "narration": "Slowly glide one opposite arm and heel toward the floor while exhaling calmly without losing flat contact."},
+      {"template": "reasoning", "narration": "Move painfully slow — fast limbs destroy the entire anti-extension challenge."},
+      {"template": "core", "narration": "Three calm sets erase morning stiffness while teaching deep automatic core bracing."},
+      {"template": "hero_front", "narration": "Protect your spine first and every heavy movement jumps."}
+    ]
+  },
+  "Side Plank Hold: Carve Sharp Oblique Armor": {
+    "scenes": [
+      {"template": "core", "narration": "Front planks ignore the thick side walls that stabilize your waist during every real step and twist."},
+      {"template": "pushup_side", "narration": "Stack elbow strictly beneath your shoulder, align head to heels cleanly, and lift hips tall."},
+      {"template": "coach", "narration": "Never let your top shoulder roll forward or drop your bottom waist slowly toward the floor."},
+      {"template": "core", "narration": "Hold thirty intense calm seconds per side while breathing quiet shallow nasal breaths."},
+      {"template": "hero_front", "narration": "Strong obliques cinch your waist visually tighter beneath broad lats."},
+      {"template": "hero_full", "narration": "Build armor around all four walls of your midsection."}
+    ]
+  },
+  "Deep Bodyweight Squats: Fix Tight Ankles First": {
+    "scenes": [
+      {"template": "skinny_side", "narration": "If your heels pop upward halfway down a squat, stop blaming weak legs — your ankles are locked tight."},
+      {"template": "reasoning", "narration": "Limited ankle bend forces your chest forward and shifts uncomfortable torque straight onto your knees."},
+      {"template": "hero_full", "narration": "Spend sixty calm seconds kneeling gently driving one knee slowly forward past your toes with heel glued flat."},
+      {"template": "skinny_front", "narration": "Stand barefoot spreading all five toes wide before dropping smoothly between both thighs."},
+      {"template": "chill", "narration": "Sit calmly inside that deep rested squat for thirty quiet seconds every evening."},
+      {"template": "hero_full", "narration": "Unlock the ankles and deep effortless squats return fast."}
+    ]
+  },
+  "Why Your Calves Stay Small No Matter What": {
+    "scenes": [
+      {"template": "day1", "narration": "Bouncing fast fifty times on a calf machine hands every single inch to your Achilles tendon."},
+      {"template": "coach", "narration": "That massive elastic spring absorbs bounce effortlessly while the calf belly barely contracts."},
+      {"template": "hero_full", "narration": "Lower slowly over three full seconds into a deep stretched heel drop, then freeze completely still for two."},
+      {"template": "pushup_side", "narration": "Drive cleanly straight up through your big toe and squeeze hard at peak height for another full second."},
+      {"template": "fatigue", "narration": "Twelve agonizing paused reps ignite more growth than a hundred hurried bounces."},
+      {"template": "hero_front", "narration": "Delete the bounce and stubborn calves finally respond."}
+    ]
+  },
+  "Single-Leg Balance Test: Check Your Real Age": {
+    "scenes": [
+      {"template": "skinny_front", "narration": "True athleticism shows silently the moment you lift one bare foot off the floor."},
+      {"template": "reasoning", "narration": "Stand tall, cross both arms calmly over your chest, and hold balance steadily for thirty straight seconds."},
+      {"template": "hero_full", "narration": "Try shutting your eyes cleanly — wobbling immediately exposes sleepy ankles and weak glute stabilizers."},
+      {"template": "boxing_guard", "narration": "Practice just sixty seconds per side while brushing teeth or waiting for water to boil."},
+      {"template": "recovery", "narration": "Sharper balance protects knees, ankles, and hips decades into the future."},
+      {"template": "hero", "narration": "Master stillness on one foot before chasing crazy speed."}
+    ]
+  },
+  "Protein Timing Myth: What Actually Builds Muscle": {
+    "scenes": [
+      {"template": "reasoning", "narration": "Chugging a shake inside sixty seconds after training does not magically trigger double muscle growth."},
+      {"template": "coach", "narration": "Your muscles stay receptive to repair protein across the entire twenty-four hour recovery window."},
+      {"template": "recovery", "narration": "Total daily whole-food protein split cleanly across three or four honest meals crushes frantic timing hacks."},
+      {"template": "chill", "narration": "Pair simple lean protein with water, vegetables, and steady carbs to fuel clean sessions."},
+      {"template": "mirror", "narration": "Consistent daily totals always defeat stressful minute-by-minute rules."},
+      {"template": "hero", "narration": "Hit the simple daily target and let biology handle the rest."}
+    ]
+  },
+  "Why Dehydration Quietly Kills 20% of Your Reps": {
+    "scenes": [
+      {"template": "fatigue", "narration": "Dropping just two percent in hydration silently dulls strength, focus, and endurance long before thirst shouts."},
+      {"template": "day1", "narration": "Thick sluggish blood forces your heart harder on easy warm-up sets."},
+      {"template": "chill", "narration": "Drink one tall clean glass of water immediately after waking before touching coffee or screens."},
+      {"template": "recovery", "narration": "Add a tiny pinch of natural salt on hot heavy training days to hold clean cellular fluid."},
+      {"template": "boxing_guard", "narration": "Watch afternoon fog lift and final reps lock crisper effortlessly."},
+      {"template": "hero_front", "narration": "Simple clear hydration beats overpriced pre-workout stimulants."}
+    ]
+  },
+  "Cold Shower Reality Check: Worth It or Hype": {
+    "scenes": [
+      {"template": "reasoning", "narration": "Cold showers will not magically melt body fat or replace hard training."},
+      {"template": "chill", "narration": "What two calm minutes under cold water genuinely build is instant nervous system composure."},
+      {"template": "day1", "narration": "The exact second icy water hits your neck, panic demands gasping and fleeing immediately."},
+      {"template": "core", "narration": "Slow your exhale calmly through pursed lips and refuse to flinch until shoulders drop relaxed."},
+      {"template": "recovery", "narration": "Wait a few hours after hypertrophy workouts before freezing straight down so inflammation signals finish cleanly."},
+      {"template": "hero_full", "narration": "Use cold for sharp mental stillness — earn muscle with real reps."}
+    ]
+  },
+  "Why Doomscrolling Destroys Deep Work Focus": {
+    "scenes": [
+      {"template": "fatigue", "narration": "Every rapid fifteen-second video trains your brain to crave a brand-new reward before one thought completes."},
+      {"template": "skinny_side", "narration": "Minutes later, reading a quiet book or completing a slow workout feels unbearably boring."},
+      {"template": "reasoning", "narration": "Place your phone face-down in a completely separate room during your first morning hour."},
+      {"template": "chill", "narration": "Sit calmly inside that silence for ten minutes and watch natural sharp focus click right back online."},
+      {"template": "boxing_guard", "narration": "Boredom is not an enemy — boredom is where serious discipline begins."},
+      {"template": "hero", "narration": "Own your attention or watch others rent it daily."}
+    ]
+  },
+  "The 5-Minute Morning Walk Nobody Takes Seriously": {
+    "scenes": [
+      {"template": "chill", "narration": "Stepping outside into bright morning daylight before looking at a phone resets your entire internal clock."},
+      {"template": "hero_front", "narration": "Natural morning light tells your brain exactly when to release clean daytime energy — and exactly when to sleep tonight."},
+      {"template": "skinny_side", "narration": "Just five relaxed barefoot-friendly minutes loosens stiff hips after eight flat hours in bed."},
+      {"template": "recovery", "narration": "No headphones, no noise, no rushing — just tall calm posture and clean nasal breaths."},
+      {"template": "mirror_alt", "narration": "Energy climbs smoothly all morning without crashing at two in the afternoon."},
+      {"template": "hero_full", "narration": "Tiny sunlit anchors quietly reshape entire days."}
+    ]
+  },
+  "Why Multitasking Makes You Weak at Everything": {
+    "scenes": [
+      {"template": "coach", "narration": "Splitting attention across three half-finished tabs cuts real depth and doubles careless mistakes."},
+      {"template": "day1", "narration": "Checking messages between sets kills focus right when your nervous system should be locking clean tension."},
+      {"template": "reasoning", "narration": "Pick exactly one honest task, hide every notification, and give it twenty unbroken silent minutes."},
+      {"template": "pushup_side", "narration": "Single-tasking builds sharp precision across training, studying, and calm thinking alike."},
+      {"template": "chill", "narration": "One finished brick beats ten scattered piles every single week."},
+      {"template": "hero", "narration": "Do one thing completely. Then move to the next."}
+    ]
+  },
+  "The 1% Rule: Beat Yesterday by One Millimeter": {
+    "scenes": [
+      {"template": "skinny_front", "narration": "Trying to reinvent your entire life overnight almost always snaps back inside ten exhausted days."},
+      {"template": "reasoning", "narration": "Quiet builders ignore dramatic leaps and hunt one tiny realistic win each morning."},
+      {"template": "pushup_front", "narration": "One extra clean rep, one fewer scroll hour, one glass of water, one honest page read."},
+      {"template": "mirror_alt", "narration": "Compound tiny improvements invisibly across six silent months."},
+      {"template": "muscular_chest", "narration": "Suddenly the average version of you looks completely unrecognizable."},
+      {"template": "hero_full", "narration": "Small relentless gains never lose."}
+    ]
+  },
+  "Scapular Push-Ups: The Secret Upper-Back Stabilizer": {
+    "scenes": [
+      {"template": "back_lats", "narration": "Winged protruding shoulder blades make presses unstable and steal crisp power straight from the chest."},
+      {"template": "pushup_side", "narration": "Hold a rigid straight-arm high plank keeping elbows completely locked without bending once."},
+      {"template": "pushup_front", "narration": "Let your chest sink smoothly downward pinching blades together, then push the floor tall separating them wide."},
+      {"template": "back_lats", "narration": "That tiny two-inch glide awakens deep serratus armor wrapping cleanly around your outer ribs."},
+      {"template": "delts_front", "narration": "Just twelve slow reps before chest day immediately locks shoulders rock solid."},
+      {"template": "hero", "narration": "Control the blades and every upper-body lift stabilizes."}
+    ]
+  },
+  "Rear Delt Fix: Why Front-Heavy Workouts Hurt": {
+    "scenes": [
+      {"template": "delts_front", "narration": "Spamming endless push-ups and chest presses without rear shoulder work pulls your upper frame permanently forward."},
+      {"template": "skinny_side", "narration": "Overdeveloped front delts pinch shoulder tendons and make posture appear collapsed from the side."},
+      {"template": "back_lats", "narration": "Balance every pressing session with calm face pulls, band pull-aparts, or paused wide floor raises."},
+      {"template": "delts_front", "narration": "Think about drawing thumbs softly outward behind your ears while holding two clean beats."},
+      {"template": "cable", "narration": "Thick rear caps give your shoulders that unmistakable 3D armor silhouette from every angle."},
+      {"template": "hero_full", "narration": "Train what you cannot see in the mirror twice as cleanly."}
+    ]
+  },
+  "Why Your Abs Disappear After One Big Meal": {
+    "scenes": [
+      {"template": "core", "narration": "Waking up soft after one heavy dinner does not mean you suddenly gained pounds of fat overnight."},
+      {"template": "reasoning", "narration": "Salt, carbs, and slow digestion temporarily pull extra water right beneath the skin for twenty-four hours."},
+      {"template": "chill", "narration": "Never panic-starve or punish yourself with frantic endless cardio the next morning."},
+      {"template": "recovery", "narration": "Drink clean water, walk calmly outdoors, eat normal protein meals, and sleep deeply."},
+      {"template": "core", "narration": "By the following morning sharpness glides straight back naturally."},
+      {"template": "hero_front", "narration": "Stay calm through normal fluctuations and never break stride."}
+    ]
+  },
+  "Wrist Warm-Up: Save Yourself From Nagging Pain": {
+    "scenes": [
+      {"template": "day1", "narration": "Most bodyweight athletes quit handstands and push-ups simply because stiff wrists surrender early."},
+      {"template": "coach", "narration": "Loading cold straight wrists at ninety degrees irritates delicate joint capsules instantly."},
+      {"template": "pushup_side", "narration": "Kneel gently on a soft floor, rotate fingers slowly outward, backward, and lean tiny weight forward calmly."},
+      {"template": "pushup_front", "narration": "Finish with ten light finger pulses pressing pads actively down into the ground."},
+      {"template": "delts_front", "narration": "Ninety quiet seconds prepare wrists to carry heavy clean tension safely for years."},
+      {"template": "hero", "narration": "Warm the small hinges before loading the big frame."}
+    ]
+  },
+  "Nasal Breathing: Calm Your Heart Rate Mid-Set": {
+    "scenes": [
+      {"template": "chill", "narration": "Open-mouth gasping signals panic directly to your brain and spikes fatigue twice as fast."},
+      {"template": "boxing_guard", "narration": "Keep your jaw relaxed and draw steady quiet air straight through the nose between intense bursts."},
+      {"template": "core", "narration": "Deep diaphragmatic nasal breaths drop heart rate smoothly and sharpen mental poise under pressure."},
+      {"template": "pushup_side", "narration": "Even during hard final reps, slow nasal exhales stop shoulders from shrugging wildly."},
+      {"template": "recovery", "narration": "Calm breath equals effortless stamina inside any ring or workout."},
+      {"template": "hero_full", "narration": "Control the breath and fatigue backs down."}
+    ]
+  },
+  "Stop Comparing Day 10 to Someone Else's Year 5": {
+    "scenes": [
+      {"template": "mirror", "narration": "Measuring your quiet beginning against a stranger's highlight reel steals joy from real progress."},
+      {"template": "skinny_front", "narration": "You never see the thousands of boring unseen nights hiding behind someone else's clean silhouette."},
+      {"template": "reasoning", "narration": "Compare only against the exact person staring back at you thirty honest days ago."},
+      {"template": "pushup_front", "narration": "Are your reps cleaner, your posture taller, and your sleep steadier? That is winning."},
+      {"template": "muscular_chest", "narration": "Run your own silent lane relentlessly without glancing sideways."},
+      {"template": "hero_full", "narration": "Eyes forward. Clean work. Let years do the talking."}
+    ]
+  },
+  "The Quiet Rule: Never Skip Two Days in a Row": {
+    "scenes": [
+      {"template": "recovery", "narration": "Travel, illness, and long nights will occasionally break even the cleanest training streak."},
+      {"template": "coach", "narration": "Weak perfectionism quits entirely the second one link snaps."},
+      {"template": "reasoning", "narration": "One missed day is an accident; two consecutive missed days starts a brand-new habit."},
+      {"template": "pushup_side", "narration": "If you missed yesterday, show up today even if it is just five crisp controlled minutes."},
+      {"template": "chill", "narration": "Protecting momentum beats chasing flawless perfection every single year."},
+      {"template": "hero", "narration": "Keep the chain alive and nothing stops your build."}
+    ]
+  }
+}

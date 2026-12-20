@@ -276,7 +276,13 @@ async function loadGallery() {
   const count = $('galleryCount');
   if (!grid) return;
   try {
-    const files = ['state/history_longs.json', 'state/history_shorts50.json', 'state/history.json'];
+    const files = [
+      'state/history_longs_v2.json',
+      'state/history_shorts_v2.json',
+      'state/history_longs.json',
+      'state/history_shorts50.json',
+      'state/history.json',
+    ];
     let all = [];
     for (const fp of files) {
       try {
