@@ -277,6 +277,8 @@ async function loadGallery() {
   if (!grid) return;
   try {
     const files = [
+      'state/history_custom_longs.json',
+      'state/history_custom_shorts.json',
       'state/history_longs_v2.json',
       'state/history_shorts_v2.json',
       'state/history_longs.json',
