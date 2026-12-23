@@ -1,6 +1,7 @@
-"""Safe Google Drive -> YouTube Studio uploader & scheduler (uses GDRIVE_TOKEN_JSON secret).
+"""Safe Google Drive -> YouTube Studio uploader & scheduler.
 
-- Reads ready MP4 + matching *_meta.json straight from Manga_Studio_Outputs/01_Videos/{Shorts,Long_2K}
+- Reads Drive MP4 + matching *_meta.json using GDRIVE_TOKEN_JSON
+- Authenticates YouTube strictly with YT_TOKEN_JSON and verifies EXPECTED_CHANNEL_ID (never uploads to wrong channel!)
 - Checks existing channel videos first so it NEVER double-uploads the same title
 - Uploads with full researched SEO: title, description, hashtags, tags, categoryId (27=Education, 17=Sports),
   defaultLanguage='en', selfDeclaredMadeForKids=False, and privacyStatus='private' + publishAt (scheduled!)
@@ -22,8 +23,9 @@ CATEGORY_MAP = {"Education": "27", "Sports": "17", "Howto & Style": "26", "Enter
 
 
 def build_yt_client():
-    token_raw = os.environ.get("GDRIVE_TOKEN_JSON", "").strip()
+    token_raw = os.environ.get("YT_TOKEN_JSON", "").strip()
     if not token_raw:
+        print("[yt] ERROR: YT_TOKEN_JSON secret is not set (refusing to use GDRIVE_TOKEN_JSON to protect other channels).")
         return None
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
@@ -81,7 +83,12 @@ def get_existing_yt_titles(yt) -> set[str]:
     ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute().get("items", [])
     if not ch:
         return titles
-    print(f"[yt] Connected channel: {ch[0]['snippet'].get('title')} ({ch[0]['id']})")
+    ch_id = ch[0]["id"]
+    ch_title = ch[0]["snippet"].get("title")
+    print(f"[yt] Connected channel: {ch_title} ({ch_id})")
+    expected = os.environ.get("EXPECTED_YT_CHANNEL_ID", "UCA5-FqNEfWM2MCZUNDMa_qw").strip()
+    if expected and ch_id != expected:
+        raise RuntimeError(f"SAFETY ABORT: YT_TOKEN_JSON points to {ch_title} ({ch_id}), expected {expected}!")
     uploads_id = ch[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     tok = None
     while True:
