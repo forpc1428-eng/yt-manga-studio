@@ -340,7 +340,7 @@ def main():
             "accent": sc.get("accent", "white"),
             "panel": visual["panel"],
         }
-        for opt_k in ("panelAlt", "panelHighlight", "repSec", "midSwap", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows"):
+        for opt_k in ("panelAlt", "panelHighlight", "repSec", "repDropPx", "midSwap", "moveDir", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "elements"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
         scenes.append(scene_obj)

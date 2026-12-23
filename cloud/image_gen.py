@@ -219,8 +219,11 @@ CHAR_LIBRARY_BEATS = {
         "panel": "char_pack/ath2_pushup_top.png",
         "panelAlt": "char_pack/ath2_pushup_bottom.png",
         "repSec": 2.2,
+        "repDropPx": 18,
+        "moveDir": "down",
         "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24,
-        "arrows": [{"x": 66, "y": 30, "rotate": 112, "size": 125, "bob": True}],
+        "arrows": [{"fromX": 78, "fromY": 28, "toX": 62, "toY": 44, "rotate": 0, "size": 120, "x": 62, "y": 44, "bob": True}],
+        "elements": [{"file": "elements/angle_45_good.png", "x": 22, "y": 28, "size": 175, "delay": 0.25}],
     },
     "ath2_pushup_bottom": {
         "panel": "char_pack/ath2_pushup_bottom.png",
@@ -254,7 +257,13 @@ CHAR_LIBRARY_BEATS = {
         "panel": "char_pack/ath2_pullup_deadhang.png",
         "panelAlt": "char_pack/ath2_pullup_top.png",
         "repSec": 2.4,
+        "repDropPx": -20,
+        "moveDir": "up",
         "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+        "arrows": [
+            {"fromX": 18, "fromY": 38, "toX": 26, "toY": 52, "x": 26, "y": 52, "rotate": 0, "size": 100, "bob": True},
+            {"fromX": 82, "fromY": 38, "toX": 74, "toY": 52, "x": 74, "y": 52, "rotate": 0, "size": 100, "bob": True},
+        ],
     },
     "ath2_rear_lat_spread": {
         "panel": "char_pack/ath2_rear_lat_spread.png",
@@ -266,7 +275,13 @@ CHAR_LIBRARY_BEATS = {
     },
     "ath2_lateral_raise": {
         "panel": "char_pack/ath2_lateral_raise_peak.png",
-        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+        "panelHighlight": "char_pack/ath2_lateral_raise_peak_red.png",
+        "moveDir": "push",
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 20, "featherEdge": True,
+        "arrows": [
+            {"fromX": 26, "fromY": 33, "toX": 12, "toY": 33, "x": 12, "y": 33, "rotate": 0, "size": 100, "bob": True},
+            {"fromX": 74, "fromY": 33, "toX": 88, "toY": 33, "x": 88, "y": 33, "rotate": 0, "size": 100, "bob": True},
+        ],
     },
     "ath2_bicep_curl": {
         "panel": "char_pack/ath2_bicep_curl_peak.png",
@@ -274,7 +289,10 @@ CHAR_LIBRARY_BEATS = {
     },
     "ath2_side_tricep": {
         "panel": "char_pack/ath2_side_tricep_flex.png",
-        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 26, "featherEdge": True,
+        "panelHighlight": "char_pack/ath2_side_tricep_flex_red.png",
+        "moveDir": "push",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 26, "featherEdge": True,
+        "arrows": [{"fromX": 80, "fromY": 38, "toX": 66, "toY": 40, "x": 66, "y": 40, "rotate": 0, "size": 100, "bob": True}],
     },
     "ath2_deadlift": {
         "panel": "char_pack/ath2_deadlift_lockout.png",
@@ -290,10 +308,15 @@ CHAR_LIBRARY_BEATS = {
     },
     "ath2_split_squat": {
         "panel": "char_pack/ath2_bulgarian_split_squat.png",
+        "panelHighlight": "char_pack/ath2_bulgarian_split_squat_red.png",
+        "moveDir": "down",
         "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"fromX": 22, "fromY": 48, "toX": 30, "toY": 59, "x": 30, "y": 59, "rotate": 0, "size": 100, "bob": True}],
     },
     "ath2_plank": {
         "panel": "char_pack/ath2_plank_rigid.png",
+        "panelHighlight": "char_pack/ath2_plank_rigid_red.png",
+        "moveDir": "push",
         "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
     },
     "ath2_leg_raise": {
@@ -326,11 +349,17 @@ CHAR_LIBRARY_BEATS = {
     },
     "ath2_boxing_jab": {
         "panel": "char_pack/ath2_boxing_jab.png",
-        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+        "moveDir": "left",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.09, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"fromX": 44, "fromY": 38, "toX": 14, "toY": 38, "x": 14, "y": 38, "rotate": 0, "size": 120, "bob": True}],
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 45, "y": 42, "size": 980, "delay": 0.0, "behind": True, "spin": 18}],
     },
     "ath2_boxing_uppercut": {
         "panel": "char_pack/ath2_boxing_uppercut.png",
-        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+        "moveDir": "up",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.09, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"x": 76, "y": 34, "rotate": 0, "size": 180, "bob": True, "kind": "curved_up"}],
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 52, "y": 42, "size": 980, "delay": 0.0, "behind": True, "spin": -20}],
     },
     # --- CLASSIC CURATED PACK (secondary variety & fallbacks) ---
     "hook_chest": {

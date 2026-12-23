@@ -19,6 +19,23 @@ export type ArrowSpec = {
   rotate: number; // deg (0 = pointing right)
   size: number; // px width
   bob?: boolean;
+  // Exact vector targeting (draws smoothly tail -> tip, ALWAYS aims straight at target joint!)
+  fromX?: number;
+  fromY?: number;
+  toX?: number;
+  toY?: number;
+  kind?: 'straight' | 'curved_down' | 'curved_up';
+  color?: string;
+};
+
+export type ElementCue = {
+  file: string; // e.g., 'elements/angle_45_good.png', 'elements/x_mark_red.png', 'elements/speed_lines_burst.png'
+  x: number; // % center X
+  y: number; // % center Y
+  size: number; // px width
+  delay?: number; // sec
+  behind?: boolean; // render behind character (great for speed_lines_burst!)
+  spin?: number; // subtle deg rotation speed
 };
 
 export type SilkyScene = {
@@ -32,13 +49,16 @@ export type SilkyScene = {
   panelAlt?: string;
   panelHighlight?: string; // exact pixel-aligned anatomical crimson muscle version (slow sine flicker!)
   repSec?: number;
+  repDropPx?: number; // subtle vertical travel matching down/up rep phase!
   midSwap?: boolean;
+  moveDir?: 'push' | 'pull' | 'down' | 'up' | 'left' | 'right';
   scale?: number;
   zoomFrom?: number;
   zoomTo?: number;
   yOffset?: number;
   featherEdge?: boolean;
   arrows?: ArrowSpec[];
+  elements?: ElementCue[];
   circle?: { x: number; y: number; size: number };
 };
 
@@ -128,8 +148,18 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
   const enter = spring({ frame: sFrame, fps, config: { damping: 16, stiffness: 210 } });
   const zoom = interpolate(sProg, [0, 1], [beat.zoomFrom ?? 1.0, beat.zoomTo ?? 1.07]);
 
-  // Real aligned moving rep swap (exact match to ChestShort30s.tsx!)
+  // Choreographed smooth camera dolly/crane drift per shot (alive motion, ZERO wobble!)
+  const dir = beat.moveDir || (['push', 'up', 'left', 'down', 'right'][bIdx % 5] as 'push' | 'up' | 'left' | 'down' | 'right');
+  const camX =
+    dir === 'left' ? interpolate(sProg, [0, 1], [18, -18]) :
+    dir === 'right' ? interpolate(sProg, [0, 1], [-18, 18]) : 0;
+  const camY =
+    dir === 'down' ? interpolate(sProg, [0, 1], [-14, 16]) :
+    dir === 'up' ? interpolate(sProg, [0, 1], [16, -14]) : 0;
+
+  // Real aligned moving rep swap WITH smooth physical vertical motion coupling!
   let showAlt = false;
+  let repShiftY = 0;
   if (beat.panelAlt) {
     if (beat.midSwap || bIdx === 0) {
       showAlt = sProg >= 0.5;
@@ -137,10 +167,14 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
       const p = beat.repSec || 2.2;
       const phase = ((sFrame / fps) % p) / p;
       showAlt = phase >= 0.48;
+      // Smooth physical sine displacement matching down/up rep phase!
+      const drop = beat.repDropPx ?? 14;
+      repShiftY = Math.sin(phase * Math.PI * 2 - Math.PI / 2) * drop;
     }
   }
   const activePanel = showAlt && beat.panelAlt ? beat.panelAlt : beat.panel;
-  const floatY = Math.sin((frame / fps) * 2.1) * 7;
+  const floatY = Math.sin((frame / fps) * 2.1) * 6.5;
+  const voiceBreath = 1 + Math.sin((frame / fps) * 3.1) * 0.008;
   const accentHex = beat.accent === 'red' ? red : beat.accent === 'green' ? green : '#F8FAFC';
 
   return (
@@ -256,6 +290,30 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         );
       })()}
 
+      {/* Behind-character animated elements (e.g. manga speed_lines_burst.png on boxing strikes!) */}
+      {beat.elements?.filter((el) => el.behind).map((el, idx) => {
+        const elT = Math.max(0, sFrame / fps - (el.delay || 0));
+        if (sFrame / fps < (el.delay || 0)) return null;
+        const burst = interpolate(elT, [0, 0.25], [0.78, 1.06], { extrapolateRight: 'clamp' });
+        const fade = interpolate(elT, [0, 0.14], [0, 0.65], { extrapolateRight: 'clamp' });
+        return (
+          <Img
+            key={`b-${idx}`}
+            src={staticFile(el.file)}
+            style={{
+              position: 'absolute',
+              left: `${el.x}%`,
+              top: `${el.y}%`,
+              width: el.size,
+              height: 'auto',
+              opacity: fade,
+              transform: `translate(-50%, -50%) scale(${burst}) rotate(${(el.spin || 0) * elT}deg)`,
+              pointerEvents: 'none',
+            }}
+          />
+        );
+      })}
+
       {/* Main full-scale transparent chroma-keyed character */}
       <AbsoluteFill
         style={{
@@ -275,7 +333,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            transform: `translateY(${(beat.yOffset ?? 24) + floatY}px) scale(${zoom * (0.975 + 0.025 * enter)})`,
+            transform: `translate(${camX}px, ${(beat.yOffset ?? 24) + floatY + camY + repShiftY}px) scale(${zoom * voiceBreath * (0.965 + 0.035 * enter)})`,
             filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
             WebkitMaskImage: beat.featherEdge
               ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
@@ -314,13 +372,83 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         </div>
       </AbsoluteFill>
 
-      {/* Hand-inked bobbing red directional arrows (red_circle.png PERMANENTLY BANNED!) */}
+      {/* Foreground animated custom ink elements (45°/90° angle guides, X/check ink slashes!) */}
+      {beat.elements?.filter((el) => !el.behind).map((el, idx) => {
+        const elT = Math.max(0, sFrame / fps - (el.delay || 0));
+        if (sFrame / fps < (el.delay || 0)) return null;
+        const pop = spring({ frame: Math.round(elT * fps), fps, config: { damping: 14, stiffness: 260 } });
+        const fade = interpolate(elT, [0, 0.16], [0, 1], { extrapolateRight: 'clamp' });
+        return (
+          <Img
+            key={`f-${idx}`}
+            src={staticFile(el.file)}
+            style={{
+              position: 'absolute',
+              left: `${el.x}%`,
+              top: `${el.y}%`,
+              width: el.size,
+              height: 'auto',
+              opacity: fade,
+              transform: `translate(-50%, -50%) scale(${0.65 + 0.35 * pop})`,
+              pointerEvents: 'none',
+              filter: 'drop-shadow(0 12px 26px rgba(0,0,0,0.72))',
+              zIndex: 18,
+            }}
+          />
+        );
+      })}
+
+      {/* Razor-crisp tip-locked directional arrows (draw smoothly tail->tip OR pulse along exact vector axis!) */}
       {job.hasRedArrow !== false &&
         beat.arrows?.map((a, idx) => {
-          const bob = a.bob ? Math.sin((frame / fps) * 6.5 + idx * Math.PI) * 16 : 0;
+          const localS = sFrame / fps;
+          if (a.fromX !== undefined && a.fromY !== undefined && a.toX !== undefined && a.toY !== undefined) {
+            const cw = isV ? 1080 : 1920;
+            const ch = isV ? 1920 : 1080;
+            const x1 = (a.fromX / 100) * cw;
+            const y1 = (a.fromY / 100) * ch;
+            const x2 = (a.toX / 100) * cw;
+            const y2 = (a.toY / 100) * ch;
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const dist = Math.hypot(dx, dy) || 1;
+            const ux = dx / dist;
+            const uy = dy / dist;
+            const drawP = interpolate(localS, [0.18 + idx * 0.15, 0.56 + idx * 0.15], [0, 1], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
+            const tipPulse = a.bob ? Math.sin(localS * 6.0 + idx * Math.PI) * 10 : 0;
+            const curX2 = x1 + ux * (dist * drawP + tipPulse * drawP);
+            const curY2 = y1 + uy * (dist * drawP + tipPulse * drawP);
+            const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+            const col = a.color || '#E11D48';
+            return (
+              <svg
+                key={idx}
+                width={cw}
+                height={ch}
+                style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 17, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.75))' }}
+              >
+                <line x1={x1} y1={y1} x2={curX2} y2={curY2} stroke="#000000" strokeWidth={22} strokeLinecap="round" opacity={drawP > 0.02 ? 1 : 0} />
+                <line x1={x1} y1={y1} x2={curX2} y2={curY2} stroke={col} strokeWidth={12} strokeLinecap="round" opacity={drawP > 0.02 ? 1 : 0} />
+                {drawP > 0.25 && (
+                  <g transform={`translate(${curX2}, ${curY2}) rotate(${angleDeg})`}>
+                    <polygon points="8,0 -34,-20 -24,0 -34,20" fill={col} stroke="#000000" strokeWidth={6} strokeLinejoin="round" />
+                  </g>
+                )}
+              </svg>
+            );
+          }
+          // Legacy crisp PNG arrow pointing along exact axis with tip-lock offset
+          const bob = a.bob ? Math.sin(localS * 5.8 + idx * Math.PI) * 12 : 0;
           const rad = (a.rotate * Math.PI) / 180;
           const dx = Math.cos(rad) * bob;
           const dy = Math.sin(rad) * bob;
+          const srcFile =
+            a.kind === 'curved_down' ? 'elements/arrow_curved_down_red.png' :
+            a.kind === 'curved_up' ? 'elements/arrow_curved_up_red.png' :
+            'elements/arrow_straight_red.png';
           return (
             <div
               key={idx}
@@ -329,14 +457,16 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
                 left: `${a.x}%`,
                 top: `${a.y}%`,
                 width: a.size,
-                transform: `translate(${dx}px, ${dy}px) rotate(${a.rotate}deg) scale(${0.82 + 0.18 * enter})`,
-                opacity: 1,
+                transform: `translate(-85%, -50%) translate(${dx}px, ${dy}px) rotate(${a.rotate}deg) scale(${0.75 + 0.25 * enter})`,
+                transformOrigin: '85% 50%',
+                opacity: interpolate(localS, [0.1, 0.34], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
                 pointerEvents: 'none',
-                filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.7))',
+                filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.72))',
+                zIndex: 17,
               }}
             >
               <Img
-                src={staticFile('elements/red_arrow.png')}
+                src={staticFile(srcFile)}
                 style={{ width: '100%', height: 'auto', display: 'block' }}
               />
             </div>
