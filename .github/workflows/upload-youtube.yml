@@ -1,0 +1,43 @@
+name: Upload & Schedule Drive Videos -> YouTube Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "Which Drive videos to schedule (all, shorts, longs)"
+        required: false
+        type: choice
+        options:
+          - all
+          - shorts
+          - longs
+        default: all
+      max_upload:
+        description: "Max videos to upload per run (YouTube daily API quota = ~6 uploads)"
+        required: false
+        default: "6"
+      live:
+        description: "Actually upload & schedule to YouTube? (false = safe dry-run)"
+        required: false
+        default: "false"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install google-api-python-client google-auth requests
+      - name: Upload & Schedule SEO-ready Drive MP4s -> YouTube
+        env:
+          GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          IN_KIND: ${{ github.event.inputs.kind }}
+          IN_MAX: ${{ github.event.inputs.max_upload }}
+          IN_LIVE: ${{ github.event.inputs.live }}
+        run: |
+          ARGS=(--kind "${IN_KIND}" --max-upload "${IN_MAX}")
+          if [ "${IN_LIVE}" = "true" ]; then ARGS+=(--live); fi
+          python -u cloud/youtube_scheduler.py "${ARGS[@]}"
