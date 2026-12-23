@@ -73,26 +73,95 @@
         </div>
       </section>
 
-      <!-- 04 One-Click Video Generator -->
+      <!-- 04 Mobile One-Click Cloud Batch Builder -->
       <section class="card">
-        <div class="card-title">04 · One-Click Generate (Anytime)</div>
-        <p class="muted">Silky 0.72s cross-dissolves · zero wobble · zero click SFX · strict character lock (extra curly hair hiding eyes, pitch-black bootcut pants, barefoot, dry skin).</p>
-        <label>Custom Topic <span class="hint">leave blank to pull next from 100 gym topics</span></label>
-        <input id="customTopic" placeholder="e.g. Stop Doing 100 Crunches: Hollow Hold Fix" />
+        <div class="card-title">04 · Mobile One-Click Batch (Any Count)</div>
+        <p class="muted">Pick Shorts, 4-Min 2K Longs, or both — runs 100% in GitHub Cloud with <code>Slackey</code> crimson-accent captions, anatomical muscle flicker &amp; Anti-Glitch QA. Safe to close your phone right after tapping Start.</p>
+        <div class="row">
+          <div>
+            <label>How Many Shorts</label>
+            <input id="batchShorts" type="number" min="0" max="100" value="5" />
+            <div class="preset-row">
+              <button class="btn ghost sm" type="button" data-set-shorts="0">0</button>
+              <button class="btn ghost sm" type="button" data-set-shorts="5">5</button>
+              <button class="btn ghost sm" type="button" data-set-shorts="10">10</button>
+              <button class="btn ghost sm" type="button" data-set-shorts="30">30</button>
+            </div>
+          </div>
+          <div>
+            <label>How Many 4-Min 2K Longs</label>
+            <input id="batchLongs" type="number" min="0" max="30" value="0" />
+            <div class="preset-row">
+              <button class="btn ghost sm" type="button" data-set-longs="0">0</button>
+              <button class="btn ghost sm" type="button" data-set-longs="1">1</button>
+              <button class="btn ghost sm" type="button" data-set-longs="5">5</button>
+              <button class="btn ghost sm" type="button" data-set-longs="10">10</button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Short Type / Length</label>
+            <select id="batchShortMode">
+              <option value="short_30s">30–45s Punchy Short (1080×1920)</option>
+              <option value="short_60s">60s Deep Short (1080×1920)</option>
+            </select>
+          </div>
+          <div>
+            <label>Custom Topic <span class="hint">optional (blank = auto unique)</span></label>
+            <input id="customTopic" placeholder="e.g. Boxing Footwork Secret" />
+          </div>
+        </div>
         <div class="actions">
-          <button class="btn accent" id="btnRun30">▶ 30s Short → Drive</button>
-          <button class="btn primary" id="btnRun60">▶ 60s Short → Drive</button>
-          <button class="btn primary" id="btnRunLong">▶ 4-Min 2K Long → Drive</button>
+          <button class="btn accent full" id="btnStartBatch">▶ Start Cloud Batch → Google Drive</button>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnRun30">Quick 1 Short</button>
+          <button class="btn ghost" id="btnRunLong">Quick 1 Long 2K</button>
           <button class="btn ghost" id="btnDryRun">Dry-Run Test</button>
         </div>
         <div class="log-box" id="logBox">Ready.</div>
       </section>
 
-      <!-- 05 Live Activity, Steps & Console Logs -->
-      <section class="card" style="grid-column: 1 / -1;">
+      <!-- 04B Upload Own Assets from Mobile -> Repo + Google Drive -->
+      <section class="card span-all">
+        <div class="card-title">05 · Add Own Assets (Phone Gallery → Repo &amp; Google Drive)</div>
+        <p class="muted">Upload custom manga poses, green-screen PNGs, red arrows/props, background videos, or style refs straight from your phone. They commit cleanly to your repo and auto-sync to <code>Manga_Studio_Outputs/Generated_Images/</code> on Drive.</p>
+        <div class="row">
+          <div>
+            <label>Destination Folder</label>
+            <select id="assetFolder">
+              <option value="assets/character_pack">Character Pose (assets/character_pack)</option>
+              <option value="assets/elements">Arrow / Prop Element (assets/elements)</option>
+              <option value="assets/panels">Custom Scene Panel (assets/panels)</option>
+              <option value="assets/backgrounds">Background Video/Img (assets/backgrounds)</option>
+              <option value="assets/greenscreen">Green-Screen Overlay (assets/greenscreen)</option>
+              <option value="assets/examples">AI Style Reference (assets/examples)</option>
+            </select>
+          </div>
+          <div>
+            <label>Pick Photo / PNG / MP4 (multiple OK)</label>
+            <input id="assetFiles" type="file" multiple accept="image/*,video/mp4,video/webm" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnUploadAssets">⬆ Upload &amp; Auto-Sync to Drive</button>
+          <button class="btn ghost" id="btnSyncAllDrive">↻ Sync Full Asset Pack → Drive</button>
+          <a class="btn accent" id="btnOpenDriveFolder" href="https://drive.google.com/drive/folders/1KlcUTiiJKmHbphPaX1CXDpV5l6ly3lLI" target="_blank" rel="noreferrer">Open Drive Folder ↗</a>
+        </div>
+        <div class="log-box" id="assetLogBox">Select image/video file(s) from your phone or PC to upload straight to your studio &amp; Drive.</div>
+      </section>
+
+      <!-- 06 Live Activity, Progress Counters & Logs -->
+      <section class="card span-all">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span>05 · Live Activity, Steps &amp; Console Logs</span>
+          <span>06 · Live Batch Progress, Steps &amp; Logs</span>
           <span class="badge" id="livePulse">Idle</span>
+        </div>
+        <div class="stat-row" id="statRow">
+          <span class="stat-chip">Shorts in Drive: <strong id="statShorts">0</strong></span>
+          <span class="stat-chip">2K Longs in Drive: <strong id="statLongs">0</strong></span>
+          <span class="stat-chip">Active Jobs: <strong id="statActive">0</strong></span>
         </div>
         <div class="secret-pills" id="secretPills">
           <span class="badge">Secrets: connect repo to inspect</span>
@@ -105,14 +174,25 @@
         <div class="live-list" id="liveList">
           <div class="log-box">Connect your repo to see live running jobs, active steps, Drive upload status, and saved secrets.</div>
         </div>
-        <label style="margin-top:14px;">Latest Run Console Log <span class="hint">from logs/latest_run.log · auto-synced</span></label>
+        <div class="row" style="margin-top:12px;">
+          <div>
+            <label>Live Log Source <span class="hint">switch to inspect any batch</span></label>
+            <select id="logSource">
+              <option value="logs/batch_custom_shorts.md">Custom Shorts Batch (live count &amp; Drive links)</option>
+              <option value="logs/batch_custom_longs.md">Custom 2K Longs Batch (live count &amp; Drive links)</option>
+              <option value="logs/batch_30shorts_v2.md">V2 30 Shorts Batch (30/30 OK)</option>
+              <option value="logs/batch_10longs_v2.md">V2 10 Longs Batch (9/10 OK)</option>
+              <option value="logs/latest_run.log">Latest Raw Console Output</option>
+            </select>
+          </div>
+        </div>
         <div class="console-box" id="consoleLogBox">Waiting for first run log...</div>
       </section>
 
-      <!-- 06 Generated Videos & Google Drive Gallery -->
-      <section class="card" style="grid-column: 1 / -1;">
+      <!-- 07 Generated Videos & Google Drive Gallery -->
+      <section class="card span-all">
         <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span>06 · Generated Videos &amp; Google Drive Gallery</span>
+          <span>07 · Generated Videos &amp; Google Drive Gallery</span>
           <span class="badge" id="galleryCount">0 videos</span>
         </div>
         <p class="muted" style="margin-bottom:6px;">Every rendered video with live <strong>Saved to Drive</strong> status, direct Drive video link, Drive folder link, metadata JSON, resolution, duration &amp; size.</p>
@@ -121,9 +201,9 @@
         </div>
       </section>
 
-      <!-- 07 Style & Character Lock -->
-      <section class="card" style="grid-column: 1 / -1;">
-        <div class="card-title">07 · Live Model Health &amp; Style Config</div>
+      <!-- 08 Style & Character Lock -->
+      <section class="card span-all">
+        <div class="card-title">08 · Live Model Health &amp; Style Config</div>
         <div class="row">
           <div>
             <label>Fresh AI Panels (Chroma-Keyed PNGs)</label>

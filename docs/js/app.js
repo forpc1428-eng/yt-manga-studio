@@ -295,7 +295,10 @@ async function loadGallery() {
     }
     const outs = all.sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
     const savedN = outs.filter((v) => v.drive_saved).length;
-    const longsN = outs.filter((v) => v.mode === 'long_4min_2k').length;
+    const longsN = outs.filter((v) => v.mode === 'long_4min_2k' && v.drive_saved).length;
+    const shortsN = outs.filter((v) => v.mode !== 'long_4min_2k' && v.drive_saved).length;
+    if ($('statShorts')) $('statShorts').textContent = String(shortsN);
+    if ($('statLongs')) $('statLongs').textContent = String(longsN);
     if (count) count.textContent = `${outs.length} videos · ${savedN} in Drive · ${longsN} 2K longs`;
     if (!outs.length) {
       grid.innerHTML = '<div class="log-box">No generated videos yet. Click ▶ 30s Short → Drive, ▶ 60s Short → Drive, or ▶ 4-Min 2K Long → Drive above!</div>';
@@ -332,14 +335,93 @@ async function loadGallery() {
 async function loadConsoleLog() {
   const box = $('consoleLogBox');
   if (!box) return;
+  const sel = $('logSource') ? $('logSource').value : 'logs/latest_run.log';
   try {
-    const data = await ghFetch('/contents/logs/latest_run.log');
+    const data = await ghFetch(`/contents/${sel}`);
     const text = decodeGhContent(data.content).trim();
-    box.textContent = text || 'Run log is empty.';
+    box.textContent = text || `${sel} is empty.`;
     box.scrollTop = box.scrollHeight;
   } catch (_) {
-    box.textContent = 'No logs/latest_run.log yet — click Dry-Run Test or any Generate button to populate live logs here!';
+    box.textContent = `No ${sel} yet — launch a batch above or switch Log Source to see finished runs!`;
   }
+}
+
+async function dispatchCustomBatch(testMode = false) {
+  const shorts = Math.max(0, Math.min(100, parseInt($('batchShorts').value || '0', 10) || 0));
+  const longs = Math.max(0, Math.min(30, parseInt($('batchLongs').value || '0', 10) || 0));
+  if (shorts <= 0 && longs <= 0) throw new Error('Set Shorts or Longs to at least 1!');
+  const inputs = {
+    shorts: String(shorts),
+    longs: String(longs),
+    short_mode: $('batchShortMode').value || 'short_30s',
+    test_mode: testMode ? 'true' : 'false',
+  };
+  const topic = $('customTopic').value.trim();
+  if (topic) inputs.topic = topic;
+  await ghFetch('/actions/workflows/custom-cloud-batch.yml/dispatches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs }),
+  });
+  if ($('logSource')) $('logSource').value = shorts > 0 ? 'logs/batch_custom_shorts.md' : 'logs/batch_custom_longs.md';
+  log(`Launched cloud batch: ${shorts} Shorts + ${longs} 2K Longs${testMode ? ' (dry-run)' : ''}! Safe to close phone.`);
+  setTimeout(refreshLive, 2500);
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = String(reader.result || '');
+      resolve(res.includes(',') ? res.split(',')[1] : res);
+    };
+    reader.onerror = () => reject(new Error(`Failed reading ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadAssetsToRepoAndDrive() {
+  const box = $('assetLogBox');
+  const input = $('assetFiles');
+  const folder = $('assetFolder').value;
+  const files = Array.from(input.files || []);
+  if (!files.length) throw new Error('Choose at least one photo, PNG, or MP4 first.');
+  box.textContent = `Uploading ${files.length} file(s) to ${folder}...`;
+  let okCount = 0;
+  for (const file of files) {
+    if (file.size > 20 * 1024 * 1024) {
+      box.textContent += `\nSkipped ${file.name} (>20 MB GitHub API limit — upload directly via Drive button).`;
+      continue;
+    }
+    const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, '_');
+    const path = `${folder}/${safeName}`;
+    let sha;
+    try {
+      const existing = await ghFetch(`/contents/${path}`);
+      sha = existing.sha;
+    } catch (_) {}
+    const content = await fileToBase64(file);
+    await ghFetch(`/contents/${path}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `feat: upload ${safeName} via mobile Control Center`,
+        content,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    // Trigger targeted single-file Google Drive mirror
+    await ghFetch('/actions/workflows/sync-assets-to-drive.yml/dispatches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { target_path: path } }),
+    }).catch(() => {});
+    okCount++;
+    box.textContent += `\n✓ Uploaded ${safeName} → ${path} (+ syncing to Drive!)`;
+  }
+  input.value = '';
+  log(`Uploaded ${okCount}/${files.length} asset(s) & queued Google Drive sync!`);
+  setTimeout(refreshLive, 2500);
 }
 
 async function refreshLive() {
@@ -348,8 +430,10 @@ async function refreshLive() {
   try {
     const data = await ghFetch('/actions/runs?per_page=8');
     const runs = (data.workflow_runs || []).slice(0, 6);
-    const active = runs.some((r) => r.status === 'in_progress' || r.status === 'queued');
-    pulse.textContent = active ? '● LIVE RUNNING' : `Updated ${new Date().toLocaleTimeString()}`;
+    const activeCount = (data.workflow_runs || []).filter((r) => r.status === 'in_progress' || r.status === 'queued').length;
+    const active = activeCount > 0;
+    if ($('statActive')) $('statActive').textContent = String(activeCount);
+    pulse.textContent = active ? `● ${activeCount} LIVE RUNNING` : `Updated ${new Date().toLocaleTimeString()}`;
     pulse.className = `badge ${active ? 'run' : 'ok'}`;
 
     if (!runs.length) {
@@ -519,8 +603,25 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   bind('btnSaveStudio', saveStudio);
   bind('btnLoadHealth', loadHealth);
+  bind('btnStartBatch', () => dispatchCustomBatch(false));
+  bind('btnUploadAssets', uploadAssetsToRepoAndDrive);
+  bind('btnSyncAllDrive', async () => {
+    await ghFetch('/actions/workflows/sync-assets-to-drive.yml/dispatches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main' }),
+    });
+    $('assetLogBox').textContent = 'Queued full asset pack sync → Google Drive Generated_Images/!';
+    setTimeout(refreshLive, 2500);
+  });
+  if ($('logSource')) $('logSource').addEventListener('change', () => loadConsoleLog().catch(() => {}));
+  document.querySelectorAll('[data-set-shorts]').forEach((btn) => {
+    btn.addEventListener('click', () => { $('batchShorts').value = btn.getAttribute('data-set-shorts'); });
+  });
+  document.querySelectorAll('[data-set-longs]').forEach((btn) => {
+    btn.addEventListener('click', () => { $('batchLongs').value = btn.getAttribute('data-set-longs'); });
+  });
   bind('btnRun30', () => dispatchVideo('short_30s', false));
-  bind('btnRun60', () => dispatchVideo('short_60s', false));
   bind('btnRunLong', () => dispatchVideo('long_4min_2k', false));
-  bind('btnDryRun', () => dispatchVideo('short_30s', true));
+  bind('btnDryRun', () => dispatchCustomBatch(true));
 });

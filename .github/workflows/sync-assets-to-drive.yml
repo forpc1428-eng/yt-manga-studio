@@ -2,6 +2,11 @@ name: Sync Character Pack & AI Images -> Google Drive
 
 on:
   workflow_dispatch:
+    inputs:
+      target_path:
+        description: "Optional single repo file path to sync (blank = sync all asset folders)"
+        required: false
+        default: ""
 
 jobs:
   sync:
@@ -12,19 +17,42 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install google-api-python-client google-auth requests
-      - name: Upload all character_pack + elements PNGs -> Drive Generated_Images/
+      - name: Upload assets -> Drive Manga_Studio_Outputs/Generated_Images/
         env:
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+          TARGET_PATH: ${{ github.event.inputs.target_path }}
         run: |
           python -u -c "
-          import os, sys
+          import mimetypes, os, sys
           sys.path.insert(0, 'cloud')
           from drive_uploader import backup_to_drive
-          for folder, sub in [('assets/character_pack', 'Generated_Images/character_pack'), ('assets/elements', 'Generated_Images/elements')]:
-              if not os.path.isdir(folder): continue
-              for fn in sorted(os.listdir(folder)):
-                  if fn.lower().endswith(('.png', '.jpg', '.webp')):
-                      res = backup_to_drive(os.path.join(folder, fn), folder_name='Manga_Studio_Outputs', subfolder=sub, mime_type='image/png' if fn.endswith('.png') else 'image/jpeg')
-                      print('Synced:', fn, '->', (res or {}).get('webViewLink', 'skip'))
+
+          def sync_one(fp, sub):
+              if not os.path.isfile(fp):
+                  print('Missing:', fp)
+                  return
+              mt, _ = mimetypes.guess_type(fp)
+              res = backup_to_drive(fp, folder_name='Manga_Studio_Outputs', subfolder=sub, mime_type=mt or 'application/octet-stream')
+              print('Synced:', fp, '->', (res or {}).get('webViewLink', 'skip'))
+
+          target = os.environ.get('TARGET_PATH', '').strip()
+          if target:
+              parts = target.replace('\\\\', '/').split('/')
+              sub = f'Generated_Images/{parts[1]}' if len(parts) >= 3 and parts[0] == 'assets' else 'Generated_Images/uploads'
+              sync_one(target, sub)
+          else:
+              for folder, sub in [
+                  ('assets/character_pack', 'Generated_Images/character_pack'),
+                  ('assets/elements', 'Generated_Images/elements'),
+                  ('assets/panels', 'Generated_Images/panels'),
+                  ('assets/backgrounds', 'Generated_Images/backgrounds'),
+                  ('assets/greenscreen', 'Generated_Images/greenscreen'),
+                  ('assets/examples', 'Generated_Images/examples'),
+              ]:
+                  if not os.path.isdir(folder):
+                      continue
+                  for fn in sorted(os.listdir(folder)):
+                      if fn.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm')):
+                          sync_one(os.path.join(folder, fn), sub)
           "
