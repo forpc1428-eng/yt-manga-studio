@@ -405,7 +405,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: isV ? '120px 44px 18px' : '84px 28px 44px',
+                  padding: isV ? '190px 44px 20px' : '84px 28px 44px',
                   filter: 'brightness(0.76) saturate(0.85)',
                   transform: `translateX(${-slide}px)`,
                 }}
@@ -413,15 +413,19 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
                 <Img src={staticFile(activePanel)} style={{ maxWidth: '94%', maxHeight: '94%', objectFit: 'contain' }} />
                 <Img
                   src={staticFile('elements/x_mark_red.png')}
-                  style={{ position: 'absolute', right: isV ? 68 : 48, top: isV ? 140 : 108, width: 112, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.85))' }}
+                  style={{ position: 'absolute', right: isV ? 88 : 48, top: isV ? 210 : 108, width: 108, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.85))' }}
                 />
               </div>
+              {/* Horizontal/Vertical glow divider between X and Check */}
               <div
                 style={{
-                  background: 'linear-gradient(90deg, rgba(225,29,72,0.85), rgba(16,185,129,0.9))',
+                  background: isV
+                    ? 'linear-gradient(90deg, rgba(225,29,72,0), rgba(225,29,72,0.85), rgba(16,185,129,0.9), rgba(16,185,129,0))'
+                    : 'linear-gradient(180deg, rgba(225,29,72,0), rgba(225,29,72,0.85), rgba(16,185,129,0.9), rgba(16,185,129,0))',
                   width: isV ? '100%' : 5,
                   height: isV ? 5 : '100%',
-                  opacity: 0.85,
+                  opacity: 0.9,
+                  flexShrink: 0,
                 }}
               />
               <div
@@ -461,9 +465,16 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
               padding: isV ? '150px 36px 50px' : '98px 120px 36px',
             }}
           >
-            {/* Subtle 2-frame cinema flash on impact_strike cuts */}
-            {isImpact && sFrame < 3 && (
-              <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: (3 - sFrame) * 0.14, pointerEvents: 'none', zIndex: 4 }} />
+            {/* Smooth radial crimson-purple impact bloom on impact_strike cuts (zero harsh white flash!) */}
+            {isImpact && sFrame < 12 && (
+              <AbsoluteFill
+                style={{
+                  background: 'radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.28) 0%, rgba(147, 51, 234, 0.14) 45%, rgba(0,0,0,0) 75%)',
+                  opacity: interpolate(sFrame, [0, 12], [1, 0], { extrapolateRight: 'clamp' }),
+                  pointerEvents: 'none',
+                  zIndex: 4,
+                }}
+              />
             )}
             <div
               style={{
