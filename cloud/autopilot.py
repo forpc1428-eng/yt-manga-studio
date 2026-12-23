@@ -413,7 +413,7 @@ def main():
         json.dump({"topic": topic, "script": script, "qa": qa, "created_utc": stamp}, f, indent=2)
 
     # Save cleanly to Google Drive ONLY (NO YouTube upload!)
-    subfolder = "Long_2K" if is_long else "Shorts"
+    subfolder = "01_Videos/Long_2K" if is_long else "01_Videos/Shorts"
     folder_name = studio.get("channel", {}).get("drive_folder_name", "Manga_Studio_Outputs")
     drive_res = backup_to_drive(final_mp4, folder_name=folder_name, subfolder=subfolder, mime_type="video/mp4")
     meta_res = backup_to_drive(meta_path, folder_name=folder_name, subfolder=subfolder, mime_type="application/json")

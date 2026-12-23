@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install google-api-python-client google-auth requests
-      - name: Upload assets -> Drive Manga_Studio_Outputs/Generated_Images/
+      - name: Upload assets -> clean mirrored Drive folders
         env:
           GDRIVE_TOKEN_JSON: ${{ secrets.GDRIVE_TOKEN_JSON }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
@@ -27,6 +27,7 @@ jobs:
           import mimetypes, os, sys
           sys.path.insert(0, 'cloud')
           from drive_uploader import backup_to_drive
+          from organize_drive import classify_character_file
 
           def sync_one(fp, sub):
               if not os.path.isfile(fp):
@@ -34,25 +35,35 @@ jobs:
                   return
               mt, _ = mimetypes.guess_type(fp)
               res = backup_to_drive(fp, folder_name='Manga_Studio_Outputs', subfolder=sub, mime_type=mt or 'application/octet-stream')
-              print('Synced:', fp, '->', (res or {}).get('webViewLink', 'skip'))
+              print('Synced:', fp, '->', sub, '->', (res or {}).get('webViewLink', 'skip'))
 
           target = os.environ.get('TARGET_PATH', '').strip()
           if target:
-              parts = target.replace('\\\\', '/').split('/')
-              sub = f'Generated_Images/{parts[1]}' if len(parts) >= 3 and parts[0] == 'assets' else 'Generated_Images/uploads'
+              t = target.replace('\\\\', '/')
+              fn = os.path.basename(t)
+              if t.startswith('assets/character_pack/'):
+                  sub = classify_character_file(fn)
+              elif t.startswith('assets/examples/'):
+                  sub = '02_Characters/05_Master_References'
+              elif t.startswith('assets/elements/'):
+                  sub = '03_Elements_And_Audio/Elements'
+              else:
+                  sub = '05_Backgrounds_And_Uploads'
               sync_one(target, sub)
           else:
               for folder, sub in [
-                  ('assets/character_pack', 'Generated_Images/character_pack'),
-                  ('assets/elements', 'Generated_Images/elements'),
-                  ('assets/panels', 'Generated_Images/panels'),
-                  ('assets/backgrounds', 'Generated_Images/backgrounds'),
-                  ('assets/greenscreen', 'Generated_Images/greenscreen'),
-                  ('assets/examples', 'Generated_Images/examples'),
+                  ('assets/character_pack', None),
+                  ('assets/elements', '03_Elements_And_Audio/Elements'),
+                  ('assets/examples', '02_Characters/05_Master_References'),
+                  ('assets/backgrounds', '05_Backgrounds_And_Uploads'),
+                  ('assets/greenscreen', '05_Backgrounds_And_Uploads'),
+                  ('assets/panels', '05_Backgrounds_And_Uploads'),
+                  ('prompts', '04_Prompts_And_Scripts'),
               ]:
                   if not os.path.isdir(folder):
                       continue
                   for fn in sorted(os.listdir(folder)):
-                      if fn.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm')):
-                          sync_one(os.path.join(folder, fn), sub)
+                      if fn.lower().endswith(('.png', '.jpg', '.jpeg', '.webp', '.mp4', '.webm', '.txt', '.json')):
+                          s = sub or classify_character_file(fn)
+                          sync_one(os.path.join(folder, fn), s)
           "

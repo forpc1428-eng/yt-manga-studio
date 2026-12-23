@@ -475,7 +475,7 @@ def generate_unique_panel(
         if bool(assets_cfg.get("save_generated_images_to_drive", True)):
             try:
                 from drive_uploader import backup_to_drive
-                img_res = backup_to_drive(out_abs, folder_name="Manga_Studio_Outputs", subfolder="Generated_Images", mime_type="image/png")
+                img_res = backup_to_drive(out_abs, folder_name="Manga_Studio_Outputs", subfolder="02_Characters/06_AI_Generated_New", mime_type="image/png")
                 if isinstance(img_res, dict) and img_res.get("webViewLink"):
                     drive_img_link = img_res["webViewLink"]
                     print(f"[img] Backed up new AI image to Drive -> {drive_img_link}")
