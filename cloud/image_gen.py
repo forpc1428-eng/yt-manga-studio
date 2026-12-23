@@ -361,6 +361,118 @@ CHAR_LIBRARY_BEATS = {
         "arrows": [{"x": 76, "y": 34, "rotate": 0, "size": 180, "bob": True, "kind": "curved_up"}],
         "elements": [{"file": "elements/speed_lines_burst.png", "x": 52, "y": 42, "size": 980, "delay": 0.0, "behind": True, "spin": -20}],
     },
+    # --- NEW 18 APPROVED 2K POSES (ath4_* — 0 credits Flow PRO) ---
+    "ath4_pushup_flared_bad": {
+        "panel": "char_pack/ath4_pushup_flared_bad.png",
+        "moveDir": "push",
+        "scale": 0.95, "zoomFrom": 1.02, "zoomTo": 1.10, "yOffset": 24,
+        "elements": [
+            {"file": "elements/angle_90_bad.png", "x": 20, "y": 28, "size": 185, "delay": 0.15},
+            {"file": "elements/x_mark_red.png", "x": 82, "y": 26, "size": 135, "delay": 0.30},
+        ],
+    },
+    "ath4_muscle_up_top": {
+        "panel": "char_pack/ath4_muscle_up_top.png",
+        "moveDir": "up",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.09, "yOffset": 20, "featherEdge": True,
+        "arrows": [{"x": 24, "y": 36, "rotate": 0, "size": 170, "bob": True, "kind": "curved_up"}],
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 50, "y": 40, "size": 960, "delay": 0.0, "behind": True, "spin": 16}],
+    },
+    "ath4_front_lever_hold": {
+        "panel": "char_pack/ath4_front_lever_hold.png",
+        "moveDir": "push",
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 20,
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 50, "y": 44, "size": 940, "delay": 0.0, "behind": True, "spin": -10}],
+    },
+    "ath4_boxing_slip_low": {
+        "panel": "char_pack/ath4_boxing_slip_low.png",
+        "moveDir": "down",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"x": 24, "y": 32, "rotate": 0, "size": 165, "bob": True, "kind": "curved_down"}],
+    },
+    "ath4_boxing_hook_left": {
+        "panel": "char_pack/ath4_boxing_hook_left.png",
+        "moveDir": "left",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.09, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"fromX": 62, "fromY": 38, "toX": 22, "toY": 34, "x": 22, "y": 34, "rotate": 0, "size": 120, "bob": True}],
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 46, "y": 42, "size": 980, "delay": 0.0, "behind": True, "spin": 20}],
+    },
+    "ath4_boxing_cross_right": {
+        "panel": "char_pack/ath4_boxing_cross_right.png",
+        "moveDir": "right",
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.09, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"fromX": 46, "fromY": 36, "toX": 88, "toY": 36, "x": 88, "y": 36, "rotate": 0, "size": 120, "bob": True}],
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 54, "y": 42, "size": 980, "delay": 0.0, "behind": True, "spin": -18}],
+    },
+    "ath4_jump_rope_barefoot": {
+        "panel": "char_pack/ath4_jump_rope_barefoot.png",
+        "moveDir": "up",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 20, "featherEdge": True,
+    },
+    "ath4_pike_pushup_v": {
+        "panel": "char_pack/ath4_pike_pushup_v.png",
+        "moveDir": "down",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 22,
+        "arrows": [{"x": 24, "y": 32, "rotate": 0, "size": 160, "bob": True, "kind": "curved_down"}],
+    },
+    "ath4_face_pull_rope": {
+        "panel": "char_pack/ath4_face_pull_rope.png",
+        "moveDir": "pull",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+        "arrows": [
+            {"fromX": 18, "fromY": 32, "toX": 34, "toY": 32, "x": 34, "y": 32, "rotate": 0, "size": 100, "bob": True},
+            {"fromX": 82, "fromY": 32, "toX": 66, "toY": 32, "x": 66, "y": 32, "rotate": 0, "size": 100, "bob": True},
+        ],
+    },
+    "ath4_dead_hang_decompress": {
+        "panel": "char_pack/ath4_dead_hang_decompress.png",
+        "moveDir": "down",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 18, "featherEdge": True,
+        "arrows": [{"fromX": 50, "fromY": 34, "toX": 50, "toY": 52, "x": 50, "y": 52, "rotate": 0, "size": 100, "bob": True}],
+    },
+    "ath4_towel_pullup": {
+        "panel": "char_pack/ath4_towel_pullup.png",
+        "moveDir": "up",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 18, "featherEdge": True,
+    },
+    "ath4_pistol_squat_left": {
+        "panel": "char_pack/ath4_pistol_squat_left.png",
+        "moveDir": "down",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath4_rdl_hinge": {
+        "panel": "char_pack/ath4_rdl_hinge.png",
+        "moveDir": "down",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+        "arrows": [{"x": 76, "y": 38, "rotate": 0, "size": 160, "bob": True, "kind": "curved_down"}],
+    },
+    "ath4_calf_raise_peak": {
+        "panel": "char_pack/ath4_calf_raise_peak.png",
+        "moveDir": "up",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath4_dragon_flag_hold": {
+        "panel": "char_pack/ath4_dragon_flag_hold.png",
+        "moveDir": "push",
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 22,
+        "elements": [{"file": "elements/speed_lines_burst.png", "x": 50, "y": 46, "size": 900, "delay": 0.0, "behind": True, "spin": 12}],
+    },
+    "ath4_slumped_posture_before": {
+        "panel": "char_pack/ath4_slumped_posture_before.png",
+        "moveDir": "push",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 26, "featherEdge": True,
+        "elements": [{"file": "elements/x_mark_red.png", "x": 78, "y": 28, "size": 130, "delay": 0.25}],
+    },
+    "ath4_chinup_underhand_top": {
+        "panel": "char_pack/ath4_chinup_underhand_top.png",
+        "moveDir": "up",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 18, "featherEdge": True,
+    },
+    "ath4_mirror_reflection_dark": {
+        "panel": "char_pack/ath4_mirror_reflection_dark.png",
+        "moveDir": "push",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
     # --- CLASSIC CURATED PACK (secondary variety & fallbacks) ---
     "hook_chest": {
         "panel": "char_pack/fatty_chest.png",
