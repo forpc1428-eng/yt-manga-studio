@@ -1,6 +1,9 @@
 name: Upload & Schedule Drive Videos -> YouTube Studio
 
 on:
+  schedule:
+    # Daily auto-scheduler: uploads & schedules up to 6 fresh un-uploaded Drive videos/day to @RoninStatic!
+    - cron: "0 10 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -40,6 +43,12 @@ jobs:
           IN_MAX: ${{ github.event.inputs.max_upload }}
           IN_LIVE: ${{ github.event.inputs.live }}
         run: |
-          ARGS=(--kind "${IN_KIND}" --max-upload "${IN_MAX}")
-          if [ "${IN_LIVE}" = "true" ]; then ARGS+=(--live); fi
+          KIND="${IN_KIND:-all}"
+          MAX="${IN_MAX:-6}"
+          LIVE="${IN_LIVE:-true}"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            KIND="all"; MAX="6"; LIVE="true"
+          fi
+          ARGS=(--kind "${KIND}" --max-upload "${MAX}")
+          if [ "${LIVE}" = "true" ]; then ARGS+=(--live); fi
           python -u cloud/youtube_scheduler.py "${ARGS[@]}"
