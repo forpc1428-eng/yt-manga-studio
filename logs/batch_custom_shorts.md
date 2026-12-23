@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (12/20 OK · 0 failed)
+# Batch Progress — `short_30s` (15/20 OK · 0 failed)
 - Started UTC: `2026-12-23T20:13:43Z`
-- Updated UTC: `2026-12-23T20:39:53Z`
+- Updated UTC: `2026-12-23T20:45:41Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/20` **Stop Doing Push-Ups Like This (3-Sec Fix)** (132.0s) — [Drive](https://drive.google.com/file/d/1bSrSKP4KtHFDTcX4_Kxfao_DbSfMa-bf/view?usp=drivesdk)
@@ -15,3 +15,6 @@
 - ✅ `10/20` **Why You Keep Restarting Day 1** (145.8s) — [Drive](https://drive.google.com/file/d/1pB62h-e4A2OJ4X3aoCuDu-sgUWhGG3iq/view?usp=drivesdk)
 - ✅ `11/20` **Decline vs Wide Push-Ups: Which Builds More Chest?** (93.6s) — [Drive](https://drive.google.com/file/d/1gVbELwJQckkH9aSXGkGyY9xLXFY81i1o/view?usp=drivesdk)
 - ✅ `12/20` **One-Arm Push-Up Secret Nobody Teaches** (126.7s) — [Drive](https://drive.google.com/file/d/1VxZjiF9mjQRaReYZtf3Rpib-GSwFzyWm/view?usp=drivesdk)
+- ✅ `13/20` **Why Your Chest Never Grows on Dips** (133.5s) — [Drive](https://drive.google.com/file/d/1XSaBaqZNfl63mvnaLalPnMh37XO3kSqO/view?usp=drivesdk)
+- ✅ `14/20` **How to Unlock Your First Bar Muscle-Up** (100.9s) — [Drive](https://drive.google.com/file/d/1zquuqkeK_WcbSnXKlVoxsRFvqzj4ygDR/view?usp=drivesdk)
+- ✅ `15/20` **3 Reasons Your Abs Still Aren't Showing** (111.7s) — [Drive](https://drive.google.com/file/d/1ZFmKMS0H295ozmPIlGC1oU3rZHYX098K/view?usp=drivesdk)
