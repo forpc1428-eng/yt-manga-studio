@@ -16,12 +16,12 @@ Replace [POSE_NAME] with any line from POSE_NAMES_1000.txt.
 --------------------------------------------------------------------------------
 1. COMPLETE HEAD-TO-TOE CHARACTER BUILD-UP (LOCK 100% — NEVER ALTER)
 --------------------------------------------------------------------------------
-- ARCHETYPE     : MASSIVE BULKIER heavily muscular, stoic young male fighter/
-                  athlete (early 20s, ~182 cm, Baki/Kengan-level dense broad
-                  seinen manga physique — HUGE capped delts, thick traps, thick
-                  neck, dense square pecs, wide thick lats, thick arms/forearms,
-                  blocky carved 6-pack, tight waist — NOT skinny, NOT lean-only
-                  unless pose explicitly says "before/soft").
+- ARCHETYPE     : Well-built, dense, muscular athletic young male fighter/athlete
+                  (early 20s, ~182 cm, balanced seinen manga physique matching
+                  ref_00_bulky_master.jpg — moderately broad rounded shoulders,
+                  firm traps, strong neck, solid full square pecs, wide V-taper
+                  lats, sculpted arms/forearms, defined 6-pack, tight waist —
+                  NOT skinny and NOT overly huge bodybuilder).
 - ART STYLE     : High-contrast monochrome black-and-white seinen manga ink
                   illustration (clean crisp variable-weight black outer contours,
                   fine sharp directional crosshatching & stippling for muscle
@@ -39,16 +39,14 @@ Replace [POSE_NAME] with any line from POSE_NAMES_1000.txt.
                   bridge emerging slightly below the shadow, calm closed neutral
                   stoic lips (never goofy grinning, never exaggerated screaming
                   unless pose explicitly requests effort/exhale).
-- NECK & TRAPS  : Very thick muscular neck, crisp sternocleidomastoid tendons,
-                  thick high sloping trapezius rising cleanly into HUGE broad
-                  capped rounded deltoids.
-- TORSO         : Shirtless MASSIVE BULKIER heavily-muscular upper body. Huge
-                  dense squared pectorals with crisp separation line, clear
-                  deltoid caps and striations, wide thick flared lats creating
-                  a massive V-taper, deep tight serratus and obliques, blocky
-                  deeply carved 6-pack abs, crisp lumbar/spinal groove on rear.
-- ARMS & HANDS  : Thick bulky muscular arms and forearms, crisp biceps/triceps
-                  peak separation, clean anatomical 5-finger hands with sharp
+- NECK & TRAPS  : Strong muscular neck, crisp sternocleidomastoid tendons, firm
+                  sloping trapezius into moderately broad rounded deltoids.
+- TORSO         : Shirtless well-built dense athletic upper body. Solid full
+                  squared pectorals with crisp separation line, clear deltoid
+                  striations, wide V-taper lats, tight serratus and obliques,
+                  clearly defined 6-pack abs, crisp lumbar/spinal groove on rear.
+- ARMS & HANDS  : Sculpted athletic muscular arms and forearms, crisp biceps/
+                  triceps separation, clean anatomical 5-finger hands with sharp
                   inked knuckles (NO extra fingers, NO melted hands).
 - SKIN RULE     : CLEAN, DRY, MATTE WHITE-INKED SKIN ONLY.
                   ZERO sweat drops, ZERO water droplets, ZERO shiny oily specular
@@ -88,10 +86,11 @@ STRICT CHARACTER LOCK:
 2. Eyes: COMPLETELY HIDDEN inside the curly bangs AND a solid pitch-black
    (#000000) ink shadow across the entire upper face (ZERO visible eyes, ZERO
    pupils, ZERO irises). Sharp stoic jawline, straight nose, neutral calm lips.
-3. Body: MASSIVE BULKIER heavily muscular shirtless young man (Baki/Kengan-level
-   thickness: very broad huge capped deltoids, thick sloping trapezius, thick
-   neck, huge dense square pectorals, wide flared thick lats, thick powerful
-   arms & forearms, deeply carved blocky 6-pack abs & serratus, tight waist).
+3. Body: Well-built dense muscular athletic shirtless young man (balanced
+   fighter physique matching ref_00_bulky_master.jpg — moderately broad rounded
+   shoulders, firm sloping traps, strong neck, solid full square pectorals, wide
+   V-taper lats, sculpted athletic arms & forearms, clearly defined 6-pack abs
+   & serratus, tight waist — NOT skinny and NOT overly huge bodybuilder).
    Bold variable-weight black ink outlines, crisp parallel directional hatching,
    CLEAN DRY MATTE WHITE SKIN (ZERO sweat drops, ZERO tattoos, ZERO scars).
 4. Pants: Long PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared

@@ -32,7 +32,7 @@ DEFAULT_CHARACTER_LOCK = (
     "for clean chroma-keying. STRICT CHARACTER LOCK: "
     "(1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and heavy curly bangs. "
     "(2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND a bold crosshatched solid pitch-black ink shadow across the upper face (ZERO visible eyes, ZERO pupils). "
-    "(3) Body: MASSIVE BULKIER heavily muscular shirtless young man (very broad huge capped deltoids, thick sloping trapezius, thick neck, huge dense square pectorals, wide flared thick lats, thick arms & forearms, deeply carved blocky 6-pack abs & serratus, tight waist), bold variable-weight black ink outlines & crisp parallel hatching, CLEAN DRY MATTE WHITE SKIN (ZERO sweat drops, ZERO water droplets). "
+    "(3) Body: well-built dense muscular athletic shirtless young man (balanced aesthetic fighter physique matching ref_00_bulky_master.jpg — moderately broad rounded shoulders, firm sloping traps, strong neck, solid full square pecs, wide V-taper lats, sculpted athletic arms & forearms, clearly defined 6-pack abs & serratus, tight waist — athletic and dense, NOT skinny and NOT overly huge bodybuilder), bold variable-weight black ink outlines & crisp parallel hatching, CLEAN DRY MATTE WHITE SKIN (ZERO sweat drops, ZERO water droplets). "
     "(4) Pants: long PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over the ankles (NOT joggers, NOT tight cuffs). "
     "(5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). "
     "Generous bright green margins on ALL 4 sides. ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO borders, ZERO floor shadows."

@@ -17,7 +17,7 @@ Read `config/studio.json -> strict_visual_lock` before generating or editing ANY
     - `assets/examples/` (`ref_00_bulky_master.jpg`, `ref_01_hero.jpg`, `ref_02_pushup.jpg` attached via `inlineData` for every Gemini Image edit/generation)
   - When making small pose/prop edits for a new topic or niche, **edit/condition directly from those exact reference assets** — never invent a new character, never generate photorealistic images, never generate colored anime characters.
 - **Character Lock (Non-Negotiable — Match `ref_00_bulky_master.jpg` EXACTLY):**
-  1. **Physique:** **MASSIVE BULKIER** Baki/Kengan-level heavily-muscular young man — HUGE capped round delts, THICK sloping traps, thick muscular neck, massive dense square pecs, wide thick flared lats, thick bulky arms/forearms, blocky deeply carved 6-pack abs & serratus, tight waist (NEVER skinny or lean-only!).
+  1. **Physique:** **Balanced dense muscular athletic** young man matching `ref_00_bulky_master.jpg` — moderately broad rounded shoulders, firm sloping traps, strong neck, solid full square pecs, wide V-taper lats, sculpted arms/forearms, clearly defined 6-pack abs & serratus, tight waist (**NOT skinny and NOT overly huge bodybuilder**).
   2. **Hair:** Extra curly & wavy thick white-grey/silver seinen manga hair.
   3. **Eyes:** Completely hidden inside curly bangs + **bold diagonal-hatched pitch-black shadow** (**zero visible eyes**).
   4. **Skin:** Clean dry matte skin (**zero sweat drops / zero water droplets**).
