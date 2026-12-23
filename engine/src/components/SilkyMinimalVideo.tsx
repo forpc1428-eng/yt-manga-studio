@@ -29,12 +29,12 @@ export type ArrowSpec = {
 };
 
 export type ElementCue = {
-  file: string; // e.g., 'elements/angle_45_good.png', 'elements/x_mark_red.png', 'elements/speed_lines_burst.png'
+  file: string; // e.g., 'elements/angle_45_good.png', 'elements/x_mark_red.png', 'elements/check_mark_green.png'
   x: number; // % center X
   y: number; // % center Y
   size: number; // px width
   delay?: number; // sec
-  behind?: boolean; // render behind character (great for speed_lines_burst!)
+  behind?: boolean; // render behind character (subtle minimal accents only — NO radial burst circles/triangles!)
   spin?: number; // subtle deg rotation speed
 };
 
@@ -302,29 +302,19 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         );
       })()}
 
-      {/* Behind-character animated elements (e.g. manga speed_lines_burst.png on boxing strikes!) */}
-      {beat.elements?.filter((el) => el.behind).map((el, idx) => {
-        const elT = Math.max(0, sFrame / fps - (el.delay || 0));
-        if (sFrame / fps < (el.delay || 0)) return null;
-        const burst = interpolate(elT, [0, 0.25], [0.78, 1.06], { extrapolateRight: 'clamp' });
-        const fade = interpolate(elT, [0, 0.14], [0, 0.65], { extrapolateRight: 'clamp' });
+      {/* Subtle radial crimson-purple aura on impact_strike (NO spiky burst triangles/circles!) */}
+      {(() => {
+        if ((beat.layout || 'hero') !== 'impact_strike') return null;
         return (
-          <Img
-            key={`b-${idx}`}
-            src={staticFile(el.file)}
+          <AbsoluteFill
             style={{
-              position: 'absolute',
-              left: `${el.x}%`,
-              top: `${el.y}%`,
-              width: el.size,
-              height: 'auto',
-              opacity: fade,
-              transform: `translate(-50%, -50%) scale(${burst}) rotate(${(el.spin || 0) * elT}deg)`,
+              background: 'radial-gradient(circle at 50% 44%, rgba(225, 29, 72, 0.24) 0%, rgba(124, 58, 237, 0.14) 44%, rgba(0,0,0,0) 74%)',
+              opacity: 0.65 + 0.35 * (0.5 + 0.5 * Math.sin((frame / fps) * 3.2)),
               pointerEvents: 'none',
             }}
           />
         );
-      })}
+      })()}
 
       {/* Main Character / Multi-Layer Movie-Director Stage (ZERO ghosting between cuts!) */}
       {(() => {
@@ -557,7 +547,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         );
       })}
 
-      {/* Razor-crisp tip-locked directional arrows (draw smoothly tail->tip OR pulse along exact vector axis!) */}
+      {/* Ultra-sleek minimalist hairline arrows (vibe-matched, subtle crimson glow, ZERO chunky cartoon outlines!) */}
       {job.hasRedArrow !== false &&
         beat.arrows?.map((a, idx) => {
           const localS = sFrame / fps;
@@ -573,63 +563,51 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
             const dist = Math.hypot(dx, dy) || 1;
             const ux = dx / dist;
             const uy = dy / dist;
-            const drawP = interpolate(localS, [0.18 + idx * 0.15, 0.56 + idx * 0.15], [0, 1], {
+            const drawP = interpolate(localS, [0.16 + idx * 0.14, 0.60 + idx * 0.14], [0, 1], {
               extrapolateLeft: 'clamp',
               extrapolateRight: 'clamp',
             });
-            const tipPulse = a.bob ? Math.sin(localS * 6.0 + idx * Math.PI) * 10 : 0;
-            const curX2 = x1 + ux * (dist * drawP + tipPulse * drawP);
-            const curY2 = y1 + uy * (dist * drawP + tipPulse * drawP);
+            const tipDrift = a.bob ? Math.sin(localS * 3.8 + idx * Math.PI) * 6 : 0;
+            const curX2 = x1 + ux * (dist * drawP + tipDrift * drawP);
+            const curY2 = y1 + uy * (dist * drawP + tipDrift * drawP);
             const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
-            const col = a.color || '#E11D48';
+            const col = a.color || '#FF3358';
+            const fadeA = interpolate(localS, [0.14 + idx * 0.14, 0.36 + idx * 0.14], [0, 0.9], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+            });
             return (
               <svg
                 key={idx}
                 width={cw}
                 height={ch}
-                style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 17, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.75))' }}
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  pointerEvents: 'none',
+                  zIndex: 17,
+                  opacity: fadeA,
+                  filter: `drop-shadow(0 0 10px rgba(225,29,72,0.65))`,
+                }}
               >
-                <line x1={x1} y1={y1} x2={curX2} y2={curY2} stroke="#000000" strokeWidth={22} strokeLinecap="round" opacity={drawP > 0.02 ? 1 : 0} />
-                <line x1={x1} y1={y1} x2={curX2} y2={curY2} stroke={col} strokeWidth={12} strokeLinecap="round" opacity={drawP > 0.02 ? 1 : 0} />
-                {drawP > 0.25 && (
+                <defs>
+                  <linearGradient id={`ag-${bIdx}-${idx}`} x1={x1} y1={y1} x2={x2} y2={y2} gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor={col} stopOpacity="0.18" />
+                    <stop offset="100%" stopColor={col} stopOpacity="0.98" />
+                  </linearGradient>
+                </defs>
+                <line x1={x1} y1={y1} x2={curX2} y2={curY2} stroke={`url(#ag-${bIdx}-${idx})`} strokeWidth={5} strokeLinecap="round" />
+                {drawP > 0.3 && (
                   <g transform={`translate(${curX2}, ${curY2}) rotate(${angleDeg})`}>
-                    <polygon points="8,0 -34,-20 -24,0 -34,20" fill={col} stroke="#000000" strokeWidth={6} strokeLinejoin="round" />
+                    <polyline points="-18,-10 2,0 -18,10" fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
                   </g>
                 )}
+                <circle cx={x1} cy={y1} r={4} fill={col} opacity={drawP > 0.1 ? 0.6 : 0} />
               </svg>
             );
           }
-          // Legacy crisp PNG arrow pointing along exact axis with tip-lock offset
-          const bob = a.bob ? Math.sin(localS * 5.8 + idx * Math.PI) * 12 : 0;
-          const rad = (a.rotate * Math.PI) / 180;
-          const dx = Math.cos(rad) * bob;
-          const dy = Math.sin(rad) * bob;
-          const srcFile =
-            a.kind === 'curved_down' ? 'elements/arrow_curved_down_red.png' :
-            a.kind === 'curved_up' ? 'elements/arrow_curved_up_red.png' :
-            'elements/arrow_straight_red.png';
-          return (
-            <div
-              key={idx}
-              style={{
-                position: 'absolute',
-                left: `${a.x}%`,
-                top: `${a.y}%`,
-                width: a.size,
-                transform: `translate(-85%, -50%) translate(${dx}px, ${dy}px) rotate(${a.rotate}deg) scale(${0.75 + 0.25 * enter})`,
-                transformOrigin: '85% 50%',
-                opacity: interpolate(localS, [0.1, 0.34], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
-                pointerEvents: 'none',
-                filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.72))',
-                zIndex: 17,
-              }}
-            >
-              <Img
-                src={staticFile(srcFile)}
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
-            </div>
-          );
+          // Skip clunky legacy PNG arrows completely — clean aesthetic minimalism!
+          return null;
         })}
 
       {/* Rare tasteful vibing text (1-3 words max, softly fades in/out on selected beats only) */}

@@ -84,7 +84,9 @@
       "allow_camera_wobble": false
     },
     "overlay_rules": {
-      "use_red_arrow_png_only": true,
+      "use_red_arrow_png_only": false,
+      "use_sleek_hairline_arrows_only": true,
+      "allow_speed_line_circles_or_triangles": false,
       "use_red_circle_png_only": false,
       "allow_red_circle": false,
       "use_anatomical_muscle_highlight": true,

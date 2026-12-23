@@ -26,11 +26,14 @@ Read `config/studio.json -> strict_visual_lock` before generating or editing ANY
   7. **Ink:** High-contrast monochrome black-and-white ink crosshatching on pure `#00FF00` green screen (cleanly chroma-keyed & despilled).
 - **Hard Bans (NEVER DO):**
   - ❌ **NO floating red dashed circles (`red_circle.png` PERMANENTLY BANNED!)**
+  - ❌ **NO spiky radial triangle bursts (`speed_lines_burst.png` PERMANENTLY BANNED!)**
+  - ❌ **NO chunky cartoon black-outlined arrows — use sleek thin glowing crimson hairline SVG vectors (`strokeWidth: 5`, `fromX/fromY → toX/toY`) ONLY!**
   - ❌ **NO blurry red screen blotches / fake glowing blobs** (`allow_red_screen_spots: false`)
   - ❌ **NO stick-figure SVGs** (`allow_stick_svg_fallback: false`)
   - ❌ **NO Pollinations / off-style random generators** (`free_image_fallback: false`)
   - ❌ **NO white border boxes / frames / watermarks / emojis**
-  - ❌ **NO camera wobble / shake / harsh click-click SFX**
+  - ❌ **NO camera wobble / shake / harsh click-click SFX / white flash glitches**
+  - ❌ **NO wrong-pose mismatches — explicit `scene["template"]` ALWAYS wins!**
 - **Exact Composition & Motion (`engine/src/components/SilkyMinimalVideo.tsx`):**
   - Background: `radial-gradient(circle at 50% 48%, rgba(74, 16, 128, 0.85) 0%, rgba(28, 4, 50, 0.94) 48%, #05000C 86%)`
   - Character scale: `88–98%` width, `maxHeight: 86%`, `drop-shadow(0 28px 60px rgba(0,0,0,0.65))`, bottom edge feather on standing shots

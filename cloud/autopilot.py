@@ -106,9 +106,9 @@ def fallback_script(topic: dict, mode: str) -> dict:
 def build_script(topic: dict, mode: str, studio: dict) -> dict:
     # 1. Guaranteed 100% unique curated scripts first (ZERO repeats, ZERO rate-limit fallback!)
     lib_paths = (
-        ["config/scripts_5_longs_v5.json", "config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
+        ["config/scripts_15_longs_v6.json", "config/scripts_5_longs_v5.json", "config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
         if mode.startswith("long")
-        else ["config/scripts_10_shorts_v5.json", "config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
+        else ["config/scripts_20_shorts_v6.json", "config/scripts_10_shorts_v5.json", "config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
     )
     for lib_path in lib_paths:
         lib = load_json(lib_path, {})
@@ -126,6 +126,9 @@ def build_script(topic: dict, mode: str, studio: dict) -> dict:
                         "vibe": vibes[i] if i < len(vibes) else None,
                         "accent": s.get("accent", "white"),
                         "template": s.get("template", "back_lats"),
+                        "layout": s.get("layout", ""),
+                        "bgTemplate": s.get("bgTemplate", ""),
+                        "splitRightTemplate": s.get("splitRightTemplate", ""),
                         "imagePrompt": s.get("imagePrompt", ""),
                         "narration": s.get("narration", ""),
                     }
