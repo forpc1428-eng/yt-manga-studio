@@ -120,11 +120,15 @@ def collect_candidates(drive, root_id: str, sub: str, kind: str) -> list[dict]:
     files = list_files(drive, fid)
     by_name = {f["name"]: f for f in files}
     items = []
+    min_created = os.environ.get("MIN_DRIVE_CREATED_UTC", "2026-12-23T20:10:00Z").strip()
     for f in files:
         if not f["name"].endswith("_meta.json"):
             continue
         # Fast filter: only scan new timestamped slug files (YYYY-MM-DD_HH-MM_*) so we skip 140+ legacy files
         if not f["name"][:4].isdigit():
+            continue
+        # Skip pre-v6 renders (e.g., deleted old Shorts with radial bursts / chunky arrows)
+        if min_created and (f.get("createdTime") or "") < min_created:
             continue
         mp4_name = f["name"].replace("_meta.json", ".mp4")
         if mp4_name not in by_name:
