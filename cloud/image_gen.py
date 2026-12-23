@@ -473,6 +473,47 @@ CHAR_LIBRARY_BEATS = {
         "moveDir": "push",
         "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
     },
+    # --- NEW 8 EMOTIONAL STORY POSES (ath5_* — Director's Cut v5) ---
+    "ath5_weak_skinny_slump": {
+        "panel": "char_pack/ath5_weak_skinny_slump.png",
+        "moveDir": "down",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 24, "featherEdge": True,
+    },
+    "ath5_seated_exhausted": {
+        "panel": "char_pack/ath5_seated_exhausted.png",
+        "moveDir": "push",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 26, "featherEdge": True,
+    },
+    "ath5_reaching_up_bar": {
+        "panel": "char_pack/ath5_reaching_up_bar.png",
+        "moveDir": "up",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 20, "featherEdge": True,
+    },
+    "ath5_fist_wrap_ready": {
+        "panel": "char_pack/ath5_fist_wrap_ready.png",
+        "moveDir": "push",
+        "scale": 0.95, "zoomFrom": 1.02, "zoomTo": 1.10, "yOffset": 26, "featherEdge": True,
+    },
+    "ath5_eyes_shadow_closeup": {
+        "panel": "char_pack/ath5_eyes_shadow_closeup.png",
+        "moveDir": "push",
+        "scale": 0.98, "zoomFrom": 1.02, "zoomTo": 1.12, "yOffset": 28, "featherEdge": True,
+    },
+    "ath5_exhausted_collapse": {
+        "panel": "char_pack/ath5_exhausted_collapse.png",
+        "moveDir": "down",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.06, "yOffset": 26, "featherEdge": True,
+    },
+    "ath5_shadow_walk_back": {
+        "panel": "char_pack/ath5_shadow_walk_back.png",
+        "moveDir": "pull",
+        "scale": 0.90, "zoomFrom": 1.08, "zoomTo": 0.99, "yOffset": 24, "featherEdge": True,
+    },
+    "ath5_towel_neck_calm": {
+        "panel": "char_pack/ath5_towel_neck_calm.png",
+        "moveDir": "push",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
     # --- CLASSIC CURATED PACK (secondary variety & fallbacks) ---
     "hook_chest": {
         "panel": "char_pack/fatty_chest.png",

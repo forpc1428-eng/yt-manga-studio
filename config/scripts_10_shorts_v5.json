@@ -1,0 +1,585 @@
+{
+  "Stop Doing Push-Ups Like This (3-Sec Fix)": {
+    "yt_seo": {
+      "yt_title": "Stop Doing Push-Ups Like This (3-Sec Fix)",
+      "yt_description": "Most guys don't stay flat because they lack discipline \u2014 they stay flat because every push-up hides from tension. Fix the 90-degree flared elbow trap with this 3-second tempo rule.\n\n#shorts #pushups #calisthenics #chestworkout",
+      "yt_hashtags": [
+        "#shorts",
+        "#pushups",
+        "#calisthenics",
+        "#chestworkout"
+      ],
+      "yt_tags": [
+        "push up form",
+        "pushups",
+        "stop doing push ups wrong",
+        "chest workout at home",
+        "calisthenics",
+        "calistehnics",
+        "time under tension"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "How many SLOW 3-second push-ups can you actually hit with zero bounce?",
+      "yt_schedule_utc": "2026-12-24T13:30:00Z",
+      "yt_schedule_ist": "2026-12-24 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_eyes_shadow_closeup",
+        "layout": "dramatic_close_cut",
+        "narration": "Most guys don't stay flat because they are lazy."
+      },
+      {
+        "template": "ath4_pushup_flared_bad",
+        "layout": "split_compare",
+        "splitRightTemplate": "ath2_pushup",
+        "narration": "They stay flat because flared elbows and fast bounces steal half of every push-up."
+      },
+      {
+        "template": "ath2_pushup_bottom",
+        "layout": "hero",
+        "narration": "Lower for three full quiet seconds... and freeze one dead second just off the floor."
+      },
+      {
+        "template": "ath_side_chest",
+        "layout": "anatomy_spotlight",
+        "narration": "The instant momentum dies, your chest has nowhere left to hide."
+      },
+      {
+        "template": "ath_hero",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Drive upward squeezing inward \u2014 leave the rushed beginner version behind permanently."
+      },
+      {
+        "template": "ath5_towel_neck_calm",
+        "layout": "hero",
+        "narration": "Ten honest slow reps beat fifty bounced ego reps every single night. Drop your max slow reps below."
+      }
+    ]
+  },
+  "Every Calisthenics Skill: Level 1 to God": {
+    "yt_seo": {
+      "yt_title": "Every Calisthenics Skill: Level 1 to God",
+      "yt_description": "Every calisthenics skill ranked from Day 1 struggle to god-mode front lever mastery. Which level are you locked on right now?\n\n#shorts #calisthenics #streetworkout #bodyweight",
+      "yt_hashtags": [
+        "#shorts",
+        "#calisthenics",
+        "#streetworkout",
+        "#bodyweight"
+      ],
+      "yt_tags": [
+        "calisthenics skills",
+        "calistehnics",
+        "calisthenics progression",
+        "muscle up",
+        "front lever",
+        "handstand"
+      ],
+      "yt_category": "Sports",
+      "yt_pinned_comment": "Be honest \u2014 which level are you on today (1 to 6)?",
+      "yt_schedule_utc": "2026-12-25T13:30:00Z",
+      "yt_schedule_ist": "2026-12-25 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_reaching_up_bar",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Every calisthenics monster started staring up at a bar they could barely hold."
+      },
+      {
+        "template": "ath2_pushup",
+        "layout": "hero",
+        "narration": "Level one: ten silent, razor-strict push-ups with zero ego bounce."
+      },
+      {
+        "template": "ath2_pullup",
+        "layout": "hero",
+        "narration": "Level two: full dead-hang pull-ups driving elbows straight past your ribs."
+      },
+      {
+        "template": "ath2_l_sit",
+        "layout": "hero",
+        "narration": "Level three: an unshaken L-sit compressing steel abs under bone-straight arms."
+      },
+      {
+        "template": "ath4_muscle_up_top",
+        "layout": "impact_strike",
+        "narration": "Level four: the bar muscle-up \u2014 exploding straight past gravity."
+      },
+      {
+        "template": "ath2_handstand",
+        "layout": "hero",
+        "narration": "Level five: calm freestanding handstands balanced strictly through fingertips."
+      },
+      {
+        "template": "ath4_front_lever_hold",
+        "layout": "impact_strike",
+        "narration": "Level six: the horizontal front lever. Pure silent mastery."
+      },
+      {
+        "template": "ath5_shadow_walk_back",
+        "layout": "hero",
+        "narration": "Comment your exact level today and earn the next one tomorrow."
+      }
+    ]
+  },
+  "Boxing Footwork & Jab: Why Yours Gets Countered": {
+    "yt_seo": {
+      "yt_title": "Boxing Jab Fix: Stop Getting Countered",
+      "yt_description": "Why your boxing jab gets slipped and countered before it lands. Clean up telegraphing, guard discipline, jump rope footwork, slips, hooks, crosses, and uppercuts.\n\n#shorts #boxing #shadowboxing #martialarts",
+      "yt_hashtags": [
+        "#shorts",
+        "#boxing",
+        "#shadowboxing",
+        "#martialarts"
+      ],
+      "yt_tags": [
+        "boxing jab",
+        "how to jab",
+        "boxing mistakes",
+        "shadowboxing",
+        "boxing footwork",
+        "boxing tips"
+      ],
+      "yt_category": "Sports",
+      "yt_pinned_comment": "Orthodox or southpaw? Drop your stance below.",
+      "yt_schedule_utc": "2026-12-26T13:30:00Z",
+      "yt_schedule_ist": "2026-12-26 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_fist_wrap_ready",
+        "layout": "dramatic_close_cut",
+        "narration": "A loud punch loses the round before your fist even leaves your cheek."
+      },
+      {
+        "template": "ath2_boxing_guard",
+        "layout": "hero",
+        "narration": "If they read your jab every exchange, you are telegraphing with your shoulder."
+      },
+      {
+        "template": "ath4_jump_rope_barefoot",
+        "layout": "hero",
+        "narration": "Stay light on bare feet so your rhythm stays calm, loose, and unreadable."
+      },
+      {
+        "template": "ath4_boxing_slip_low",
+        "layout": "hero",
+        "narration": "Slip silently offline through your knees \u2014 never bend lazily at the waist."
+      },
+      {
+        "template": "ath2_boxing_jab",
+        "layout": "impact_strike",
+        "narration": "Fire the jab straight down the rail with zero wind-up."
+      },
+      {
+        "template": "ath4_boxing_hook_left",
+        "layout": "impact_strike",
+        "narration": "Chain a tight lead hook off the pivot..."
+      },
+      {
+        "template": "ath4_boxing_cross_right",
+        "layout": "impact_strike",
+        "narration": "...straight into a crushing rear cross turning your back heel."
+      },
+      {
+        "template": "ath2_boxing_uppercut",
+        "layout": "impact_strike",
+        "narration": "And drop the quiet uppercut the instant their guard breaks. Comment orthodox or southpaw below."
+      }
+    ]
+  },
+  "Wider Shoulders Without Heavy Overhead Presses": {
+    "yt_seo": {
+      "yt_title": "Wider Shoulders Without Heavy Presses",
+      "yt_description": "Build wider capped 3D shoulders with side deltoid lateral control, pike push-ups, and face pulls \u2014 no ego overhead pressing required.\n\n#shorts #shoulders #lateralraise #calisthenics",
+      "yt_hashtags": [
+        "#shorts",
+        "#shoulders",
+        "#lateralraise",
+        "#calisthenics"
+      ],
+      "yt_tags": [
+        "wider shoulders",
+        "side delts",
+        "lateral raise form",
+        "3d shoulders",
+        "pike push up",
+        "face pull"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "Do you struggle more with shoulder width or upper chest?",
+      "yt_schedule_utc": "2026-12-27T13:30:00Z",
+      "yt_schedule_ist": "2026-12-27 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_weak_skinny_slump",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Nobody respects a frame built only by swinging heavy weight for ego."
+      },
+      {
+        "template": "ath2_lateral_raise",
+        "layout": "anatomy_spotlight",
+        "narration": "True width lives right inside one stubborn outer cap: the side deltoid."
+      },
+      {
+        "template": "ath4_pike_pushup_v",
+        "layout": "hero",
+        "narration": "Use strict pike push-ups to turn bodyweight vertical without needing a single barbell."
+      },
+      {
+        "template": "ath4_face_pull_rope",
+        "layout": "split_compare",
+        "splitRightTemplate": "ath2_rear_lat_spread",
+        "narration": "Face pulls yank slumped shoulders backward so width finally shows from every angle."
+      },
+      {
+        "template": "ath_hero",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath4_slumped_posture_before",
+        "narration": "Light strict silence outgrows heavy swinging pride every single year. Save this for shoulder day. Pause briefly at the top with palms angled flat and feel pure burn wrap around both outer caps. Save this for your next shoulder session."
+      }
+    ]
+  },
+  "Pull-Ups Not Growing Your Back? Fix This Grip": {
+    "yt_seo": {
+      "yt_title": "Pull-Ups Not Growing Your Back? Fix This",
+      "yt_description": "Why pull-ups only burn your biceps instead of building wide lat wings. Fix your dead hang, towel grip, and elbow drive for a true V-taper.\n\n#shorts #pullups #vtaper #backworkout",
+      "yt_hashtags": [
+        "#shorts",
+        "#pullups",
+        "#vtaper",
+        "#backworkout"
+      ],
+      "yt_tags": [
+        "pull up form",
+        "wide lats",
+        "back workout",
+        "v taper",
+        "dead hang",
+        "towel pull ups"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "How many strict dead-hang pull-ups can you do right now?",
+      "yt_schedule_utc": "2026-12-28T13:30:00Z",
+      "yt_schedule_ist": "2026-12-28 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath_rear_bicep",
+        "layout": "anatomy_spotlight",
+        "narration": "If your biceps scream before your lats burn, you are pulling completely wrong."
+      },
+      {
+        "template": "ath4_dead_hang_decompress",
+        "layout": "hero",
+        "narration": "Start calm inside a full dead hang... unlock the shoulder blades silently first."
+      },
+      {
+        "template": "ath4_towel_pullup",
+        "layout": "dramatic_close_cut",
+        "narration": "Wrap towels over steel once a week so weak fingers never quit before your back."
+      },
+      {
+        "template": "ath2_pullup",
+        "layout": "hero",
+        "narration": "Forget your hands \u2014 treat them like dead hooks and drive elbows down into your waist."
+      },
+      {
+        "template": "ath2_row",
+        "layout": "hero",
+        "narration": "Stack strict horizontal rows so width matches thick, dense depth from the side."
+      },
+      {
+        "template": "ath2_rear_lat_spread",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Switch to elbow drive and watch your V-taper flare wide. Drop your max pull-ups below."
+      }
+    ]
+  },
+  "Bodyweight Leg Day That Actually Builds Quads": {
+    "yt_seo": {
+      "yt_title": "Bodyweight Leg Day That Builds Real Quads",
+      "yt_description": "Build dense quads, glutes, hamstrings, and calves at home with zero machines using split squats, pistol squats, RDLs, and paused calf raises.\n\n#shorts #legday #calisthenics #splitsquat",
+      "yt_hashtags": [
+        "#shorts",
+        "#legday",
+        "#calisthenics",
+        "#splitsquat"
+      ],
+      "yt_tags": [
+        "bodyweight leg workout",
+        "home leg workout",
+        "pistol squat",
+        "bulgarian split squat",
+        "rdl",
+        "calves"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "Do you train legs at home or skip leg day?",
+      "yt_schedule_utc": "2026-12-29T13:30:00Z",
+      "yt_schedule_ist": "2026-12-29 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath2_squat",
+        "layout": "dramatic_close_cut",
+        "narration": "A heroic upper body on fragile legs collapses under real pressure."
+      },
+      {
+        "template": "ath2_split_squat",
+        "layout": "anatomy_spotlight",
+        "narration": "Split squats expose every sneaky weak side with zero machines to hide behind."
+      },
+      {
+        "template": "ath4_pistol_squat_left",
+        "layout": "impact_strike",
+        "narration": "Earn strict single-leg pistol squats for fearless balance and iron knees."
+      },
+      {
+        "template": "ath4_rdl_hinge",
+        "layout": "hero",
+        "narration": "Hinge slowly straight back so hamstrings stay armored and explosive."
+      },
+      {
+        "template": "ath4_calf_raise_peak",
+        "layout": "hero",
+        "narration": "Rise barefoot high onto tiptoes and hold two quiet burning seconds."
+      },
+      {
+        "template": "ath5_towel_neck_calm",
+        "layout": "hero",
+        "narration": "Real power always starts from bare feet driving upward. Never skip legs. Add one slow three-second descent on every rep and watch thin legs harden cleanly over ninety days. Comment if you train legs at home."
+      }
+    ]
+  },
+  "Stop Doing Sit-Ups (Build Fighter Abs Instead)": {
+    "yt_seo": {
+      "yt_title": "Stop Doing Sit-Ups (Build Fighter Abs)",
+      "yt_description": "Sit-ups waste time and strain your lower back. Build steel fighter abs with hard-style planks, hanging leg raises, L-sits, and dragon flags.\n\n#shorts #abs #coreworkout #calisthenics",
+      "yt_hashtags": [
+        "#shorts",
+        "#abs",
+        "#coreworkout",
+        "#calisthenics"
+      ],
+      "yt_tags": [
+        "abs workout",
+        "stop doing sit ups",
+        "dragon flag",
+        "hanging leg raise",
+        "l sit",
+        "fighter core"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "Which ab exercise torches your core fastest?",
+      "yt_schedule_utc": "2026-12-30T13:30:00Z",
+      "yt_schedule_ist": "2026-12-30 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_seated_exhausted",
+        "layout": "dramatic_close_cut",
+        "narration": "Two hundred sloppy sit-ups hurt your spine more than they ever sculpt your stomach."
+      },
+      {
+        "template": "ath2_plank",
+        "layout": "anatomy_spotlight",
+        "narration": "Fighters brace maximally \u2014 twenty brutal tense seconds beat five lazy minutes."
+      },
+      {
+        "template": "ath2_leg_raise",
+        "layout": "hero",
+        "narration": "Hang completely still and curl your pelvis upward with zero swinging momentum."
+      },
+      {
+        "template": "ath2_l_sit",
+        "layout": "hero",
+        "narration": "Compress straight legs parallel inside an L-sit under locked shoulders."
+      },
+      {
+        "template": "ath4_dragon_flag_hold",
+        "layout": "impact_strike",
+        "narration": "And graduate to the dragon flag \u2014 pure total-body armor hovering off steel."
+      },
+      {
+        "template": "ath2_boxing_guard",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_exhausted_collapse",
+        "narration": "Forge abs built to survive impact, not just mirror lighting. Comment your hardest ab move."
+      }
+    ]
+  },
+  "Fix Rounded Desk Posture in 60 Seconds Daily": {
+    "yt_seo": {
+      "yt_title": "Fix Rounded Posture in 60 Seconds Daily",
+      "yt_description": "Hours hunched over a laptop or phone hide half your physique. Reverse rounded shoulders with dead hangs and face pulls in 60 seconds a day.\n\n#shorts #posture #mobility #fitness",
+      "yt_hashtags": [
+        "#shorts",
+        "#posture",
+        "#mobility",
+        "#fitness"
+      ],
+      "yt_tags": [
+        "fix posture",
+        "rounded shoulders",
+        "desk posture",
+        "back mobility",
+        "dead hang",
+        "face pulls"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "Did you just sit up straight watching this? Be honest.",
+      "yt_schedule_utc": "2026-12-31T13:30:00Z",
+      "yt_schedule_ist": "2026-12-31 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath4_slumped_posture_before",
+        "layout": "split_compare",
+        "splitRightTemplate": "ath2_arms_crossed",
+        "narration": "Slumped shoulders silently erase two inches of height and hide half your physique."
+      },
+      {
+        "template": "ath_side_chest",
+        "layout": "anatomy_spotlight",
+        "narration": "Hours staring into screens tighten your chest and put your upper back to sleep."
+      },
+      {
+        "template": "ath4_dead_hang_decompress",
+        "layout": "hero",
+        "narration": "Hang calmly thirty seconds every morning breathing straight through the nose."
+      },
+      {
+        "template": "ath4_face_pull_rope",
+        "layout": "hero",
+        "narration": "Follow immediately with slow face pulls locking shoulder blades clean and back."
+      },
+      {
+        "template": "ath2_arms_crossed",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath4_slumped_posture_before",
+        "narration": "Fix your posture first \u2014 walk into every room taller and sharper instantly. Stand tall, breathe deep through your nose, and stop letting your phone bend your spine. Did you sit straight watching this? Comment below."
+      }
+    ]
+  },
+  "Bigger Arms at Home: Biceps & Horseshoe Triceps": {
+    "yt_seo": {
+      "yt_title": "Bigger Arms at Home (No Gym Needed)",
+      "yt_description": "Triceps drive two-thirds of arm size. Combine diamond lockouts, dips, underhand chin-ups, and slow curls to grow thick arms at home.\n\n#shorts #armsworkout #triceps #biceps",
+      "yt_hashtags": [
+        "#shorts",
+        "#armsworkout",
+        "#triceps",
+        "#biceps"
+      ],
+      "yt_tags": [
+        "bigger arms at home",
+        "tricep workout",
+        "bicep peak",
+        "chin ups",
+        "diamond pushups",
+        "bodyweight arms"
+      ],
+      "yt_category": "Education",
+      "yt_pinned_comment": "Team Biceps or Team Triceps \u2014 which do you train harder?",
+      "yt_schedule_utc": "2027-01-01T13:30:00Z",
+      "yt_schedule_ist": "2027-01-01 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath_front_bicep",
+        "layout": "anatomy_spotlight",
+        "narration": "Endless bicep curls leave two-thirds of your arm size sleeping untouched."
+      },
+      {
+        "template": "ath2_side_tricep",
+        "layout": "anatomy_spotlight",
+        "narration": "Real sleeve-filling thickness lives inside your triceps horseshoe."
+      },
+      {
+        "template": "ath2_diamond_pushup",
+        "layout": "hero",
+        "narration": "Crush controlled diamond push-ups stopping shy of harsh elbow snap."
+      },
+      {
+        "template": "ath2_chest_dip",
+        "layout": "hero",
+        "narration": "Pair deep dips with heavy underhand chin-ups for relentless upper-arm mass."
+      },
+      {
+        "template": "ath4_chinup_underhand_top",
+        "layout": "impact_strike",
+        "narration": "Drive chin high over the bar and fight gravity slowly all the way down."
+      },
+      {
+        "template": "ath2_bicep_curl",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Frozen elbows, slow negatives, zero swinging. Vote biceps or triceps below. Control the lowering phase for three full seconds without swinging your lower back once. Drop biceps or triceps below."
+      }
+    ]
+  },
+  "The Quiet Cost of Quitting (365-Day Mindset)": {
+    "yt_seo": {
+      "yt_title": "Why You Keep Restarting Day 1",
+      "yt_description": "You don't quit because workouts are hard. You quit chasing perfection on tired nights. Protect one tiny daily minimum and leave your old self behind.\n\n#shorts #discipline #mindset #calisthenics",
+      "yt_hashtags": [
+        "#shorts",
+        "#discipline",
+        "#mindset",
+        "#calisthenics"
+      ],
+      "yt_tags": [
+        "discipline",
+        "self improvement",
+        "day 1 mentality",
+        "consistency",
+        "calisthenics mindset",
+        "anime motivation"
+      ],
+      "yt_category": "Sports",
+      "yt_pinned_comment": "What day of your current streak are you on?",
+      "yt_schedule_utc": "2027-01-02T13:30:00Z",
+      "yt_schedule_ist": "2027-01-02 19:00 IST"
+    },
+    "scenes": [
+      {
+        "template": "ath5_exhausted_collapse",
+        "layout": "dramatic_close_cut",
+        "narration": "Nobody quits because training hurts. They quit because they keep chasing perfection."
+      },
+      {
+        "template": "ath5_seated_exhausted",
+        "layout": "hero",
+        "narration": "On the quiet nights when nobody claps, your brain negotiates for one day off."
+      },
+      {
+        "template": "ath5_fist_wrap_ready",
+        "layout": "dramatic_close_cut",
+        "narration": "One day turns into a week \u2014 and suddenly you are staring back at Day one again."
+      },
+      {
+        "template": "ath4_mirror_reflection_dark",
+        "layout": "hero",
+        "narration": "So shrink the promise: protect one strict minimum set even when you feel empty."
+      },
+      {
+        "template": "ath_hero",
+        "layout": "dual_depth_self",
+        "bgTemplate": "ath5_weak_skinny_slump",
+        "narration": "Every quiet promise kept puts another mile between you and the man you used to be."
+      },
+      {
+        "template": "ath5_shadow_walk_back",
+        "layout": "hero",
+        "narration": "Don't break the chain tonight. Drop your current streak day in the comments."
+      }
+    ]
+  }
+}

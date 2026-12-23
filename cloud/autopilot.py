@@ -106,9 +106,9 @@ def fallback_script(topic: dict, mode: str) -> dict:
 def build_script(topic: dict, mode: str, studio: dict) -> dict:
     # 1. Guaranteed 100% unique curated scripts first (ZERO repeats, ZERO rate-limit fallback!)
     lib_paths = (
-        ["config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
+        ["config/scripts_5_longs_v5.json", "config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
         if mode.startswith("long")
-        else ["config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
+        else ["config/scripts_10_shorts_v5.json", "config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
     )
     for lib_path in lib_paths:
         lib = load_json(lib_path, {})
@@ -285,6 +285,9 @@ def main():
                     "start": 0.0 if not clips else round(float(slice_words[0]["start"]), 3),
                     "narration": " ".join(w["text"] for w in slice_words),
                     "template": base_sc.get("template", "back_lats"),
+                    "layout": base_sc.get("layout", ""),
+                    "bgTemplate": base_sc.get("bgTemplate", ""),
+                    "splitRightTemplate": base_sc.get("splitRightTemplate", ""),
                     "label": base_sc.get("label", ""),
                     "sublabel": base_sc.get("sublabel", ""),
                     "accent": base_sc.get("accent", "white"),
@@ -302,6 +305,9 @@ def main():
                     "start": 0.0 if not clips else round(float(tail_words[0]["start"]), 3),
                     "narration": " ".join(w["text"] for w in tail_words),
                     "template": base_sc.get("template", "back_lats"),
+                    "layout": base_sc.get("layout", ""),
+                    "bgTemplate": base_sc.get("bgTemplate", ""),
+                    "splitRightTemplate": base_sc.get("splitRightTemplate", ""),
                     "label": base_sc.get("label", ""),
                     "sublabel": base_sc.get("sublabel", ""),
                     "accent": base_sc.get("accent", "white"),
@@ -343,6 +349,21 @@ def main():
         for opt_k in ("panelAlt", "panelHighlight", "repSec", "repDropPx", "midSwap", "moveDir", "scale", "zoomFrom", "zoomTo", "yOffset", "featherEdge", "arrows", "elements"):
             if opt_k in visual:
                 scene_obj[opt_k] = visual[opt_k]
+
+        # Wire Movie-Director multi-layer layouts (dual_depth_self, split_compare, anatomy_spotlight, dramatic_close_cut, impact_strike)
+        from image_gen import CHAR_LIBRARY_BEATS
+        lay = (sc.get("layout") or "").strip()
+        if lay:
+            scene_obj["layout"] = lay
+        bg_tpl = (sc.get("bgTemplate") or "").strip()
+        if bg_tpl and bg_tpl in CHAR_LIBRARY_BEATS:
+            scene_obj["bgPanel"] = CHAR_LIBRARY_BEATS[bg_tpl]["panel"]
+        sr_tpl = (sc.get("splitRightTemplate") or "").strip()
+        if sr_tpl and sr_tpl in CHAR_LIBRARY_BEATS:
+            scene_obj["splitRightPanel"] = CHAR_LIBRARY_BEATS[sr_tpl]["panel"]
+        if not lay and scene_obj.get("panelHighlight"):
+            scene_obj["layout"] = "anatomy_spotlight"
+
         scenes.append(scene_obj)
 
     # Hard assertion: zero gap and zero overlap across every adjacent beat
@@ -392,11 +413,33 @@ def main():
                 last_cue_t = w["start"]
         print(f"[cues] Built {len(text_cues)} selective soft-fade red-accent Slackey phrases!")
 
+    # Build bespoke trailer-grade cinema F-minor sub-bass bed + silence holds + sub drops + airy whooshes!
+    cinema_bed_rel = ""
+    try:
+        from cinema_audio import build_cinema_bed
+        drops = [0.02]
+        whooshes = []
+        silences = []
+        for idx, sc_o in enumerate(scenes):
+            if idx > 0:
+                whooshes.append(sc_o["start"])
+            if sc_o.get("layout") in ("dual_depth_self", "impact_strike", "split_compare"):
+                drops.append(sc_o["start"] + 0.02)
+            if idx == max(2, len(scenes) // 2) and not is_long:
+                silences.append((sc_o["start"], min(total_dur - 1.0, sc_o["start"] + 2.4)))
+        bed_abs = os.path.join(ROOT, "engine", "public", "audio", "cinema_bed_active.wav")
+        build_cinema_bed(total_dur + 0.5, bed_abs, drop_times=drops, whoosh_times=whooshes, silence_windows=silences)
+        cinema_bed_rel = "audio/cinema_bed_active.wav"
+        print(f"[audio] Built cinema sub-bass bed ({len(drops)} drops, {len(whooshes)} whooshes, {len(silences)} silence dips)!")
+    except Exception as exc:
+        print(f"[audio] Cinema bed fallback to loop: {exc}")
+
     job = {
         "mode": "long" if is_long else "short",
         "title": script["title"],
         "duration": total_dur,
         "audioFile": vo_rel,
+        "cinemaBedFile": cinema_bed_rel,
         "bgVideo": media["bg_video"],
         "gsOverlay": media["gs_overlay"],
         "hasRedArrow": media.get("has_red_arrow", False),

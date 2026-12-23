@@ -19,11 +19,11 @@
   },
   "voice": {
     "provider": "edge-tts",
-    "voice_name": "en-US-AndrewNeural",
-    "rate_short_30s": "-2%",
-    "rate_short_60s": "+6%",
-    "rate_long": "-4%",
-    "pitch": "-4Hz"
+    "voice_name": "en-US-BrianNeural",
+    "rate_short_30s": "-5%",
+    "rate_short_60s": "-3%",
+    "rate_long": "-5%",
+    "pitch": "-5Hz"
   },
   "video": {
     "fps": 30,

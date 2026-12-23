@@ -41,9 +41,9 @@ def already_used_titles(mode: str) -> set[str]:
 def all_candidate_topics(mode: str) -> list[str]:
     is_long = mode.startswith("long")
     sources = (
-        ["config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
+        ["config/scripts_5_longs_v5.json", "config/scripts_5_longs_v4.json", "config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
         if is_long
-        else ["config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
+        else ["config/scripts_10_shorts_v5.json", "config/scripts_10_shorts_v4.json", "config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
     )
     out = []
     seen = set()

@@ -38,9 +38,18 @@ export type ElementCue = {
   spin?: number; // subtle deg rotation speed
 };
 
+export type SceneLayout =
+  | 'hero'
+  | 'dual_depth_self'
+  | 'split_compare'
+  | 'anatomy_spotlight'
+  | 'dramatic_close_cut'
+  | 'impact_strike';
+
 export type SilkyScene = {
   start: number;
   end: number;
+  layout?: SceneLayout;
   label?: string;
   sublabel?: string;
   vibeText?: string; // optional rare cinematic breathing whisper word (1-3 words max)
@@ -48,6 +57,8 @@ export type SilkyScene = {
   panel: string;
   panelAlt?: string;
   panelHighlight?: string; // exact pixel-aligned anatomical crimson muscle version (slow sine flicker!)
+  bgPanel?: string; // far dark blurred past/weak self layer for dual_depth_self!
+  splitRightPanel?: string; // right/correct side panel for split_compare!
   repSec?: number;
   repDropPx?: number; // subtle vertical travel matching down/up rep phase!
   midSwap?: boolean;
@@ -74,6 +85,7 @@ export type SilkyJob = {
   title: string;
   duration: number;
   audioFile: string;
+  cinemaBedFile?: string; // optional bespoke F-minor trailer drone + heartbeat + sub drops!
   bgVideo?: string;
   gsOverlay?: string;
   hasRedArrow?: boolean;
@@ -314,63 +326,199 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         );
       })}
 
-      {/* Main full-scale transparent chroma-keyed character */}
-      <AbsoluteFill
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: isV ? '150px 36px 50px' : '98px 120px 36px',
-        }}
-      >
-        <div
-          style={{
-            position: 'relative',
-            width: isV ? `${(beat.scale ?? 0.95) * 100}%` : undefined,
-            height: isV ? undefined : '88%',
-            maxHeight: isV ? '86%' : '90%',
-            maxWidth: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            transform: `translate(${camX}px, ${(beat.yOffset ?? 24) + floatY + camY + repShiftY}px) scale(${zoom * voiceBreath * (0.965 + 0.035 * enter)})`,
-            filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
-            WebkitMaskImage: beat.featherEdge
-              ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
-              : undefined,
-            maskImage: beat.featherEdge
-              ? 'linear-gradient(to bottom, black 0%, black 88%, transparent 100%)'
-              : undefined,
-          }}
-        >
-          <Img
-            src={staticFile(activePanel)}
+      {/* Main Character / Multi-Layer Movie-Director Stage (ZERO ghosting between cuts!) */}
+      {(() => {
+        const lay = beat.layout || 'hero';
+
+        // 1. DUAL DEPTH SELF: far dark weak/past self (BG plane) + sharp lit strong self (FG plane)
+        if (lay === 'dual_depth_self' && beat.bgPanel) {
+          const bgDriftX = interpolate(sProg, [0, 1], [-18, -36]);
+          const fgDriftX = interpolate(sProg, [0, 1], [16, 4]);
+          const fgRise = interpolate(enter, [0, 1], [26, 0]);
+          return (
+            <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
+              {/* Background far dark past self */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: isV ? '-10%' : '12%',
+                  bottom: isV ? '12%' : '4%',
+                  width: isV ? '82%' : '42%',
+                  height: isV ? '76%' : '82%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  opacity: 0.28,
+                  filter: 'blur(2px) brightness(0.55) contrast(1.1)',
+                  transform: `translate(${bgDriftX}px, ${floatY * 0.4}px) scale(${0.86 + sProg * 0.04})`,
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 78%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, black 0%, black 78%, transparent 100%)',
+                }}
+              >
+                <Img src={staticFile(beat.bgPanel)} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+              </div>
+              {/* Foreground razor-sharp armored self */}
+              <div
+                style={{
+                  position: 'absolute',
+                  right: isV ? '-4%' : '10%',
+                  bottom: isV ? '4%' : '0%',
+                  width: isV ? '88%' : '48%',
+                  height: isV ? '84%' : '90%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  filter: 'drop-shadow(0 36px 76px rgba(0,0,0,0.9))',
+                  transform: `translate(${fgDriftX}px, ${fgRise + floatY}px) scale(${zoom * voiceBreath})`,
+                  WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 85%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, black 0%, black 85%, transparent 100%)',
+                }}
+              >
+                <Img src={staticFile(activePanel)} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                {beat.panelHighlight ? (
+                  <Img
+                    src={staticFile(beat.panelHighlight)}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'contain',
+                      opacity: 0.16 + 0.82 * (0.5 + 0.5 * Math.sin((frame / fps) * 2.7)),
+                    }}
+                  />
+                ) : null}
+              </div>
+            </AbsoluteFill>
+          );
+        }
+
+        // 2. SPLIT COMPARE: Wrong Form (dimmed X) vs Right Form (bright ✓) side-by-side!
+        if (lay === 'split_compare' && beat.splitRightPanel) {
+          const slide = interpolate(enter, [0, 1], [34, 0]);
+          return (
+            <AbsoluteFill style={{ pointerEvents: 'none', flexDirection: isV ? 'column' : 'row', display: 'flex' }}>
+              <div
+                style={{
+                  flex: 1,
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: isV ? '120px 44px 18px' : '84px 28px 44px',
+                  filter: 'brightness(0.76) saturate(0.85)',
+                  transform: `translateX(${-slide}px)`,
+                }}
+              >
+                <Img src={staticFile(activePanel)} style={{ maxWidth: '94%', maxHeight: '94%', objectFit: 'contain' }} />
+                <Img
+                  src={staticFile('elements/x_mark_red.png')}
+                  style={{ position: 'absolute', right: isV ? 68 : 48, top: isV ? 140 : 108, width: 112, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.85))' }}
+                />
+              </div>
+              <div
+                style={{
+                  background: 'linear-gradient(90deg, rgba(225,29,72,0.85), rgba(16,185,129,0.9))',
+                  width: isV ? '100%' : 5,
+                  height: isV ? 5 : '100%',
+                  opacity: 0.85,
+                }}
+              />
+              <div
+                style={{
+                  flex: 1,
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: isV ? '18px 44px 86px' : '84px 28px 44px',
+                  filter: 'drop-shadow(0 24px 48px rgba(0,0,0,0.85))',
+                  transform: `translateX(${slide}px) scale(${1.0 + sProg * 0.04})`,
+                }}
+              >
+                <Img src={staticFile(beat.splitRightPanel)} style={{ maxWidth: '94%', maxHeight: '94%', objectFit: 'contain' }} />
+                <Img
+                  src={staticFile('elements/check_mark_green.png')}
+                  style={{ position: 'absolute', right: isV ? 68 : 48, top: isV ? 38 : 108, width: 116, filter: 'drop-shadow(0 8px 18px rgba(0,0,0,0.85))' }}
+                />
+              </div>
+            </AbsoluteFill>
+          );
+        }
+
+        // 3. STANDARD / ANATOMY SPOTLIGHT / DRAMATIC CLOSE-CUT / IMPACT STRIKE
+        const isSpot = lay === 'anatomy_spotlight';
+        const isClose = lay === 'dramatic_close_cut';
+        const isImpact = lay === 'impact_strike';
+        const impactPunch = isImpact && sFrame < 6 ? interpolate(sFrame, [0, 6], [1.09, 1.0]) : 1.0;
+
+        return (
+          <AbsoluteFill
             style={{
-              width: isV ? '100%' : undefined,
-              height: isV ? undefined : '100%',
-              maxHeight: '100%',
-              maxWidth: '100%',
-              objectFit: 'contain',
-              display: 'block',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: isV ? '150px 36px 50px' : '98px 120px 36px',
             }}
-          />
-          {/* Exact anatomical crimson muscle highlight slowly flickering/breathing (NO blurry blobs, NO red circles!) */}
-          {beat.panelHighlight && !showAlt ? (
-            <Img
-              src={staticFile(beat.panelHighlight)}
+          >
+            {/* Subtle 2-frame cinema flash on impact_strike cuts */}
+            {isImpact && sFrame < 3 && (
+              <AbsoluteFill style={{ backgroundColor: '#FFFFFF', opacity: (3 - sFrame) * 0.14, pointerEvents: 'none', zIndex: 4 }} />
+            )}
+            <div
               style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-                opacity: 0.14 + 0.80 * (0.5 + 0.5 * Math.sin((frame / fps) * 2.55)),
-                pointerEvents: 'none',
+                position: 'relative',
+                width: isV ? `${(beat.scale ?? 0.95) * (isClose ? 116 : 100)}%` : undefined,
+                height: isV ? undefined : '88%',
+                maxHeight: isV ? (isClose ? '100%' : '86%') : '90%',
+                maxWidth: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transform: `translate(${camX + (isClose ? (bIdx % 2 === 0 ? 34 : -34) : 0)}px, ${(beat.yOffset ?? 24) + (isClose ? 130 : 0) + floatY + camY + repShiftY}px) scale(${zoom * voiceBreath * impactPunch * (0.965 + 0.035 * enter)})`,
+                filter: 'drop-shadow(0 28px 60px rgba(0,0,0,0.65))',
+                WebkitMaskImage: beat.featherEdge || isClose
+                  ? 'linear-gradient(to bottom, black 0%, black 86%, transparent 100%)'
+                  : undefined,
+                maskImage: beat.featherEdge || isClose
+                  ? 'linear-gradient(to bottom, black 0%, black 86%, transparent 100%)'
+                  : undefined,
               }}
-            />
-          ) : null}
-        </div>
-      </AbsoluteFill>
+            >
+              <Img
+                src={staticFile(activePanel)}
+                style={{
+                  width: isV ? '100%' : undefined,
+                  height: isV ? undefined : '100%',
+                  maxHeight: '100%',
+                  maxWidth: '100%',
+                  objectFit: 'contain',
+                  display: 'block',
+                  filter: isSpot ? 'brightness(0.66) contrast(1.12)' : undefined,
+                }}
+              />
+              {/* Exact anatomical crimson muscle highlight slowly flickering/breathing (blazes bright on anatomy_spotlight!) */}
+              {beat.panelHighlight && !showAlt ? (
+                <Img
+                  src={staticFile(beat.panelHighlight)}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    opacity: isSpot
+                      ? 0.42 + 0.56 * (0.5 + 0.5 * Math.sin((frame / fps) * 2.85))
+                      : 0.14 + 0.80 * (0.5 + 0.5 * Math.sin((frame / fps) * 2.55)),
+                    filter: isSpot ? 'saturate(1.35) contrast(1.18)' : undefined,
+                    pointerEvents: 'none',
+                  }}
+                />
+              ) : null}
+            </div>
+          </AbsoluteFill>
+        );
+      })()}
 
       {/* Foreground animated custom ink elements (45°/90° angle guides, X/check ink slashes!) */}
       {beat.elements?.filter((el) => !el.behind).map((el, idx) => {
@@ -577,24 +725,25 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         />
       </div>
 
-      {/* Audio: Crisp Voiceover + Dark Beat (0.18) + Gentle Soft Whoosh Transitions */}
+      {/* Audio: Studio-Mastered Voiceover + Bespoke Cinema Sub-Bass Drone (or fallback loop) */}
       {job.audioFile ? <Audio src={staticFile(job.audioFile)} volume={1.0} /> : null}
-      {(job.video?.bg_beat_volume ?? 0.18) > 0 ? (
-        <Loop durationInFrames={fps * 36}>
-          <Audio src={staticFile('audio/bg_beat.wav')} volume={job.video?.bg_beat_volume ?? 0.18} />
-        </Loop>
-      ) : null}
-      {(job.video?.ambient_volume ?? 0) > 0 ? (
-        <Loop durationInFrames={fps * 66}>
-          <Audio src={staticFile('audio/ambient_bed.wav')} volume={job.video?.ambient_volume ?? 0} />
-        </Loop>
-      ) : null}
-      {scenes.map((sc, idx) =>
-        idx > 0 ? (
-          <Sequence key={idx} from={Math.max(0, Math.round((sc.start - 0.12) * fps))} durationInFrames={20}>
-            <Audio src={staticFile('audio/soft_whoosh.wav')} volume={job.video?.whoosh_volume ?? 0.16} />
-          </Sequence>
-        ) : null
+      {job.cinemaBedFile ? (
+        <Audio src={staticFile(job.cinemaBedFile)} volume={0.42} />
+      ) : (
+        <>
+          {(job.video?.bg_beat_volume ?? 0.18) > 0 ? (
+            <Loop durationInFrames={fps * 36}>
+              <Audio src={staticFile('audio/bg_beat.wav')} volume={job.video?.bg_beat_volume ?? 0.18} />
+            </Loop>
+          ) : null}
+          {scenes.map((sc, idx) =>
+            idx > 0 ? (
+              <Sequence key={idx} from={Math.max(0, Math.round((sc.start - 0.12) * fps))} durationInFrames={20}>
+                <Audio src={staticFile('audio/soft_whoosh.wav')} volume={job.video?.whoosh_volume ?? 0.16} />
+              </Sequence>
+            ) : null
+          )}
+        </>
       )}
     </AbsoluteFill>
   );
