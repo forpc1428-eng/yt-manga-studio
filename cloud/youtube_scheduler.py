@@ -123,6 +123,9 @@ def collect_candidates(drive, root_id: str, sub: str, kind: str) -> list[dict]:
     for f in files:
         if not f["name"].endswith("_meta.json"):
             continue
+        # Fast filter: only scan new timestamped slug files (YYYY-MM-DD_HH-MM_*) so we skip 140+ legacy files
+        if not f["name"][:4].isdigit():
+            continue
         mp4_name = f["name"].replace("_meta.json", ".mp4")
         if mp4_name not in by_name:
             continue
