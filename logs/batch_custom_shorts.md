@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (6/20 OK · 0 failed)
+# Batch Progress — `short_30s` (9/20 OK · 0 failed)
 - Started UTC: `2026-12-23T20:13:43Z`
-- Updated UTC: `2026-12-23T20:26:43Z`
+- Updated UTC: `2026-12-23T20:33:45Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/20` **Stop Doing Push-Ups Like This (3-Sec Fix)** (132.0s) — [Drive](https://drive.google.com/file/d/1bSrSKP4KtHFDTcX4_Kxfao_DbSfMa-bf/view?usp=drivesdk)
@@ -9,3 +9,6 @@
 - ✅ `04/20` **Wider Shoulders Without Heavy Presses** (117.6s) — [Drive](https://drive.google.com/file/d/1hv61MMCTX0gaBSWjZ6bpT3dAN5uoP7ZN/view?usp=drivesdk)
 - ✅ `05/20` **Pull-Ups Not Growing Your Back? Fix This** (118.6s) — [Drive](https://drive.google.com/file/d/1JCX-5069BtrjNSCEFWkh52qzYYwE8Xvn/view?usp=drivesdk)
 - ✅ `06/20` **Bodyweight Leg Day That Builds Real Quads** (161.9s) — [Drive](https://drive.google.com/file/d/1CzgUPEPA7kjhsgnXSP1ZsjVLJXwXFxo_/view?usp=drivesdk)
+- ✅ `07/20` **Stop Doing Sit-Ups (Build Fighter Abs)** (122.2s) — [Drive](https://drive.google.com/file/d/15OnrS6I2jAsz2MB3NB-CH3vnNOXz1DUi/view?usp=drivesdk)
+- ✅ `08/20` **Fix Rounded Posture in 60 Seconds Daily** (137.2s) — [Drive](https://drive.google.com/file/d/13VYx2hmFFYprqroBNHCvAY04mDFtAMkV/view?usp=drivesdk)
+- ✅ `09/20` **Bigger Arms at Home (No Gym Needed)** (160.1s) — [Drive](https://drive.google.com/file/d/1j7W9kbgjCxDHB75sQKzp3j6Ol-RSKzk7/view?usp=drivesdk)
