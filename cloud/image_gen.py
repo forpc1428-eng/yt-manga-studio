@@ -188,8 +188,151 @@ def _try_pollinations_flux(prompt: str, seed: int, orientation: str, out_path: s
     return ""
 
 
-# Curated Chest_Simplified_30s-identical transparent manga poses + REAL moving rep pairs + red ink cues
+# Curated Chest_Simplified_30s-identical transparent manga poses + NEW 2K balanced athletic pack + pixel-locked *_red.png pairs!
 CHAR_LIBRARY_BEATS = {
+    # --- NEW 2K BALANCED ATHLETIC-MUSCULAR FLAGSHIP PACK (PREFERRED!) ---
+    "ath_hero": {
+        "panel": "char_pack/ath_chest_hero_stance.png",
+        "panelHighlight": "char_pack/ath_chest_hero_stance_red.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 30, "featherEdge": True,
+    },
+    "ath_side_chest": {
+        "panel": "char_pack/ath_side_chest_flex.png",
+        "panelHighlight": "char_pack/ath_side_chest_flex_red.png",
+        "scale": 0.88, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 30, "featherEdge": True,
+    },
+    "ath_front_bicep": {
+        "panel": "char_pack/ath_front_double_bicep.png",
+        "panelHighlight": "char_pack/ath_front_double_bicep_red.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 28, "featherEdge": True,
+    },
+    "ath_rear_bicep": {
+        "panel": "char_pack/ath_rear_double_bicep.png",
+        "panelHighlight": "char_pack/ath_rear_double_bicep_red.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 28, "featherEdge": True,
+    },
+    "ath_most_muscular": {
+        "panel": "char_pack/ath_chest_most_muscular.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 28, "featherEdge": True,
+    },
+    "ath2_pushup": {
+        "panel": "char_pack/ath2_pushup_top.png",
+        "panelAlt": "char_pack/ath2_pushup_bottom.png",
+        "repSec": 2.2,
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24,
+        "arrows": [{"x": 66, "y": 30, "rotate": 112, "size": 125, "bob": True}],
+    },
+    "ath2_pushup_bottom": {
+        "panel": "char_pack/ath2_pushup_bottom.png",
+        "scale": 0.92, "zoomFrom": 0.96, "zoomTo": 1.04, "yOffset": 20,
+    },
+    "ath3_wide_pushup": {
+        "panel": "char_pack/ath3_wide_pushup_top.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
+    },
+    "ath3_archer_pushup": {
+        "panel": "char_pack/ath3_archer_pushup_left.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
+    },
+    "ath3_decline_pushup": {
+        "panel": "char_pack/ath3_decline_pushup_top.png",
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24,
+    },
+    "ath3_one_arm_pushup": {
+        "panel": "char_pack/ath3_one_arm_pushup.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
+    },
+    "ath2_diamond_pushup": {
+        "panel": "char_pack/ath2_diamond_pushup_top.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
+    },
+    "ath2_chest_dip": {
+        "panel": "char_pack/ath2_chest_dip_bottom.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath2_pullup": {
+        "panel": "char_pack/ath2_pullup_deadhang.png",
+        "panelAlt": "char_pack/ath2_pullup_top.png",
+        "repSec": 2.4,
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+    },
+    "ath2_rear_lat_spread": {
+        "panel": "char_pack/ath2_rear_lat_spread.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_ohp": {
+        "panel": "char_pack/ath2_ohp_barbell_top.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath2_lateral_raise": {
+        "panel": "char_pack/ath2_lateral_raise_peak.png",
+        "scale": 0.96, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 20, "featherEdge": True,
+    },
+    "ath2_bicep_curl": {
+        "panel": "char_pack/ath2_bicep_curl_peak.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_side_tricep": {
+        "panel": "char_pack/ath2_side_tricep_flex.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 26, "featherEdge": True,
+    },
+    "ath2_deadlift": {
+        "panel": "char_pack/ath2_deadlift_lockout.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_row": {
+        "panel": "char_pack/ath2_bent_over_row_pull.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_squat": {
+        "panel": "char_pack/ath2_deep_squat.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_split_squat": {
+        "panel": "char_pack/ath2_bulgarian_split_squat.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_plank": {
+        "panel": "char_pack/ath2_plank_rigid.png",
+        "scale": 0.95, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22,
+    },
+    "ath2_leg_raise": {
+        "panel": "char_pack/ath2_hanging_leg_raise.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 18, "featherEdge": True,
+    },
+    "ath2_handstand": {
+        "panel": "char_pack/ath2_handstand_hold.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 18, "featherEdge": True,
+    },
+    "ath2_l_sit": {
+        "panel": "char_pack/ath2_l_sit_parallette.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath2_incline_db": {
+        "panel": "char_pack/ath2_incline_db_press_top.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 22, "featherEdge": True,
+    },
+    "ath2_cable_fly": {
+        "panel": "char_pack/ath2_cable_fly_squeeze.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_arms_crossed": {
+        "panel": "char_pack/ath2_arms_crossed_stoic.png",
+        "scale": 0.90, "zoomFrom": 1.0, "zoomTo": 1.08, "yOffset": 30, "featherEdge": True,
+    },
+    "ath2_boxing_guard": {
+        "panel": "char_pack/ath2_boxing_guard.png",
+        "scale": 0.92, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_boxing_jab": {
+        "panel": "char_pack/ath2_boxing_jab.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    "ath2_boxing_uppercut": {
+        "panel": "char_pack/ath2_boxing_uppercut.png",
+        "scale": 0.94, "zoomFrom": 1.0, "zoomTo": 1.07, "yOffset": 24, "featherEdge": True,
+    },
+    # --- CLASSIC CURATED PACK (secondary variety & fallbacks) ---
     "hook_chest": {
         "panel": "char_pack/fatty_chest.png",
         "panelAlt": "char_pack/muscular_chest.png",
@@ -329,9 +472,9 @@ CHAR_LIBRARY_BEATS = {
     },
 }
 
-DEFAULT_BEAT_SEQUENCE = ["hook_chest", "mirror", "coach", "pushup_front", "pushup_side", "incline", "cable", "hero"]
-ALT_HOOKS = ["hook_chest", "hero", "skinny_front", "hero_full", "point", "boxing_guard"]
-ALT_OUTROS = ["hero", "hero_full", "hero_front", "chill", "reasoning"]
+DEFAULT_BEAT_SEQUENCE = ["ath_hero", "ath2_pushup", "ath_side_chest", "ath2_pullup", "ath_front_bicep", "ath_rear_bicep", "ath2_chest_dip", "ath2_arms_crossed"]
+ALT_HOOKS = ["ath_hero", "ath_most_muscular", "ath_side_chest", "ath2_boxing_guard", "ath_front_bicep", "ath_rear_bicep"]
+ALT_OUTROS = ["ath2_arms_crossed", "ath_hero", "ath_rear_bicep", "ath2_rear_lat_spread", "ath_most_muscular"]
 
 
 def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available: set[str], used_keys: list[str], topic_seed: int = 0) -> dict:

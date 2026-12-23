@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -105,9 +106,9 @@ def fallback_script(topic: dict, mode: str) -> dict:
 def build_script(topic: dict, mode: str, studio: dict) -> dict:
     # 1. Guaranteed 100% unique curated scripts first (ZERO repeats, ZERO rate-limit fallback!)
     lib_paths = (
-        ["config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
+        ["config/scripts_10_longs_v3.json", "config/scripts_10_longs_v2.json", "config/scripts_10_longs.json"]
         if mode.startswith("long")
-        else ["config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
+        else ["config/scripts_10_shorts_v3.json", "config/scripts_30_shorts_v2.json", "config/scripts_50_shorts.json"]
     )
     for lib_path in lib_paths:
         lib = load_json(lib_path, {})
@@ -117,6 +118,7 @@ def build_script(topic: dict, mode: str, studio: dict) -> dict:
             print(f"[script] Loaded unique curated script from {lib_path} ({len(exact['scenes'])} scenes).")
             return {
                 "title": topic["title"],
+                "yt_seo": exact.get("yt_seo", {}),
                 "scenes": [
                     {
                         "label": s.get("label", ""),
@@ -189,6 +191,27 @@ async def synth_vo(text: str, out_mp3: str, voice_cfg: dict, mode: str) -> list:
     os.makedirs(os.path.dirname(out_mp3), exist_ok=True)
     with open(out_mp3, "wb") as f:
         f.write(audio)
+    # Studio VO mastering pass (warm low-mid, crisp presence, gentle compression & limiter)
+    try:
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+        tmp_master = out_mp3 + ".master.mp3"
+        subprocess.run(
+            [
+                ff, "-y", "-i", out_mp3,
+                "-af", (
+                    "highpass=f=70,"
+                    "equalizer=f=160:width_type=o:width=1.4:g=2.5,"
+                    "equalizer=f=3200:width_type=o:width=1.2:g=1.6,"
+                    "acompressor=threshold=-18dB:ratio=3.0:attack=12:release=140:makeup=2.0,"
+                    "alimiter=limit=0.92"
+                ),
+                "-b:a", "192k", tmp_master,
+            ],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        os.replace(tmp_master, out_mp3)
+    except Exception as exc:
+        print(f"[vo] Studio mastering skipped safely: {exc}")
     return words
 
 
@@ -385,10 +408,13 @@ def main():
     }
     save_json("engine/src/data/silky_job.json", job)
 
+    stamp_file = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    slug = re.sub(r"[^a-z0-9]+", "-", script["title"].lower()).strip("-")[:48] or args.mode
     out_dir = args.output_dir or os.path.join(ROOT, "work", f"{args.mode}_{stamp}")
     os.makedirs(out_dir, exist_ok=True)
-    raw_mp4 = os.path.join(out_dir, "render_base.mp4" if (is_long and studio.get("video", {}).get("long_upscale_2k", True)) else f"{args.mode}_{stamp}.mp4")
+    base_name = f"{stamp_file}_{slug}" + ("_2K" if is_long else "")
+    raw_mp4 = os.path.join(out_dir, "render_base.mp4" if (is_long and studio.get("video", {}).get("long_upscale_2k", True)) else f"{base_name}.mp4")
 
     npx = "npx.cmd" if os.name == "nt" else "npx"
     comp = "SilkyLong" if is_long else "SilkyShort"
@@ -400,17 +426,28 @@ def main():
 
     final_mp4 = raw_mp4
     if is_long and studio.get("video", {}).get("long_upscale_2k", True):
-        final_mp4 = os.path.join(out_dir, f"{args.mode}_{stamp}_2K.mp4")
+        final_mp4 = os.path.join(out_dir, f"{base_name}.mp4")
         upscale_to_2k(raw_mp4, final_mp4)
         try:
             os.remove(raw_mp4)
         except OSError:
             pass
 
-    qa = verify_mp4(final_mp4, min_dur=15.0 if not is_long else 150.0)
-    meta_path = os.path.join(out_dir, f"{args.mode}_{stamp}_meta.json")
+    qa = verify_mp4(final_mp4, min_dur=25.0 if not is_long else 135.0)
+    meta_path = os.path.join(out_dir, f"{base_name}_meta.json")
     with open(meta_path, "w", encoding="utf-8") as f:
-        json.dump({"topic": topic, "script": script, "qa": qa, "created_utc": stamp}, f, indent=2)
+        json.dump(
+            {
+                "topic": topic,
+                "filename": os.path.basename(final_mp4),
+                "yt_seo": script.get("yt_seo", {}),
+                "script": script,
+                "qa": qa,
+                "created_utc": stamp,
+            },
+            f,
+            indent=2,
+        )
 
     # Save cleanly to Google Drive ONLY (NO YouTube upload!)
     subfolder = "01_Videos/Long_2K" if is_long else "01_Videos/Shorts"

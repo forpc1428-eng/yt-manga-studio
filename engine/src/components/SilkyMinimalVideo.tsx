@@ -153,6 +153,35 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         }}
       />
 
+      {/* Subtle drifting violet/crimson ambient motes (lightweight pure CSS, zero SVG lag!) */}
+      <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
+        {Array.from({ length: 18 }).map((_, i) => {
+          const s1 = Math.sin(i * 12.9898) * 43758.5453;
+          const s2 = Math.sin(i * 78.233 + 1.1) * 43758.5453;
+          const r1 = s1 - Math.floor(s1);
+          const r2 = s2 - Math.floor(s2);
+          const y = ((r2 * 100 - t * (2.6 + r1 * 3.8)) % 100 + 100) % 100;
+          const x = 6 + r1 * 88 + Math.sin(t * 0.8 + i) * 1.4;
+          const isCrim = i % 5 === 0;
+          return (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: `${x}%`,
+                top: `${y}%`,
+                width: 3 + (i % 3) * 1.5,
+                height: 3 + (i % 3) * 1.5,
+                borderRadius: '50%',
+                background: isCrim ? '#FF4D6D' : '#C084FC',
+                opacity: 0.1 + r2 * 0.2,
+                boxShadow: isCrim ? '0 0 10px rgba(225,29,72,0.5)' : '0 0 8px rgba(192,132,252,0.4)',
+              }}
+            />
+          );
+        })}
+      </AbsoluteFill>
+
       {job.bgVideo ? (
         <AbsoluteFill style={{ opacity: 0.28 }}>
           <Loop durationInFrames={fps * 15}>
@@ -389,6 +418,34 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
           )}
         </AbsoluteFill>
       ) : null}
+
+      {/* Cinema velvet top/bottom vignette + razor-thin progress hairline */}
+      <AbsoluteFill
+        style={{
+          pointerEvents: 'none',
+          background:
+            'linear-gradient(to bottom, rgba(3,0,8,0.55) 0%, rgba(3,0,8,0) 14%, rgba(3,0,8,0) 80%, rgba(3,0,8,0.78) 100%)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 4,
+          backgroundColor: 'rgba(255,255,255,0.08)',
+          pointerEvents: 'none',
+        }}
+      >
+        <div
+          style={{
+            height: '100%',
+            width: `${Math.min(100, Math.max(0, (t / Math.max(1, dur)) * 100))}%`,
+            background: 'linear-gradient(90deg, #9333EA 0%, #E11D48 100%)',
+          }}
+        />
+      </div>
 
       {/* Audio: Crisp Voiceover + Dark Beat (0.18) + Gentle Soft Whoosh Transitions */}
       {job.audioFile ? <Audio src={staticFile(job.audioFile)} volume={1.0} /> : null}
