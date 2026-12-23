@@ -1,6 +1,6 @@
-# Batch Progress — `short_30s` (15/20 OK · 0 failed)
+# Batch Progress — `short_30s` (18/20 OK · 0 failed)
 - Started UTC: `2026-12-23T20:13:43Z`
-- Updated UTC: `2026-12-23T20:45:41Z`
+- Updated UTC: `2026-12-23T20:51:41Z`
 - Delivery: Drive-only (zero YouTube, 100% unique scripts, Anti-Glitch QA Gate ON)
 
 - ✅ `01/20` **Stop Doing Push-Ups Like This (3-Sec Fix)** (132.0s) — [Drive](https://drive.google.com/file/d/1bSrSKP4KtHFDTcX4_Kxfao_DbSfMa-bf/view?usp=drivesdk)
@@ -18,3 +18,6 @@
 - ✅ `13/20` **Why Your Chest Never Grows on Dips** (133.5s) — [Drive](https://drive.google.com/file/d/1XSaBaqZNfl63mvnaLalPnMh37XO3kSqO/view?usp=drivesdk)
 - ✅ `14/20` **How to Unlock Your First Bar Muscle-Up** (100.9s) — [Drive](https://drive.google.com/file/d/1zquuqkeK_WcbSnXKlVoxsRFvqzj4ygDR/view?usp=drivesdk)
 - ✅ `15/20` **3 Reasons Your Abs Still Aren't Showing** (111.7s) — [Drive](https://drive.google.com/file/d/1ZFmKMS0H295ozmPIlGC1oU3rZHYX098K/view?usp=drivesdk)
+- ✅ `16/20` **Barefoot Training: The Hidden Strength Hack** (132.9s) — [Drive](https://drive.google.com/file/d/1QKxwfakbJV1Esk753PXIrjJPVM1aW7IO/view?usp=drivesdk)
+- ✅ `17/20` **Boxing Defense: Slip Like a Ghost in 30s** (99.6s) — [Drive](https://drive.google.com/file/d/1Tu0q6t8UPJEkVp6xEnJ_zVXhMjA6SdxW/view?usp=drivesdk)
+- ✅ `18/20` **The Deadlift Mistake Wrecking Your Lower Back** (125.6s) — [Drive](https://drive.google.com/file/d/1YxAc0y2C9-dfRE-9TbVWfcwLON7MiDA8/view?usp=drivesdk)
