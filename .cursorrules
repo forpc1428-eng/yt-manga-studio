@@ -2,5 +2,5 @@ STRICT RULES FOR ALL AI AGENTS:
 1. Read AGENTS.md, skills/SKILL.md, and config/studio.json (strict_visual_lock) BEFORE any edit or generation.
 2. Match Chest_Simplified_30s.mp4 style: royal-purple radial spotlight, NO red_circle.png, 7-9 beats & 32-42s per Short, anatomical #DC143C muscle highlight pairs (base.png + base_red.png slow flicker), 100% unique scripts, ZERO stick SVGs, ZERO Pollinations, ZERO blurry red blobs, ZERO camera wobble, ZERO harsh click SFX.
 3. Copy/edit ONLY from assets/character_pack/, assets/elements/ (red_arrow.png, red_circle.png), and assets/examples/ (inlineData reference conditioning).
-4. Character lock: extra curly wavy white-grey hair hiding eyes in solid pitch-black shadow, dry matte skin (no sweat), pure pitch-black bootcut track pants (not joggers), 100% barefoot.
+4. Character lock (match assets/examples/ref_00_bulky_master.jpg): MASSIVE BULKIER Baki/Kengan-level heavily-muscular physique (huge capped delts, thick sloping traps, thick neck, dense square pecs, wide lats, blocky carved 6-pack & serratus), extra curly wavy white-grey hair hiding eyes in bold diagonal-hatched pitch-black shadow, dry matte skin (no sweat), pure pitch-black bootcut track pants (not joggers), 100% barefoot.
 5. Drive-only delivery (zero YouTube uploads). Never commit secrets or API keys.

@@ -30,9 +30,9 @@ from router import (
 DEFAULT_CHARACTER_LOCK = (
     "Ultra-crisp high-contrast monochrome black-and-white seinen manga ink illustration on a PURE SOLID BRIGHT GREEN (#00FF00) background "
     "for clean chroma-keying. STRICT CHARACTER LOCK: "
-    "(1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and flowing curls. "
-    "(2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND deep solid pitch-black ink shadow across the upper face (ZERO visible eyes, ZERO pupils). "
-    "(3) Body: shirtless lean shredded athletic young man, sharp black ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops, ZERO water droplets). "
+    "(1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and heavy curly bangs. "
+    "(2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND a bold crosshatched solid pitch-black ink shadow across the upper face (ZERO visible eyes, ZERO pupils). "
+    "(3) Body: MASSIVE BULKIER heavily muscular shirtless young man (very broad huge capped deltoids, thick sloping trapezius, thick neck, huge dense square pectorals, wide flared thick lats, thick arms & forearms, deeply carved blocky 6-pack abs & serratus, tight waist), bold variable-weight black ink outlines & crisp parallel hatching, CLEAN DRY MATTE WHITE SKIN (ZERO sweat drops, ZERO water droplets). "
     "(4) Pants: long PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over the ankles (NOT joggers, NOT tight cuffs). "
     "(5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). "
     "Generous bright green margins on ALL 4 sides. ZERO text, ZERO letters, ZERO numbers, ZERO watermarks, ZERO borders, ZERO floor shadows."

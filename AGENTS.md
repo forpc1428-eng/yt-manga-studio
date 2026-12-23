@@ -14,15 +14,16 @@ Read `config/studio.json -> strict_visual_lock` before generating or editing ANY
   - Always reuse/copy/edit from the user's own provided library:
     - `assets/character_pack/` (25 transparent chroma-keyed seinen manga poses + 5 aligned moving rep pairs)
     - `assets/elements/` (hand-inked `red_arrow.png` & `red_circle.png`)
-    - `assets/examples/` (`ref_01_hero.jpg`, `ref_02_pushup.jpg` attached via `inlineData` for every Gemini Image edit/generation)
+    - `assets/examples/` (`ref_00_bulky_master.jpg`, `ref_01_hero.jpg`, `ref_02_pushup.jpg` attached via `inlineData` for every Gemini Image edit/generation)
   - When making small pose/prop edits for a new topic or niche, **edit/condition directly from those exact reference assets** — never invent a new character, never generate photorealistic images, never generate colored anime characters.
-- **Character Lock (Non-Negotiable):**
-  1. **Hair:** Extra curly & wavy thick white-grey/silver seinen manga hair.
-  2. **Eyes:** Completely hidden inside curly bangs + solid pitch-black shadow (**zero visible eyes**).
-  3. **Skin:** Clean dry matte skin (**zero sweat drops / zero water droplets**).
-  4. **Pants:** Pure pitch-black (`#000000`) **bootcut track pants** flared slightly at the ankle (**never joggers**).
-  5. **Feet:** **100% barefoot** (zero shoes, zero socks).
-  6. **Ink:** High-contrast monochrome black-and-white ink crosshatching on pure `#00FF00` green screen (cleanly chroma-keyed & despilled).
+- **Character Lock (Non-Negotiable — Match `ref_00_bulky_master.jpg` EXACTLY):**
+  1. **Physique:** **MASSIVE BULKIER** Baki/Kengan-level heavily-muscular young man — HUGE capped round delts, THICK sloping traps, thick muscular neck, massive dense square pecs, wide thick flared lats, thick bulky arms/forearms, blocky deeply carved 6-pack abs & serratus, tight waist (NEVER skinny or lean-only!).
+  2. **Hair:** Extra curly & wavy thick white-grey/silver seinen manga hair.
+  3. **Eyes:** Completely hidden inside curly bangs + **bold diagonal-hatched pitch-black shadow** (**zero visible eyes**).
+  4. **Skin:** Clean dry matte skin (**zero sweat drops / zero water droplets**).
+  5. **Pants:** Pure pitch-black (`#000000`) **bootcut track pants** flared slightly at the ankle (**never joggers**).
+  6. **Feet:** **100% barefoot** (zero shoes, zero socks).
+  7. **Ink:** High-contrast monochrome black-and-white ink crosshatching on pure `#00FF00` green screen (cleanly chroma-keyed & despilled).
 - **Hard Bans (NEVER DO):**
   - ❌ **NO floating red dashed circles (`red_circle.png` PERMANENTLY BANNED!)**
   - ❌ **NO blurry red screen blotches / fake glowing blobs** (`allow_red_screen_spots: false`)

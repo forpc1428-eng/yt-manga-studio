@@ -45,7 +45,7 @@
     "drive_images_subfolder": "Generated_Images",
     "free_image_fallback": false,
     "style_examples_dir": "assets/examples",
-    "character_lock": "Ultra-crisp high-contrast monochrome black-and-white seinen manga ink illustration on a PURE SOLID BRIGHT GREEN (#00FF00) background. STRICT CHARACTER LOCK: (1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and flowing curls. (2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND deep solid pitch-black ink shadow across upper face (ZERO visible eyes). (3) Body: shirtless lean shredded athletic young man, sharp ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops). (4) Pants: PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over ankles (NOT joggers). (5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). Generous bright green margins on ALL 4 sides. ZERO text, ZERO watermarks."
+    "character_lock": "Ultra-crisp high-contrast monochrome black-and-white seinen manga ink illustration on a PURE SOLID BRIGHT GREEN (#00FF00) background. STRICT CHARACTER LOCK (MATCH ref_00_bulky_master.jpg EXACTLY): (1) Hair: EXTRA CURLY AND VERY WAVY thick voluminous white-grey anime hair with abundant tight spirals and flowing curls. (2) Eyes: COMPLETELY HIDDEN inside thick curly bangs AND bold diagonal-hatched pitch-black ink shadow across upper face (ZERO visible eyes). (3) Body: MASSIVE BULKIER shirtless heavily-muscular young man (Baki/Kengan-level dense broad physique — HUGE capped round delts, THICK sloping traps, thick muscular neck, massive dense square pecs, wide thick flared lats, thick bulky arms and forearms, blocky deeply carved 6-pack abs and serratus, tight waist), sharp dynamic ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops). (4) Pants: PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared slightly over ankles (NOT joggers). (5) Feet: 100% BAREFOOT (ZERO shoes, ZERO socks). Generous bright green margins on ALL 4 sides. ZERO text, ZERO watermarks."
   },
   "strict_visual_lock": {
     "reference_video": "Chest_Simplified_30s.mp4",
@@ -60,12 +60,13 @@
     "style_refs_dir": "assets/examples",
     "background_gradient": "radial-gradient(circle at 50% 48%, rgba(74, 16, 128, 0.85) 0%, rgba(28, 4, 50, 0.94) 48%, #05000C 86%)",
     "character_rules": {
+      "physique": "MASSIVE BULKIER Baki/Kengan-level heavily-muscular young man matching ref_00_bulky_master.jpg (huge capped delts, thick sloping traps, thick neck, dense square pecs, wide thick lats, thick bulky arms/forearms, blocky carved 6-pack & serratus)",
       "hair": "Extra curly and wavy thick white-grey/silver seinen manga hair",
-      "eyes": "Completely hidden inside curly bangs and solid pitch-black shadow (zero visible eyes)",
+      "eyes": "Completely hidden inside curly bangs and bold diagonal-hatched pitch-black shadow (zero visible eyes)",
       "skin": "Clean dry matte skin (zero sweat drops, zero water droplets)",
       "pants": "Pure pitch-black (#000000) bootcut track pants flared slightly at ankle (never joggers)",
       "feet": "100% barefoot (zero shoes, zero socks)",
-      "shading": "Monochrome black-and-white ink crosshatching copied/edited strictly from assets/character_pack/ and assets/examples/",
+      "shading": "Monochrome black-and-white ink crosshatching matching assets/examples/ref_00_bulky_master.jpg",
       "framing": "88-98% width, maxHeight 86%, drop-shadow(0 28px 60px rgba(0,0,0,0.65)), bottom edge feather on standing shots"
     },
     "animation_rules": {

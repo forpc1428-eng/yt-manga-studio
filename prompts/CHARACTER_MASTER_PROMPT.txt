@@ -4,6 +4,7 @@ MANGA STUDIO — COMPLETE CHARACTER BUILD-UP & MASTER AI PROMPT BIBLE
 Reference Video : Chest_Simplified_30s.mp4
 Repo            : https://github.com/forpc1428-eng/yt-manga-studio
 Reference PNGs  :
+  - Bulky Ref   : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/examples/ref_00_bulky_master.jpg
   - Hero Ref    : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/examples/ref_01_hero.jpg
   - Pushup Ref  : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/examples/ref_02_pushup.jpg
   - Full-Body   : https://raw.githubusercontent.com/forpc1428-eng/yt-manga-studio/main/assets/character_pack/boxing_guard.png
@@ -15,9 +16,12 @@ Replace [POSE_NAME] with any line from POSE_NAMES_1000.txt.
 --------------------------------------------------------------------------------
 1. COMPLETE HEAD-TO-TOE CHARACTER BUILD-UP (LOCK 100% — NEVER ALTER)
 --------------------------------------------------------------------------------
-- ARCHETYPE     : Lean, shredded, stoic young male athlete (early 20s, ~180 cm,
-                  classic aesthetic V-taper seinen manga physique — NOT bloated
-                  bodybuilder, NOT skinny unless pose explicitly says "before/soft").
+- ARCHETYPE     : MASSIVE BULKIER heavily muscular, stoic young male fighter/
+                  athlete (early 20s, ~182 cm, Baki/Kengan-level dense broad
+                  seinen manga physique — HUGE capped delts, thick traps, thick
+                  neck, dense square pecs, wide thick lats, thick arms/forearms,
+                  blocky carved 6-pack, tight waist — NOT skinny, NOT lean-only
+                  unless pose explicitly says "before/soft").
 - ART STYLE     : High-contrast monochrome black-and-white seinen manga ink
                   illustration (clean crisp variable-weight black outer contours,
                   fine sharp directional crosshatching & stippling for muscle
@@ -28,23 +32,24 @@ Replace [POSE_NAME] with any line from POSE_NAMES_1000.txt.
                   and nape of neck. Heavy shaggy curly bangs hanging down low
                   over the forehead and completely covering the brow line.
 - EYES & FACE   : EYES COMPLETELY HIDDEN inside the thick curly bangs AND a
-                  solid, hard-edged pitch-black (#000000) ink shadow band
+                  bold diagonal-hatched pitch-black (#000000) ink shadow band
                   spanning across the entire upper face from temple to temple
                   (ZERO visible eyeballs, ZERO irises, ZERO pupils, ZERO eyebrows).
                   Sharp chiseled jaw, defined cheekbones, straight narrow nose
                   bridge emerging slightly below the shadow, calm closed neutral
                   stoic lips (never goofy grinning, never exaggerated screaming
                   unless pose explicitly requests effort/exhale).
-- NECK & TRAPS  : Thick athletic neck, crisp sternocleidomastoid tendons, sharp
-                  high-set trapezius sloping cleanly into broad rounded deltoids.
-- TORSO         : Shirtless lean shredded upper body. Sculpted squared pectorals
-                  with crisp separation line, clear anterior deltoid striations,
-                  wide flared lats creating a dramatic V-taper, deep tight serratus
-                  and obliques, sharply etched 6-pack abs, crisp lumbar/spinal
-                  groove on rear views.
-- ARMS & HANDS  : Defined vascular forearms, crisp biceps/triceps peak separation,
-                  clean anatomical 5-finger hands with sharp inked knuckles
-                  (NO extra fingers, NO melted hands).
+- NECK & TRAPS  : Very thick muscular neck, crisp sternocleidomastoid tendons,
+                  thick high sloping trapezius rising cleanly into HUGE broad
+                  capped rounded deltoids.
+- TORSO         : Shirtless MASSIVE BULKIER heavily-muscular upper body. Huge
+                  dense squared pectorals with crisp separation line, clear
+                  deltoid caps and striations, wide thick flared lats creating
+                  a massive V-taper, deep tight serratus and obliques, blocky
+                  deeply carved 6-pack abs, crisp lumbar/spinal groove on rear.
+- ARMS & HANDS  : Thick bulky muscular arms and forearms, crisp biceps/triceps
+                  peak separation, clean anatomical 5-finger hands with sharp
+                  inked knuckles (NO extra fingers, NO melted hands).
 - SKIN RULE     : CLEAN, DRY, MATTE WHITE-INKED SKIN ONLY.
                   ZERO sweat drops, ZERO water droplets, ZERO shiny oily specular
                   highlights, ZERO scars, ZERO tattoos, ZERO wounds, ZERO blood.
@@ -83,9 +88,12 @@ STRICT CHARACTER LOCK:
 2. Eyes: COMPLETELY HIDDEN inside the curly bangs AND a solid pitch-black
    (#000000) ink shadow across the entire upper face (ZERO visible eyes, ZERO
    pupils, ZERO irises). Sharp stoic jawline, straight nose, neutral calm lips.
-3. Body: Shirtless lean shredded athletic young man (~20s, V-taper), sharp black
-   ink crosshatching, CLEAN DRY MATTE SKIN (ZERO sweat drops, ZERO water
-   droplets, ZERO tattoos, ZERO scars).
+3. Body: MASSIVE BULKIER heavily muscular shirtless young man (Baki/Kengan-level
+   thickness: very broad huge capped deltoids, thick sloping trapezius, thick
+   neck, huge dense square pectorals, wide flared thick lats, thick powerful
+   arms & forearms, deeply carved blocky 6-pack abs & serratus, tight waist).
+   Bold variable-weight black ink outlines, crisp parallel directional hatching,
+   CLEAN DRY MATTE WHITE SKIN (ZERO sweat drops, ZERO tattoos, ZERO scars).
 4. Pants: Long PURE SOLID PITCH-BLACK (#000000) BOOTCUT TRACK PANTS flared
    slightly over the ankles (NO joggers, NO elastic cuffs, NO shorts, NO logos).
 5. Feet: 100% BAREFOOT with clean anatomical toes (NO shoes, NO socks).
