@@ -478,57 +478,127 @@ ALT_OUTROS = ["ath2_arms_crossed", "ath_hero", "ath_rear_bicep", "ath2_rear_lat_
 
 
 def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available: set[str], used_keys: list[str], topic_seed: int = 0) -> dict:
-    """Pick the best matching transparent manga pose + rep pair + arrows (ZERO stick SVGs ever!)."""
-    text = f"{scene.get('template', '')} {scene.get('imagePrompt', '')} {scene.get('narration', '')} {scene.get('label', '')}".lower()
+    """Pick the EXACT matching transparent manga pose for the spoken line (NEVER show push-up/chest during boxing/legs/back!)."""
+    tpl_exact = (scene.get("template") or "").strip().lower()
+    nar = (scene.get("narration") or "").lower()
+    lbl = (scene.get("label") or "").lower()
+    pr = (scene.get("imagePrompt") or "").lower()
+    text = f"{tpl_exact} {pr} {nar} {lbl}".strip()
+
+    # 1. STRICT RULE: If the script explicitly assigned a valid template pose, ALWAYS lock to it FIRST!
+    #    (Stops stray words like "push off your back foot" or "elbow" from hijacking boxing/back/leg shots!)
+    exact_hit = None
+    if tpl_exact in CHAR_LIBRARY_BEATS and CHAR_LIBRARY_BEATS[tpl_exact]["panel"] in available:
+        exact_hit = tpl_exact
+
+    # 2. Build domain-aware candidate list (strictly honoring boxing / legs / core / back / shoulders / chest)
+    is_boxing_scene = any(k in text for k in ("boxing", "jab", "uppercut", "hook", "sparring", "punch", "slip", "guard", "shadowbox"))
+    is_leg_scene = any(k in text for k in ("split squat", "squat", "quad", "glute", "hamstring", "calf", "calves", "leg day", "leg workout"))
+    is_core_scene = any(k in text for k in ("l-sit", "l sit", "leg raise", "plank", "hollow body", "six-pack", "crunch", "abs "))
+    is_back_scene = any(k in text for k in ("pull-up", "pullup", "lat ", "lats", "v-taper", "vtaper", "dead hang", "barbell row", "row ", "chin-up"))
+    is_delt_scene = any(k in text for k in ("lateral raise", "side delt", "rear delt", "overhead press", "pike push", "capped", "3d delt"))
 
     candidates = []
-    tpl_exact = (scene.get("template") or "").strip().lower()
-    if tpl_exact in CHAR_LIBRARY_BEATS:
-        candidates.append(tpl_exact)
-    if scene_idx == 0:
-        if any(k in text for k in ("box", "jab", "punch", "guard", "slip", "reflex")):
-            candidates = ["boxing_guard", "boxing_jab", "hero"]
+    if exact_hit:
+        candidates.append(exact_hit)
+
+    if is_boxing_scene:
+        if any(k in text for k in ("uppercut", "hook")):
+            candidates.extend(["ath2_boxing_uppercut", "ath2_boxing_jab", "ath2_boxing_guard", "boxing_slip", "boxing_jab", "boxing_guard"])
+        elif any(k in text for k in ("jab", "cross", "punch", "strike", "launch")):
+            candidates.extend(["ath2_boxing_jab", "ath2_boxing_uppercut", "ath2_boxing_guard", "boxing_jab", "boxing_slip", "boxing_guard"])
         else:
-            start_i = topic_seed % len(ALT_HOOKS)
-            candidates = ALT_HOOKS[start_i:] + ALT_HOOKS[:start_i]
-    elif scene_idx == total_scenes - 1:
+            candidates.extend(["ath2_boxing_guard", "boxing_slip", "ath2_boxing_jab", "ath2_boxing_uppercut", "boxing_guard"])
+    elif is_leg_scene:
+        if "split" in text or "single-leg" in text or "lunge" in text:
+            candidates.extend(["ath2_split_squat", "ath2_squat", "ath2_deadlift", "ath2_arms_crossed"])
+        else:
+            candidates.extend(["ath2_squat", "ath2_split_squat", "ath2_deadlift", "ath2_arms_crossed"])
+    elif is_core_scene:
+        if "l-sit" in text or "l sit" in text:
+            candidates.extend(["ath2_l_sit", "ath2_leg_raise", "ath2_plank", "core"])
+        elif "leg raise" in text or "hanging" in text:
+            candidates.extend(["ath2_leg_raise", "ath2_l_sit", "ath2_plank", "core"])
+        else:
+            candidates.extend(["ath2_plank", "ath2_l_sit", "ath2_leg_raise", "core"])
+    elif is_back_scene:
+        if "row" in text:
+            candidates.extend(["ath2_row", "ath2_rear_lat_spread", "ath_rear_bicep", "ath2_pullup", "back_lats"])
+        elif "spread" in text or "wing" in text or "v-taper" in text:
+            candidates.extend(["ath2_rear_lat_spread", "ath_rear_bicep", "ath2_pullup", "ath2_row", "back_lats"])
+        else:
+            candidates.extend(["ath2_pullup", "ath_rear_bicep", "ath2_rear_lat_spread", "ath2_row", "back_lats"])
+    elif is_delt_scene:
+        if "overhead" in text or "vertical" in text:
+            candidates.extend(["ath2_ohp", "ath2_lateral_raise", "ath2_handstand", "delts_front"])
+        else:
+            candidates.extend(["ath2_lateral_raise", "ath2_ohp", "delts_front", "ath_hero"])
+    elif scene_idx == 0 and not exact_hit:
+        start_i = topic_seed % len(ALT_HOOKS)
+        candidates.extend(ALT_HOOKS[start_i:] + ALT_HOOKS[:start_i])
+    elif scene_idx == total_scenes - 1 and not exact_hit:
         end_i = topic_seed % len(ALT_OUTROS)
-        candidates = ALT_OUTROS[end_i:] + ALT_OUTROS[:end_i]
-    elif any(k in text for k in ("mirror", "flat", "month", "look", "dream", "reflection", "wish", "skinny")):
-        candidates = ["mirror", "mirror_alt", "skinny_front", "day1", "fatigue"]
-    elif any(k in text for k in ("stop", "wrong", "mistake", "ruin", "never", "trap", "burn", "pain", "flare")):
-        candidates = ["coach", "point", "reasoning", "day1", "fatigue"]
-    elif any(k in text for k in ("lat", "wing", "v-taper", "vtaper", "back width", "rear", "dead hang", "pull-up", "pullup")):
-        candidates = ["back_lats", "incline", "cable", "hero_full"]
-    elif any(k in text for k in ("delt", "shoulder cap", "broad", "lateral", "wide frame", "capped")):
-        candidates = ["delts_front", "hero_front", "incline", "coach"]
-    elif any(k in text for k in ("incline", "upper", "dumbbell", "bench", "shelf", "table", "row", "pull")):
-        candidates = ["incline", "cable", "decline", "pushup_side"]
-    elif any(k in text for k in ("cable", "fly", "squeeze", "center", "inner", "contract", "pause", "pinch")):
-        candidates = ["cable", "pushup_front", "incline"]
-    elif any(k in text for k in ("plank", "rigid", "line", "heel", "slow", "three", "3s", "second", "negative", "lower")):
-        candidates = ["pushup_side", "decline", "core"]
-    elif any(k in text for k in ("elbow", "45", "tuck", "grip", "push", "press", "rep")):
-        candidates = ["pushup_front", "pushup_side", "incline", "decline"]
-    elif any(k in text for k in ("rest", "recover", "sleep", "time", "day", "week", "habit", "discipline", "consistency")):
-        candidates = ["recovery", "chill", "reasoning", "mirror_alt", "day1"]
-    elif any(k in text for k in ("box", "jab", "punch", "fight", "guard", "slip", "dodge", "spar", "reflex")):
-        candidates = ["boxing_guard", "boxing_jab", "boxing_slip", "hero_full"]
-    elif any(k in text for k in ("core", "abs", "brace", "crunch", "hollow", "posture", "shoulder", "desk")):
-        candidates = ["core", "hero_front", "skinny_side", "pushup_side", "hero_full"]
+        candidates.extend(ALT_OUTROS[end_i:] + ALT_OUTROS[:end_i])
+    else:
+        if any(k in text for k in ("handstand", "upside")):
+            candidates.extend(["ath2_handstand", "ath2_ohp", "ath2_l_sit"])
+        elif "deadlift" in text or "hinge" in text:
+            candidates.extend(["ath2_deadlift", "ath2_row", "ath2_squat"])
+        elif "bicep" in text or "curl" in text:
+            candidates.extend(["ath_front_bicep", "ath2_bicep_curl", "ath2_pullup"])
+        elif "tricep" in text:
+            candidates.extend(["ath2_side_tricep", "ath2_diamond_pushup", "ath2_chest_dip"])
+        elif "one-arm" in text or "single-arm" in text:
+            candidates.extend(["ath3_one_arm_pushup", "ath3_archer_pushup", "ath2_diamond_pushup"])
+        elif "archer" in text:
+            candidates.extend(["ath3_archer_pushup", "ath3_one_arm_pushup", "ath3_wide_pushup"])
+        elif "decline" in text or "elevate" in text or "upper chest" in text:
+            candidates.extend(["ath3_decline_pushup", "ath2_incline_db", "ath_side_chest"])
+        elif "diamond" in text:
+            candidates.extend(["ath2_diamond_pushup", "ath2_side_tricep", "ath2_pushup"])
+        elif "dip" in text:
+            candidates.extend(["ath2_chest_dip", "ath2_diamond_pushup", "ath_hero"])
+        elif "fly" in text or "squeeze" in text:
+            candidates.extend(["ath2_cable_fly", "ath_hero", "ath_side_chest"])
+        elif "wide" in text and "push" in text:
+            candidates.extend(["ath3_wide_pushup", "ath2_pushup", "ath_hero"])
+        elif "push-up" in text or "pushup" in text:
+            candidates.extend(["ath2_pushup", "ath2_pushup_bottom", "ath3_wide_pushup", "ath_side_chest"])
+        elif any(k in text for k in ("chest", "pec", "sternum")):
+            candidates.extend(["ath_hero", "ath_side_chest", "ath_most_muscular", "ath2_chest_dip"])
+        elif any(k in text for k in ("mirror", "flat", "month", "reflection", "skinny")):
+            candidates.extend(["mirror", "mirror_alt", "skinny_front", "day1", "fatigue"])
+        elif any(k in text for k in ("discipline", "consistency", "mindset", "motivation", "minimum", "tomorrow")):
+            candidates.extend(["ath2_arms_crossed", "ath_hero", "ath_rear_bicep"])
+        else:
+            seq_key = DEFAULT_BEAT_SEQUENCE[(scene_idx + topic_seed) % len(DEFAULT_BEAT_SEQUENCE)]
+            candidates.extend([seq_key] + DEFAULT_BEAT_SEQUENCE)
 
-    # Always add a deterministic topic-rotated Chest_Simplified_30s progression as fallbacks
-    seq_key = DEFAULT_BEAT_SEQUENCE[(scene_idx + topic_seed) % len(DEFAULT_BEAT_SEQUENCE)]
-    candidates.extend([seq_key] + DEFAULT_BEAT_SEQUENCE + list(CHAR_LIBRARY_BEATS.keys()))
-
-    chosen_key = None
+    # Deduplicate candidate order preserving priority
+    seen_c = set()
+    ordered = []
     for k in candidates:
-        spec = CHAR_LIBRARY_BEATS[k]
-        if spec["panel"] in available and k not in used_keys[-2:]:
-            chosen_key = k
-            break
+        if k not in seen_c and k in CHAR_LIBRARY_BEATS:
+            seen_c.add(k)
+            ordered.append(k)
+
+    # ALWAYS honor exact_hit straight away (even if seen recently inside a focused single-exercise Short!)
+    chosen_key = None
+    if exact_hit:
+        chosen_key = exact_hit
+    else:
+        for k in ordered:
+            spec = CHAR_LIBRARY_BEATS[k]
+            if spec["panel"] in available and k not in used_keys[-2:]:
+                chosen_key = k
+                break
+        if not chosen_key:
+            for k in ordered:
+                if CHAR_LIBRARY_BEATS[k]["panel"] in available:
+                    chosen_key = k
+                    break
     if not chosen_key:
-        for k in candidates:
+        for k in list(CHAR_LIBRARY_BEATS.keys()):
             if CHAR_LIBRARY_BEATS[k]["panel"] in available:
                 chosen_key = k
                 break
@@ -542,7 +612,6 @@ def pick_curated_beat(scene: dict, scene_idx: int, total_scenes: int, available:
         spec.pop("panelAlt", None)
     if spec.get("panelHighlight") and spec["panelHighlight"] not in available:
         spec.pop("panelHighlight", None)
-    # Auto-attach *_red.png anatomical highlight if present in character_pack
     if not spec.get("panelHighlight"):
         auto_red = spec["panel"].replace(".png", "_red.png")
         if auto_red in available:
