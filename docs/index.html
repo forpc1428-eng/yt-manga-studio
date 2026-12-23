@@ -17,30 +17,41 @@
       <div class="status-pill" id="connPill">Not Connected</div>
     </header>
 
-    <section class="card" id="unlockBanner" style="display:none;margin-bottom:14px;">
-      <div class="card-title">Unlock Saved Control Center Link</div>
-      <p class="muted">Enter your passcode to decrypt and save your GitHub connection permanently on this device.</p>
+    <section class="card" id="unlockBanner" style="display:none;margin-bottom:14px;border-color:rgba(16,185,129,.45);">
+      <div class="card-title">🔐 Unlock Manga Studio (One-Time Per Device)</div>
+      <p class="muted">Enter your passcode to decrypt and auto-sync everything permanently on this device — you will never need to paste a GitHub token again.</p>
       <div class="row">
-        <input id="unlockPass" type="password" placeholder="Enter your magic-link passcode" />
-        <button class="btn primary" id="btnUnlockVault">Unlock &amp; Connect</button>
+        <input id="unlockPass" type="password" placeholder="Enter your passcode" autocomplete="current-password" />
+        <button class="btn accent full" id="btnUnlockVault">Unlock &amp; Auto-Sync</button>
       </div>
+      <div class="log-box" id="unlockLog" style="display:none;"></div>
     </section>
 
     <main class="grid">
       <!-- 01 Connect GitHub -->
       <section class="card">
-        <div class="card-title">01 · Connect Your GitHub Repo</div>
-        <p class="muted">Auto-detects your fork/template. Paste your GitHub PAT (<code>repo</code> + <code>actions</code> + <code>secrets</code>) to control everything from phone or PC — stored in your browser only.</p>
+        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span>01 · Connect Once (Auto-Sync Forever)</span>
+          <span class="badge" id="savedBadge">Not saved</span>
+        </div>
+        <p class="muted">Connect your GitHub PAT once — it stays saved in this browser forever. To open on your phone with <strong>only a passcode</strong> (no token pasting), create your private <strong>Magic Link</strong> below and bookmark it.</p>
         <div class="row">
           <input id="repoInput" placeholder="username/yt-manga-studio" />
-          <input id="ghToken" type="password" placeholder="ghp_... GitHub PAT" />
+          <input id="ghToken" type="password" placeholder="ghp_... GitHub PAT (one-time)" />
         </div>
         <div class="actions">
-          <button class="btn primary" id="btnConnect">Connect Repo</button>
-          <button class="btn ghost" id="btnMagicLink">Copy Magic Link (Any Device)</button>
-          <a class="btn accent" id="btnColab" target="_blank" rel="noreferrer">Open in Google Colab ↗</a>
+          <button class="btn primary" id="btnConnect">Connect &amp; Save</button>
+          <button class="btn ghost" id="btnForget">Forget Device</button>
+          <a class="btn accent" id="btnColab" target="_blank" rel="noreferrer">Colab ↗</a>
           <a class="btn ghost" id="btnOpenActions" target="_blank" rel="noreferrer">Actions ↗</a>
         </div>
+        <div class="divider"></div>
+        <label>Create Your One-Link Passcode Bookmark <span class="hint">encrypted in URL only · never uploaded</span></label>
+        <div class="row">
+          <input id="magicPass" type="password" placeholder="Set passcode (e.g. strong 8+ chars)" />
+          <button class="btn accent" id="btnMagicLink">🔐 Create &amp; Copy Magic Link</button>
+        </div>
+        <input id="magicLinkOut" readonly placeholder="Your bookmarkable Magic Link appears here..." style="display:none;margin-top:8px;font-family:monospace;font-size:11px;" />
       </section>
 
       <!-- 02 Smart Multi-Key Vault (Auto-Switch on 429/503/404) -->

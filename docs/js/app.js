@@ -522,10 +522,19 @@ async function bind(id, fn) {
   });
 }
 
+function updateSavedBadge() {
+  const b = $('savedBadge');
+  if (!b) return;
+  const has = Boolean(localStorage.getItem('ytms_token'));
+  b.textContent = has ? '✓ Saved on this device' : 'Not saved';
+  b.className = `badge ${has ? 'ok' : ''}`;
+}
+
 async function connectRepo(quiet = false) {
   const info = await ghFetch('');
   $('connPill').textContent = info.full_name;
   $('connPill').classList.add('ok');
+  updateSavedBadge();
   await loadStudio();
   await loadHealth().catch(() => {});
   startLivePolling();
@@ -538,37 +547,76 @@ window.addEventListener('DOMContentLoaded', () => {
   $('repoInput').value = repo;
   $('ghToken').value = localStorage.getItem('ytms_token') || '';
   updateLinks(repo);
+  updateSavedBadge();
 
-  const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
-  if (hashMatch) {
-    $('unlockBanner').style.display = 'block';
-    bind('btnUnlockVault', async () => {
+  const doUnlock = async () => {
+    const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
+    const uLog = $('unlockLog');
+    if (!hashMatch) return;
+    try {
       const pass = $('unlockPass').value;
-      if (!pass) throw new Error('Enter your magic-link passcode');
+      if (!pass) throw new Error('Enter your passcode first');
+      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Decrypting & connecting...'; }
       const data = await decryptMagicVault(hashMatch[1], pass);
       $('repoInput').value = data.repo || repo;
       $('ghToken').value = data.token || '';
       localStorage.setItem('ytms_repo', $('repoInput').value.trim());
       localStorage.setItem('ytms_token', $('ghToken').value.trim());
       updateLinks($('repoInput').value.trim());
+      updateSavedBadge();
       $('unlockBanner').style.display = 'none';
+      if (uLog) uLog.style.display = 'none';
       history.replaceState(null, '', window.location.pathname + window.location.search);
       await connectRepo(false);
-    });
+    } catch (e) {
+      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Wrong passcode or corrupted link — try again.'; }
+      log(`Unlock error: ${e.message}`);
+    }
+  };
+
+  const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
+  if (hashMatch) {
+    $('unlockBanner').style.display = 'block';
+    $('unlockPass').focus();
+    $('btnUnlockVault').addEventListener('click', doUnlock);
+    $('unlockPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doUnlock(); });
   } else if ($('ghToken').value.trim() && $('repoInput').value.trim().includes('/')) {
     connectRepo(true).catch((e) => log(`Saved token auto-connect failed: ${e.message}`));
   }
 
+  $('ghToken').addEventListener('keydown', (e) => { if (e.key === 'Enter') connectRepo(false).catch((err) => log(`Error: ${err.message}`)); });
+
   bind('btnConnect', () => connectRepo(false));
-  bind('btnMagicLink', async () => {
+  bind('btnForget', () => {
+    localStorage.removeItem('ytms_token');
+    $('ghToken').value = '';
+    $('connPill').textContent = 'Not Connected';
+    $('connPill').classList.remove('ok');
+    updateSavedBadge();
+    if (liveTimer) clearInterval(liveTimer);
+    log('Forgot saved token on this device. Your GitHub Secrets remain safely stored in the cloud.');
+  });
+
+  const makeMagic = async () => {
     const { repo: r, token: t } = getAuth();
-    const pass = prompt('Choose a passcode to encrypt your bookmarkable Magic Link (never uploaded anywhere):');
-    if (!pass || pass.length < 4) throw new Error('Use a passcode of at least 4 characters');
+    const pass = $('magicPass').value;
+    if (!pass || pass.length < 4) throw new Error('Enter a passcode (4+ chars; 8+ recommended) in the Magic Link box first.');
     const blob = await encryptMagicVault({ repo: r, token: t }, pass);
     const url = `${window.location.origin}${window.location.pathname}#vault=${blob}`;
-    try { await navigator.clipboard.writeText(url); } catch (_) { prompt('Copy your encrypted Magic Link:', url); }
-    log('Encrypted Magic Link copied! Bookmark it on PC/phone — unlock once per device.');
-  });
+    const out = $('magicLinkOut');
+    if (out) {
+      out.style.display = 'block';
+      out.value = url;
+      out.select();
+    }
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (_) {}
+    log(copied
+      ? 'Magic Link copied! Bookmark or send it to your phone — enter your passcode ONCE per device.'
+      : 'Magic Link ready below! Tap & copy the box, then bookmark it on your phone.');
+  };
+  bind('btnMagicLink', makeMagic);
+  $('magicPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') makeMagic().catch((err) => log(`Error: ${err.message}`)); });
   bind('btnSaveKeys', async () => {
     const saved = [];
     if (await setSecret('GEMINI_KEYS', $('geminiKeys').value)) saved.push('GEMINI_KEYS');
