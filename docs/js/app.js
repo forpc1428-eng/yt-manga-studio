@@ -21,26 +21,55 @@ function updateLinks(repo) {
   $('btnColab').href = `https://colab.research.google.com/github/${repo}/blob/main/colab/Manga_Studio_Colab.ipynb`;
 }
 
+function getWorkerApi() {
+  const qs = new URLSearchParams(window.location.search).get('api');
+  if (qs && /^https?:\/\//i.test(qs.trim())) {
+    const clean = qs.trim().replace(/\/+$/, '');
+    localStorage.setItem('ytms_api', clean);
+    return clean;
+  }
+  return (localStorage.getItem('ytms_api') || '').trim().replace(/\/+$/, '');
+}
+
+function hasSavedAuth() {
+  const api = getWorkerApi();
+  if (api && localStorage.getItem('ytms_pass')) return true;
+  return Boolean(localStorage.getItem('ytms_token'));
+}
+
 function getAuth() {
   const repo = $('repoInput').value.trim();
+  const api = getWorkerApi();
+  const pass = (localStorage.getItem('ytms_pass') || '').trim();
+  if (api && pass) {
+    if (repo && repo.includes('/')) {
+      localStorage.setItem('ytms_repo', repo);
+      updateLinks(repo);
+    }
+    return { repo, api, pass, mode: 'worker' };
+  }
   const token = $('ghToken').value.trim();
   if (!repo || !repo.includes('/')) throw new Error('Enter repo as username/repo');
-  if (!token) throw new Error('Paste your GitHub PAT first');
+  if (!token) throw new Error('Paste your GitHub PAT first (or unlock with your passcode link)');
   localStorage.setItem('ytms_repo', repo);
   localStorage.setItem('ytms_token', token);
   updateLinks(repo);
-  return { repo, token };
+  return { repo, token, mode: 'pat' };
 }
 
 async function ghFetch(path, opts = {}) {
-  const { repo, token } = getAuth();
-  const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+  const auth = getAuth();
+  const url = auth.mode === 'worker'
+    ? `${auth.api}/gh${path}`
+    : `https://api.github.com/repos/${auth.repo}${path}`;
+  const authHeaders = auth.mode === 'worker'
+    ? { 'X-Studio-Pass': auth.pass }
+    : { Authorization: `Bearer ${auth.token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const res = await fetch(url, {
     cache: 'no-store',
     ...opts,
     headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
+      ...authHeaders,
       ...(opts.headers || {}),
     },
   });
@@ -499,7 +528,7 @@ function startLivePolling() {
   refreshSecretsBadges();
   refreshLive();
   liveTimer = setInterval(() => {
-    if (autoRefresh && $('ghToken').value.trim()) refreshLive();
+    if (autoRefresh && hasSavedAuth()) refreshLive();
   }, 6000);
 }
 
@@ -525,8 +554,9 @@ async function bind(id, fn) {
 function updateSavedBadge() {
   const b = $('savedBadge');
   if (!b) return;
-  const has = Boolean(localStorage.getItem('ytms_token'));
-  b.textContent = has ? '✓ Saved on this device' : 'Not saved';
+  const has = hasSavedAuth();
+  const api = getWorkerApi();
+  b.textContent = has ? (api && localStorage.getItem('ytms_pass') ? '✓ Passcode linked' : '✓ Saved on this device') : 'Not saved';
   b.className = `badge ${has ? 'ok' : ''}`;
 }
 
@@ -544,40 +574,56 @@ async function connectRepo(quiet = false) {
 
 window.addEventListener('DOMContentLoaded', () => {
   const repo = detectRepo();
+  const workerApi = getWorkerApi();
   $('repoInput').value = repo;
   $('ghToken').value = localStorage.getItem('ytms_token') || '';
   updateLinks(repo);
   updateSavedBadge();
 
+  const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
   const doUnlock = async () => {
-    const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
     const uLog = $('unlockLog');
-    if (!hashMatch) return;
     try {
       const pass = $('unlockPass').value;
       if (!pass) throw new Error('Enter your passcode first');
-      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Decrypting & connecting...'; }
-      const data = await decryptMagicVault(hashMatch[1], pass);
-      $('repoInput').value = data.repo || repo;
-      $('ghToken').value = data.token || '';
-      localStorage.setItem('ytms_repo', $('repoInput').value.trim());
-      localStorage.setItem('ytms_token', $('ghToken').value.trim());
-      updateLinks($('repoInput').value.trim());
-      updateSavedBadge();
+      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Unlocking & auto-syncing...'; }
+      if (hashMatch) {
+        const data = await decryptMagicVault(hashMatch[1], pass);
+        $('repoInput').value = data.repo || repo;
+        $('ghToken').value = data.token || '';
+        localStorage.setItem('ytms_repo', $('repoInput').value.trim());
+        localStorage.setItem('ytms_token', $('ghToken').value.trim());
+        updateLinks($('repoInput').value.trim());
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else if (workerApi) {
+        localStorage.setItem('ytms_pass', pass);
+      }
+      await connectRepo(false);
       $('unlockBanner').style.display = 'none';
       if (uLog) uLog.style.display = 'none';
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      await connectRepo(false);
     } catch (e) {
-      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Wrong passcode or corrupted link — try again.'; }
+      if (workerApi) localStorage.removeItem('ytms_pass');
+      if (uLog) { uLog.style.display = 'block'; uLog.textContent = 'Wrong passcode or connection error — try again.'; }
       log(`Unlock error: ${e.message}`);
     }
   };
 
-  const hashMatch = window.location.hash.match(/vault=([A-Za-z0-9_-]+)/);
   if (hashMatch) {
     $('unlockBanner').style.display = 'block';
     $('unlockPass').focus();
+    $('btnUnlockVault').addEventListener('click', doUnlock);
+    $('unlockPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doUnlock(); });
+  } else if (workerApi) {
+    if (localStorage.getItem('ytms_pass')) {
+      connectRepo(true).catch(() => {
+        localStorage.removeItem('ytms_pass');
+        updateSavedBadge();
+        $('unlockBanner').style.display = 'block';
+      });
+    } else {
+      $('unlockBanner').style.display = 'block';
+      $('unlockPass').focus();
+    }
     $('btnUnlockVault').addEventListener('click', doUnlock);
     $('unlockPass').addEventListener('keydown', (e) => { if (e.key === 'Enter') doUnlock(); });
   } else if ($('ghToken').value.trim() && $('repoInput').value.trim().includes('/')) {
@@ -589,16 +635,20 @@ window.addEventListener('DOMContentLoaded', () => {
   bind('btnConnect', () => connectRepo(false));
   bind('btnForget', () => {
     localStorage.removeItem('ytms_token');
+    localStorage.removeItem('ytms_pass');
+    localStorage.removeItem('ytms_api');
     $('ghToken').value = '';
     $('connPill').textContent = 'Not Connected';
     $('connPill').classList.remove('ok');
     updateSavedBadge();
     if (liveTimer) clearInterval(liveTimer);
-    log('Forgot saved token on this device. Your GitHub Secrets remain safely stored in the cloud.');
+    log('Forgot saved credentials on this device. Your GitHub Secrets remain safely stored in the cloud.');
   });
 
   const makeMagic = async () => {
-    const { repo: r, token: t } = getAuth();
+    const auth = getAuth();
+    if (!auth.token) throw new Error('Already using a passcode-only link — no Magic Link needed!');
+    const { repo: r, token: t } = auth;
     const pass = $('magicPass').value;
     if (!pass || pass.length < 4) throw new Error('Enter a passcode (4+ chars; 8+ recommended) in the Magic Link box first.');
     const blob = await encryptMagicVault({ repo: r, token: t }, pass);
