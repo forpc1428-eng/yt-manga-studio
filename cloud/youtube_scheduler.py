@@ -174,9 +174,11 @@ def main():
     fresh = [q for q in queue if q["seo"]["yt_title"].strip().lower() not in existing]
     print(f"[yt] SEO-ready Drive candidates: {len(queue)} | New un-uploaded: {len(fresh)}")
 
+    from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     uploaded = 0
+    limit_hit = False
     s_day, l_day = 1, 1
     for item in fresh[: args.max_upload]:
         seo = item["seo"]
@@ -195,34 +197,44 @@ def main():
         if not args.live:
             continue
 
-        with tempfile.TemporaryDirectory() as td:
-            local_mp4 = os.path.join(td, item["mp4"]["name"])
-            download_file(drive, item["mp4"]["id"], local_mp4)
-            body = {
-                "snippet": {
-                    "title": title,
-                    "description": desc,
-                    "tags": tags,
-                    "categoryId": cat_id,
-                    "defaultLanguage": "en",
-                    "defaultAudioLanguage": "en",
-                },
-                "status": {
-                    "privacyStatus": "private",
-                    "publishAt": pub_at,
-                    "selfDeclaredMadeForKids": False,
-                },
-            }
-            media = MediaFileUpload(local_mp4, mimetype="video/mp4", resumable=True, chunksize=8 * 1024 * 1024)
-            req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
-            resp = None
-            while resp is None:
-                _, resp = req.next_chunk()
-            vid = resp.get("id", "")
-            print(f"[uploaded] https://youtu.be/{vid} (scheduled {pub_at})")
-            uploaded += 1
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                local_mp4 = os.path.join(td, item["mp4"]["name"])
+                download_file(drive, item["mp4"]["id"], local_mp4)
+                body = {
+                    "snippet": {
+                        "title": title,
+                        "description": desc,
+                        "tags": tags,
+                        "categoryId": cat_id,
+                        "defaultLanguage": "en",
+                        "defaultAudioLanguage": "en",
+                    },
+                    "status": {
+                        "privacyStatus": "private",
+                        "publishAt": pub_at,
+                        "selfDeclaredMadeForKids": False,
+                    },
+                }
+                media = MediaFileUpload(local_mp4, mimetype="video/mp4", resumable=True, chunksize=8 * 1024 * 1024)
+                req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+                resp = None
+                while resp is None:
+                    _, resp = req.next_chunk()
+                vid = resp.get("id", "")
+                print(f"[uploaded] https://youtu.be/{vid} (scheduled {pub_at})")
+                uploaded += 1
+        except HttpError as exc:
+            err_txt = str(exc)
+            if "uploadLimitExceeded" in err_txt or "quotaExceeded" in err_txt:
+                remaining = len(fresh) - uploaded
+                print(f"[yt] WAIT: YouTube rolling upload/quota limit reached after {uploaded} upload(s). {remaining} video(s) remain queued in Drive — will auto-resume cleanly on the next scheduled run.")
+                limit_hit = True
+                break
+            raise
 
-    print(f"[yt] DONE | mode={'LIVE' if args.live else 'DRY_RUN'} | uploaded={uploaded}")
+    remaining_after = len(fresh) - uploaded
+    print(f"[yt] DONE | mode={'LIVE' if args.live else 'DRY_RUN'} | uploaded={uploaded} | remaining={remaining_after} | limit_hit={limit_hit}")
 
 
 if __name__ == "__main__":

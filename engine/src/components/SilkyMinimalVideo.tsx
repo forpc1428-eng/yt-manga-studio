@@ -157,7 +157,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
   const sDurF = Math.max(1, sEndF - sStartF);
   const sProg = interpolate(sFrame, [0, sDurF], [0, 1], { extrapolateRight: 'clamp' });
 
-  const enter = spring({ frame: sFrame, fps, config: { damping: 16, stiffness: 210 } });
+  const enter = spring({ frame: sFrame, fps, config: { damping: 20, stiffness: 150 } });
   const zoom = interpolate(sProg, [0, 1], [beat.zoomFrom ?? 1.0, beat.zoomTo ?? 1.07]);
 
   // Choreographed smooth camera dolly/crane drift per shot (alive motion, ZERO wobble!)
@@ -324,7 +324,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
         if (lay === 'dual_depth_self' && beat.bgPanel) {
           const bgDriftX = interpolate(sProg, [0, 1], [-18, -36]);
           const fgDriftX = interpolate(sProg, [0, 1], [16, 4]);
-          const fgRise = interpolate(enter, [0, 1], [26, 0]);
+          const fgRise = interpolate(sFrame, [0, 14], [12, 0], { extrapolateRight: 'clamp' });
           return (
             <AbsoluteFill style={{ pointerEvents: 'none', overflow: 'hidden' }}>
               {/* Background far dark past self */}

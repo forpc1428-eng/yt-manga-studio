@@ -2,8 +2,9 @@ name: Upload & Schedule Drive Videos -> YouTube Studio
 
 on:
   schedule:
-    # Daily auto-scheduler: uploads & schedules up to 6 fresh un-uploaded Drive videos/day to @RoninStatic!
-    - cron: "0 10 * * *"
+    # Twice-daily auto-scheduler (10:00 UTC / 3:30 PM IST & 20:00 UTC / 1:30 AM IST):
+    # drains remaining Drive videos cleanly as soon as YouTube's rolling 24h upload limit resets!
+    - cron: "0 10,20 * * *"
   workflow_dispatch:
     inputs:
       kind:
@@ -16,9 +17,9 @@ on:
           - longs
         default: all
       max_upload:
-        description: "Max videos to upload per run (YouTube daily API quota = ~6 uploads)"
+        description: "Max videos to upload per run (YouTube rolling 24h cap = ~10 uploads)"
         required: false
-        default: "6"
+        default: "10"
       live:
         description: "Actually upload & schedule to YouTube? (false = safe dry-run)"
         required: false
@@ -44,10 +45,10 @@ jobs:
           IN_LIVE: ${{ github.event.inputs.live }}
         run: |
           KIND="${IN_KIND:-all}"
-          MAX="${IN_MAX:-6}"
+          MAX="${IN_MAX:-10}"
           LIVE="${IN_LIVE:-true}"
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            KIND="all"; MAX="6"; LIVE="true"
+            KIND="all"; MAX="10"; LIVE="true"
           fi
           ARGS=(--kind "${KIND}" --max-upload "${MAX}")
           if [ "${LIVE}" = "true" ]; then ARGS+=(--live); fi
