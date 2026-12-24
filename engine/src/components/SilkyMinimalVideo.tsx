@@ -170,6 +170,7 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
     dir === 'up' ? interpolate(sProg, [0, 1], [16, -14]) : 0;
 
   // Real aligned moving rep swap WITH smooth physical vertical motion coupling!
+  // Lock out rep flips in the final 12 frames (0.4s) before a beat cut so a beat never ends on a 1-8 frame flash!
   let showAlt = false;
   let repShiftY = 0;
   if (beat.panelAlt) {
@@ -177,8 +178,10 @@ export const SilkyMinimalVideo: React.FC<{ job: SilkyJob; orientation: 'vertical
       showAlt = sProg >= 0.5;
     } else {
       const p = beat.repSec || 2.2;
-      const phase = ((sFrame / fps) % p) / p;
-      showAlt = phase >= 0.48;
+      const safeEndF = Math.max(0, sDurF - 12);
+      const evalF = Math.min(sFrame, safeEndF);
+      const phase = ((evalF / fps) % p) / p;
+      showAlt = evalF >= 6 && phase >= 0.48;
       // Smooth physical sine displacement matching down/up rep phase!
       const drop = beat.repDropPx ?? 14;
       repShiftY = Math.sin(phase * Math.PI * 2 - Math.PI / 2) * drop;
